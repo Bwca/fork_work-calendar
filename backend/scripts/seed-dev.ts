@@ -214,7 +214,8 @@ async function main() {
         subdivision: SUBDIVISIONS[sub]._id,
         jobPosition: positions[pos]._id,
         projectOffice: offices[i % offices.length]._id,
-        skills: skills.filter((_, k) => (i + k) % 2 === 0).map((s) => s._id),
+        // No skills: their logos need FEATURE_FILE_STORAGE, otherwise the UI shows broken images.
+        skills: [],
         authType: 'hash',
         hashPassword: hash(PASSWORD),
         terminationDate: null,

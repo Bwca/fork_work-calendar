@@ -95,3 +95,9 @@ button.calendar:active {
 .form-group {
   margin-bottom: 1rem;
 }
+
+/* Dialogs written for the pre-MDC container relied on its 24px padding.
+   Restore it for dialogs that don't use mat-dialog-content/actions. */
+.mat-mdc-dialog-surface:not(:has(.mat-mdc-dialog-content, .mat-mdc-dialog-actions)) {
+  padding: 24px;
+}
