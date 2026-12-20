@@ -44,17 +44,12 @@ button.calendar:active {
 // с проверкой пример: [ngClass]="{'active-field': filtersForm.controls['name'].value}"
 .active-field {
   color: var(--colorActiveField);
-
-  .mat-select-value-text {
+  .mat-mdc-select-value-text {
     color: var(--colorActiveField);
   }
-
-  .mat-form-field-underline {
-    background-color: var(--colorActiveField);
-  }
-
-  &.mat-focused .mat-form-field-ripple {
-    background-color: var(--colorActiveField);
+  .mdc-line-ripple::before,
+  .mdc-line-ripple::after {
+    border-bottom-color: var(--colorActiveField);
   }
 }
 //если нужно подкрасить и кнопку очистки поля, добавьте иконке класс ниже:
@@ -89,7 +84,7 @@ button.calendar:active {
 }
 
 /* Page-level loading spinner (replaces the former spring spinner). */
-.mat-progress-spinner.page-spinner {
+.mat-mdc-progress-spinner.page-spinner {
   margin: 40px auto;
 
   circle {
