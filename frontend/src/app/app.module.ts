@@ -1,6 +1,6 @@
 import { LayoutModule } from '@angular/cdk/layout';
 import { CommonModule, registerLocaleData } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import localeRu from '@angular/common/locales/ru';
 import { APP_INITIALIZER, LOCALE_ID, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -35,9 +35,10 @@ export function onInit(appLoadService: AppLoadService) {
 
 @NgModule({
   declarations: [AppComponent],
+  exports: [],
+  bootstrap: [AppComponent],
   imports: [
     BrowserModule,
-    HttpClientModule,
     LoginModule,
     CoreModule,
     PresenseModule,
@@ -58,7 +59,6 @@ export function onInit(appLoadService: AppLoadService) {
     }),
     PeopleModule,
   ],
-  exports: [],
   providers: [
     { provide: MAT_DATE_LOCALE, useValue: 'ru-RU' },
     { provide: LOCALE_ID, useValue: 'ru-RU' },
@@ -67,7 +67,7 @@ export function onInit(appLoadService: AppLoadService) {
     AuthInterceptorProvider,
     { provide: APP_INITIALIZER, useFactory: onInit, deps: [AppLoadService], multi: true },
     { provide: DateAdapter, useClass: CustomDateAdapter },
+    provideHttpClient(withInterceptorsFromDi()),
   ],
-  bootstrap: [AppComponent],
 })
 export class AppModule {}
