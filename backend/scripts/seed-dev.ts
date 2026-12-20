@@ -15,6 +15,7 @@ import * as moment from 'moment';
 import * as mongoose from 'mongoose';
 import { Types } from 'mongoose';
 import { getConfig } from '../src/config/config';
+import { parseLanguageSettings } from '../src/i18n/language';
 import { FollowSchema } from '../src/entity/schemas/follow.schemas';
 import { HolidaysSchema } from '../src/entity/schemas/holidays.schemas';
 import { JobPositionSchema } from '../src/entity/schemas/job-position.schemas';
@@ -49,52 +50,124 @@ const Settings = mongoose.model('Settings', SettingsSchema);
 const Skills = mongoose.model('Skills', SkillsSchema);
 const allModels = [Users, JobPosition, ProjectOffice, Project, Tasks, Subdivision, Holidays, Follow, Settings, Skills];
 
+type Text = Record<string, string>;
+
 /**
  * The frontend colours subdivisions by these exact ids
  * (frontend/src/app/shared/const/subdivision-colors.const.ts), so reuse them.
  */
 const SUBDIVISIONS = [
-  { _id: new Types.ObjectId('5e454e0ecd5ae500129ed283'), name: { ru: 'Аналитика', en: 'Analytics' } },
-  { _id: new Types.ObjectId('5e3d7163a1d401001269988f'), name: { ru: 'Проектный офис', en: 'Project office' } },
-  { _id: new Types.ObjectId('5de66bd9d96c72001240557b'), name: { ru: 'Разработка', en: 'Development' } },
-  { _id: new Types.ObjectId('5f644d11b12e720013569ad5'), name: { ru: 'СТП', en: 'Support' } },
+  { _id: new Types.ObjectId('5e454e0ecd5ae500129ed283'), name: { ru: 'Аналитика', en: 'Analytics', fr: 'Analyse' } },
+  {
+    _id: new Types.ObjectId('5e3d7163a1d401001269988f'),
+    name: { ru: 'Проектный офис', en: 'Project office', fr: 'Bureau de projets' },
+  },
+  {
+    _id: new Types.ObjectId('5de66bd9d96c72001240557b'),
+    name: { ru: 'Разработка', en: 'Development', fr: 'Développement' },
+  },
+  { _id: new Types.ObjectId('5f644d11b12e720013569ad5'), name: { ru: 'СТП', en: 'Support', fr: 'Support' } },
 ];
 
-// Reference data is stored per language ({ ru, en }); projects keep a single name.
-const JOB_POSITIONS = [
-  { ru: 'Аналитик', en: 'Analyst' },
-  { ru: 'Разработчик', en: 'Developer' },
-  { ru: 'Тестировщик', en: 'QA engineer' },
-  { ru: 'Руководитель проекта', en: 'Project manager' },
-  { ru: 'Инженер поддержки', en: 'Support engineer' },
+// Reference data in every language we have translations for; seeding keeps the deployment's LANGUAGES.
+const JOB_POSITIONS: Text[] = [
+  { ru: 'Аналитик', en: 'Analyst', fr: 'Analyste' },
+  { ru: 'Разработчик', en: 'Developer', fr: 'Développeur' },
+  { ru: 'Тестировщик', en: 'QA engineer', fr: 'Ingénieur QA' },
+  { ru: 'Руководитель проекта', en: 'Project manager', fr: 'Chef de projet' },
+  { ru: 'Инженер поддержки', en: 'Support engineer', fr: 'Ingénieur support' },
 ];
-const PROJECT_OFFICES = [
-  { ru: 'Москва, Тверская', en: 'Moscow, Tverskaya' },
-  { ru: 'Саратов, Центральный', en: 'Saratov, Central' },
-];
-const PROJECTS = ['Портал клиента', 'Мобильный банк', 'CRM', 'Внутренние сервисы'];
-const SKILLS = [
-  { name: { ru: 'Angular', en: 'Angular' }, hint: { ru: 'Фронтенд', en: 'Frontend' } },
-  { name: { ru: 'NestJS', en: 'NestJS' }, hint: { ru: 'Бэкенд', en: 'Backend' } },
-  { name: { ru: 'MongoDB', en: 'MongoDB' }, hint: { ru: 'База данных', en: 'Database' } },
-  { name: { ru: 'Docker', en: 'Docker' }, hint: { ru: 'DevOps', en: 'DevOps' } },
-  { name: { ru: 'Тестирование', en: 'Testing' }, hint: { ru: 'Обеспечение качества', en: 'QA' } },
+const SKILLS: Array<{ name: Text; hint: Text }> = [
+  { name: { ru: 'Angular', en: 'Angular', fr: 'Angular' }, hint: { ru: 'Фронтенд', en: 'Frontend', fr: 'Frontend' } },
+  { name: { ru: 'NestJS', en: 'NestJS', fr: 'NestJS' }, hint: { ru: 'Бэкенд', en: 'Backend', fr: 'Backend' } },
+  {
+    name: { ru: 'MongoDB', en: 'MongoDB', fr: 'MongoDB' },
+    hint: { ru: 'База данных', en: 'Database', fr: 'Base de données' },
+  },
+  { name: { ru: 'Docker', en: 'Docker', fr: 'Docker' }, hint: { ru: 'DevOps', en: 'DevOps', fr: 'DevOps' } },
+  {
+    name: { ru: 'Тестирование', en: 'Testing', fr: 'Tests' },
+    hint: { ru: 'Обеспечение качества', en: 'QA', fr: 'Assurance qualité' },
+  },
 ];
 
-/** [login, full name, subdivision index, position index, location, admin?, remote?] */
-const PEOPLE: Array<[string, string, number, number, string, boolean?, boolean?]> = [
-  ['admin', 'Администратов Админ', 1, 3, 'Москва', true],
-  ['ivanov', 'Иванов Иван', 2, 1, 'Москва'],
-  ['petrova', 'Петрова Мария', 0, 0, 'Саратов'],
-  ['sidorov', 'Сидоров Алексей', 2, 1, 'Самара', false, true],
-  ['kuznetsova', 'Кузнецова Анна', 3, 4, 'Краснодар'],
-  ['smirnov', 'Смирнов Дмитрий', 2, 2, 'Москва'],
-  ['popova', 'Попова Елена', 0, 0, 'Тюмень'],
-  ['volkov', 'Волков Сергей', 2, 1, 'Кемерово', false, true],
-  ['sokolova', 'Соколова Ольга', 1, 3, 'Москва'],
-  ['lebedev', 'Лебедев Павел', 3, 4, 'Саратов'],
-  ['novikova', 'Новикова Татьяна', 2, 2, 'Самара'],
-  ['morozov', 'Морозов Никита', 2, 1, 'Москва'],
+/** Comments people write on their absences (user text, so in the default language). */
+const COMMENTS: Record<string, Record<string, string>> = {
+  ru: { CUSTOM: 'Работаю из дома', LEFT: 'Отгул', VACATION: 'Ежегодный отпуск', SICK: 'Больничный' },
+  en: { CUSTOM: 'Working from home', LEFT: 'Day off', VACATION: 'Annual vacation', SICK: 'Sick leave' },
+  fr: { CUSTOM: 'Télétravail', LEFT: 'Jour de congé', VACATION: 'Congés annuels', SICK: 'Arrêt maladie' },
+};
+
+/** [login, full name, subdivision index, position index, city, admin?, remote?] */
+type Person = [string, string, number, number, string, boolean?, boolean?];
+
+/**
+ * People, cities, offices and projects are not translated: a deployment has its own. The seed
+ * picks the set of its default language (the first of LANGUAGES with a set, otherwise "en").
+ */
+interface SampleSet {
+  people: Person[];
+  /** [login, full name, city] of a former employee */
+  former: [string, string, string];
+  offices: Text[];
+  projects: string[];
+  phone: (i: number) => string;
+}
+const SAMPLE_SETS: Record<string, SampleSet> = {
+  ru: {
+    people: [
+      ['admin', 'Администратов Админ', 1, 3, 'Москва', true],
+      ['ivanov', 'Иванов Иван', 2, 1, 'Москва'],
+      ['petrova', 'Петрова Мария', 0, 0, 'Саратов'],
+      ['sidorov', 'Сидоров Алексей', 2, 1, 'Самара', false, true],
+      ['kuznetsova', 'Кузнецова Анна', 3, 4, 'Краснодар'],
+      ['smirnov', 'Смирнов Дмитрий', 2, 2, 'Москва'],
+      ['popova', 'Попова Елена', 0, 0, 'Тюмень'],
+      ['volkov', 'Волков Сергей', 2, 1, 'Кемерово', false, true],
+      ['sokolova', 'Соколова Ольга', 1, 3, 'Москва'],
+      ['lebedev', 'Лебедев Павел', 3, 4, 'Саратов'],
+      ['novikova', 'Новикова Татьяна', 2, 2, 'Самара'],
+      ['morozov', 'Морозов Никита', 2, 1, 'Москва'],
+    ],
+    former: ['former', 'Уволенный Олег', 'Москва'],
+    offices: [
+      { ru: 'Москва, Тверская', en: 'Moscow, Tverskaya', fr: 'Moscou, Tverskaïa' },
+      { ru: 'Саратов, Центральный', en: 'Saratov, Central', fr: 'Saratov, centre' },
+    ],
+    projects: ['Портал клиента', 'Мобильный банк', 'CRM', 'Внутренние сервисы'],
+    phone: (i) => `+7 900 000-00-${String(10 + i).padStart(2, '0')}`,
+  },
+  en: {
+    people: [
+      ['admin', 'Alex Admin', 1, 3, 'Montréal', true],
+      ['tremblay', 'Gabriel Tremblay', 2, 1, 'Montréal'],
+      ['roy', 'Chloé Roy', 0, 0, 'Québec'],
+      ['smith', 'Liam Smith', 2, 1, 'Toronto', false, true],
+      ['gagnon', 'Léa Gagnon', 3, 4, 'Ottawa'],
+      ['brown', 'Noah Brown', 2, 2, 'Montréal'],
+      ['wilson', 'Emma Wilson', 0, 0, 'Calgary'],
+      ['cote', 'Félix Côté', 2, 1, 'Halifax', false, true],
+      ['martin', 'Olivia Martin', 1, 3, 'Montréal'],
+      ['bouchard', 'Thomas Bouchard', 3, 4, 'Québec'],
+      ['lee', 'Sophie Lee', 2, 2, 'Toronto'],
+      ['morin', 'William Morin', 2, 1, 'Montréal'],
+    ],
+    former: ['former', 'Jacob Pelletier', 'Montréal'],
+    offices: [
+      { ru: 'Монреаль, центр', en: 'Montréal, Downtown', fr: 'Montréal, centre-ville' },
+      { ru: 'Торонто, Кинг-стрит', en: 'Toronto, King Street', fr: 'Toronto, rue King' },
+    ],
+    projects: ['Client portal', 'Mobile banking', 'CRM', 'Internal services'],
+    phone: (i) => `+1 514 555-01${String(10 + i).padStart(2, '0')}`,
+  },
+};
+
+/** Manual subscriptions by index into the people of a sample set: [follower, following, type]. */
+const FOLLOWS: Array<[number, number, 'add' | 'remove']> = [
+  [1, 2, 'add'],
+  [1, 4, 'add'],
+  [0, 1, 'add'],
+  [3, 7, 'remove'],
 ];
 
 /** Russian public holidays (month, day); the days before them are shortened ("pre-holiday"). */
@@ -168,9 +241,19 @@ function rng(seed: number) {
 }
 
 async function main() {
-  const { DATABASE_URL } = getConfig();
-  await mongoose.connect(DATABASE_URL);
-  console.log(`Connected (NODE_ENV=${env}).`);
+  const config = getConfig();
+  const { languages, defaultLanguage } = parseLanguageSettings(config);
+  const sampleLanguage = [defaultLanguage, ...languages].find((language) => SAMPLE_SETS[language]) ?? 'en';
+  const sample = SAMPLE_SETS[sampleLanguage];
+  const comments = COMMENTS[defaultLanguage] ?? COMMENTS.en;
+  /** Only the deployment's languages, unless none of them has a text (then the display falls back to any). */
+  const text = (value: Text): Text => {
+    const kept = Object.fromEntries(Object.entries(value).filter(([language]) => languages.includes(language)));
+    return Object.keys(kept).length ? kept : value;
+  };
+
+  await mongoose.connect(config.DATABASE_URL);
+  console.log(`Connected (NODE_ENV=${env}, languages ${languages.join(', ')}, sample people "${sampleLanguage}").`);
 
   if (reset) {
     for (const model of allModels) {
@@ -185,11 +268,13 @@ async function main() {
   const random = rng(42);
   const today = moment().startOf('day');
 
-  await Subdivision.insertMany(SUBDIVISIONS);
-  const positions = await JobPosition.insertMany(JOB_POSITIONS.map((name) => ({ name })));
-  const offices = await ProjectOffice.insertMany(PROJECT_OFFICES.map((name) => ({ name })));
-  const projects = await Project.insertMany(PROJECTS.map((name) => ({ name })));
-  const skills = await Skills.insertMany(SKILLS.map((s) => ({ ...s, logoName: null })));
+  await Subdivision.insertMany(SUBDIVISIONS.map((sub) => ({ ...sub, name: text(sub.name) })));
+  const positions = await JobPosition.insertMany(JOB_POSITIONS.map((name) => ({ name: text(name) })));
+  const offices = await ProjectOffice.insertMany(sample.offices.map((name) => ({ name: text(name) })));
+  const projects = await Project.insertMany(sample.projects.map((name) => ({ name })));
+  const skills = await Skills.insertMany(
+    SKILLS.map((skill) => ({ name: text(skill.name), hint: text(skill.hint), logoName: null }))
+  );
   await Settings.create({ title: 'Work Calendar (dev)', logoName: null });
   await Holidays.create({
     data: [today.year() - 1, today.year(), today.year() + 1].map(holidayYear),
@@ -199,7 +284,7 @@ async function main() {
   const months = Array.from({ length: 6 }, (_, i) => today.clone().subtract(5 - i, 'months'));
 
   const users = await Users.insertMany(
-    PEOPLE.map(([login, name, sub, pos, location, isAdmin, remote], i) => {
+    sample.people.map(([login, name, sub, pos, location, isAdmin, remote], i) => {
       const project = projects[i % projects.length];
       const secondProject = projects[(i + 1) % projects.length];
       const birthday = moment({ year: 1980 + (i % 20), month: (i * 5) % 12, day: 1 + ((i * 7) % 27) });
@@ -207,13 +292,13 @@ async function main() {
         username: name,
         patronymic: null,
         location,
-        position: JOB_POSITIONS[pos].ru, // free-text title, as LDAP fills it
+        position: JOB_POSITIONS[pos][defaultLanguage] ?? JOB_POSITIONS[pos].en, // free-text title, as LDAP fills it
         whenCreated: today
           .clone()
           .subtract(1 + i, 'years')
           .toISOString(),
         email: `${login}@example.com`,
-        telNumber: `+7 900 000-00-${String(10 + i).padStart(2, '0')}`,
+        telNumber: sample.phone(i),
         telegram: `@${login}`,
         skype: null,
         mattermost: login,
@@ -254,11 +339,12 @@ async function main() {
   );
 
   // One former employee, to exercise the "terminated" filters.
+  const [formerLogin, formerName, formerCity] = sample.former;
   await Users.create({
-    username: 'Уволенный Олег',
-    location: 'Москва',
-    mailNickname: 'former',
-    email: 'former@example.com',
+    username: formerName,
+    location: formerCity,
+    mailNickname: formerLogin,
+    email: `${formerLogin}@example.com`,
     authType: 'hash',
     hashPassword: hash(PASSWORD),
     isAdmin: false,
@@ -271,12 +357,6 @@ async function main() {
   // Absences, vacations and sick days around today, created by the person or by admin.
   const tasks = [];
   const types = ['CUSTOM', 'LEFT', 'VACATION', 'SICK'];
-  const comments: Record<string, string> = {
-    CUSTOM: 'Работаю из дома',
-    LEFT: 'Отгул',
-    VACATION: 'Ежегодный отпуск',
-    SICK: 'Больничный',
-  };
   for (const user of users) {
     for (let n = 0; n < 4; n++) {
       const type = types[Math.floor(random() * types.length)];
@@ -298,19 +378,19 @@ async function main() {
   await Tasks.insertMany(tasks);
 
   // A few manual subscriptions and one blacklisted one.
-  const byLogin = (login: string) => users.find((u) => u.mailNickname === login)._id;
-  await Follow.insertMany([
-    { followerId: byLogin('ivanov'), followingId: byLogin('petrova'), followType: 'add' },
-    { followerId: byLogin('ivanov'), followingId: byLogin('kuznetsova'), followType: 'add' },
-    { followerId: byLogin('admin'), followingId: byLogin('ivanov'), followType: 'add' },
-    { followerId: byLogin('sidorov'), followingId: byLogin('volkov'), followType: 'remove' },
-  ]);
+  await Follow.insertMany(
+    FOLLOWS.map(([follower, following, followType]) => ({
+      followerId: users[follower]._id,
+      followingId: users[following]._id,
+      followType,
+    }))
+  );
 
   console.log(
     `Seeded ${users.length + 1} users, ${tasks.length} tasks, ${projects.length} projects, ` +
       `${SUBDIVISIONS.length} subdivisions, ${skills.length} skills, holidays for 3 years.`
   );
-  console.log(`Log in as "admin" (administrator) or e.g. "ivanov"; every password is "${PASSWORD}".`);
+  console.log(`Log in as "admin" (administrator) or e.g. "${sample.people[1][0]}"; every password is "${PASSWORD}".`);
 }
 
 main()

@@ -1,0 +1,260 @@
+{
+  "common": {
+    "add": "Ajouter",
+    "all": "Tous",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "comment": "Commentaire",
+    "delete": "Supprimer",
+    "dropFile": "Ajoutez ou déposez un fichier",
+    "edit": "Modifier",
+    "error": "Une erreur s'est produite",
+    "fullName": "Nom complet",
+    "icon": "Icône",
+    "logo": "Logo",
+    "no": "Non",
+    "notSpecified": "Non précisé",
+    "notSpecifiedOther": "Non précisé / Autre",
+    "operationSucceeded": "Terminé",
+    "peopleCount": "{{count}}",
+    "position": "Élément",
+    "positionDeleted": "Élément supprimé",
+    "project": "Projet",
+    "region": "Région",
+    "reset": "Réinitialiser",
+    "save": "Enregistrer",
+    "skill": "Compétence",
+    "subdivision": "Service",
+    "yes": "Oui"
+  },
+  "app": {
+    "titleWithVersion": "{{title}} (version du {{version}})"
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "nav": {
+    "calendar": "Calendrier",
+    "myPresence": "Ma présence",
+    "people": "Personnes",
+    "projects": "Projets",
+    "quickSearch": "Recherche rapide par nom"
+  },
+  "menu": {
+    "dictionaries": "Référentiels",
+    "employees": "Employés",
+    "greeting": "Bonjour, {{name}} !",
+    "holidays": "Calendrier des jours ouvrés",
+    "logout": "Se déconnecter",
+    "profile": "Profil",
+    "projects": "Projets",
+    "settings": "Paramètres",
+    "skills": "Compétences",
+    "subscriptions": "Abonnements"
+  },
+  "login": {
+    "invalidCredentials": "Identifiant ou mot de passe incorrect",
+    "login": "Identifiant",
+    "password": "Mot de passe",
+    "register": "S'inscrire",
+    "signIn": "Se connecter"
+  },
+  "registration": {
+    "backToLogin": "Se connecter",
+    "email": "Courriel",
+    "error": "L'inscription a échoué",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "password": "Mot de passe",
+    "submit": "S'inscrire"
+  },
+  "taskTypes": {
+    "COMMON": {
+      "title": "Standard",
+      "tooltip": "Présence habituelle au poste de travail, remplie par défaut selon l'horaire"
+    },
+    "CUSTOM": {
+      "title": "Particulier",
+      "tooltip": "Présence modifiée (télétravail, arrivée ou départ plus tard, heures rattrapées plus tard, etc.)"
+    },
+    "LEFT": {
+      "title": "Absence",
+      "tooltip": "Convenue à l'avance avec le responsable (par exemple, pour des heures supplémentaires), ou cas de force majeure"
+    },
+    "VACATION": {
+      "title": "Congé",
+      "tooltip": "À planifier à l'avance"
+    },
+    "SICK": {
+      "title": "Congé maladie",
+      "tooltip": "Malade, absent du travail"
+    }
+  },
+  "dayTypes": {
+    "holiday": "Jour de repos / Jour férié",
+    "preHoliday": "Veille de jour férié"
+  },
+  "presence": {
+    "approveVacation": "Confirmer l'approbation du congé",
+    "clear": "Effacer",
+    "confirmDelete": "Voulez-vous vraiment supprimer cette entrée ?",
+    "confirmVacation": "Le congé a-t-il été approuvé ?",
+    "dateFrom": "du",
+    "dateTo": "au",
+    "downloadAttachments": "Télécharger les pièces jointes",
+    "end": "Au",
+    "eventAdded": "Entrée ajoutée",
+    "fillForm": "Remplissez le formulaire",
+    "printStatement": "Imprimer la demande de congé",
+    "start": "Du",
+    "title": "Présence le {{date}}",
+    "type": "Type",
+    "typePlaceholder": "type",
+    "vacationApproved": "Congé approuvé"
+  },
+  "vacationResolution": {
+    "dropFile": "Ajoutez ou déposez un fichier",
+    "question": "Confirmez l'approbation du congé"
+  },
+  "usernameUpdate": {
+    "genitive": "De qui (génitif)",
+    "name": "prénom",
+    "nominative": "Qui (nominatif)",
+    "patronymic": "patronyme",
+    "submit": "Créer la demande",
+    "surname": "nom",
+    "title": "Vérifiez les informations"
+  },
+  "deleteConfirm": {
+    "question": "Voulez-vous vraiment supprimer cet élément ?"
+  },
+  "teamPresence": {
+    "employee": "Employé"
+  },
+  "people": {
+    "subtotal": "Total : {{count}}",
+    "total": "Total général : {{count}}"
+  },
+  "projectsTeams": {
+    "fte": "{{value}} p/m",
+    "fteWithPeople": "{{value}} p/m, effectif : {{count}}",
+    "peopleOnProject": "(Personnes sur le projet : {{value}})"
+  },
+  "profile": {
+    "lastOnline": "Vu pour la dernière fois :",
+    "lastOnlineFormat": "dd.MM 'à' HH:mm",
+    "presence": "Présence",
+    "tabs": {
+      "history": "Historique",
+      "info": "Informations",
+      "projects": "Projets",
+      "skills": "Compétences",
+      "subscriptions": "Abonnements"
+    },
+    "form": {
+      "admin": "administrateur",
+      "birthday": "date de naissance",
+      "city": "ville",
+      "fullName": "nom, prénom",
+      "hideBirthYear": "masquer l'année de naissance",
+      "office": "rattaché au bureau",
+      "phone": "téléphone",
+      "position": "poste",
+      "remoteWork": "télétravail",
+      "startDate": "date d'arrivée",
+      "subdivision": "service",
+      "terminationDate": "date de départ"
+    },
+    "subscriptions": {
+      "add": "Ajouter un abonnement",
+      "blocked": "Ne jamais recevoir de notifications de :",
+      "blockedByOthers": "Ces personnes ne reçoivent pas vos notifications :",
+      "followers": "Abonnés à moi :",
+      "following": "Je suis abonné à :",
+      "noBlocked": "Aucun abonnement bloqué.",
+      "none": "Aucun abonnement.",
+      "notifyAlways": "Toujours recevoir les notifications",
+      "remove": "Retirer des abonnements",
+      "restore": "Remettre dans la liste principale",
+      "unsubscribe": "Vous êtes abonné à cet utilisateur. Se désabonner ?"
+    },
+    "history": {
+      "changeDate": "Modifié le",
+      "date": "Date",
+      "empty": "Aucun historique pour l'instant.",
+      "employee": "Pour",
+      "type": "Type",
+      "until": "au {{date}}"
+    },
+    "skills": {
+      "available": "Compétences disponibles",
+      "title": "Compétences de l'utilisateur"
+    },
+    "projects": {
+      "addMonth": "Ajouter un mois",
+      "addProject": "Ajouter un projet",
+      "month": "mois",
+      "monthAdded": "Mois ajouté",
+      "projectAdded": "Projet ajouté",
+      "projectName": "Nom du projet",
+      "year": "année"
+    }
+  },
+  "admin": {
+    "dictionaries": {
+      "addPosition": "Ajouter un élément",
+      "dictionary": "Référentiel",
+      "jobPosition": "Poste",
+      "project": "Projet",
+      "projectOffice": "Rattaché au bureau",
+      "subdivision": "Service"
+    },
+    "employees": {
+      "add": "Ajouter un utilisateur",
+      "added": "Utilisateur ajouté",
+      "alreadyExists": "L'utilisateur existe déjà",
+      "deleted": "Utilisateur supprimé",
+      "enterLogin": "Saisissez l'identifiant de l'employé",
+      "notFound": "Utilisateur introuvable",
+      "columns": {
+        "admin": "Admin",
+        "birthday": "Date de naissance",
+        "jobPosition": "Poste",
+        "location": "Ville",
+        "login": "Identifiant",
+        "projectOffice": "Rattaché au bureau",
+        "projects": "Projets",
+        "subdivision": "Service",
+        "telNumber": "Téléphone",
+        "terminationDate": "Date de départ",
+        "username": "Nom",
+        "whenCreated": "Date d'arrivée"
+      }
+    },
+    "holidays": {
+      "allDays": "Jours de repos et fériés : {{count}}",
+      "allWork": "Jours ouvrés : {{count}}",
+      "downloadHint": "Téléchargez la version actuelle ici :",
+      "downloadOption": "Lors du téléchargement, choisissez : Последний набор (UFR-8)",
+      "hoursPerWeek": "{{hours}} h/semaine : {{count}}",
+      "loading": "Veuillez patienter...",
+      "notLoaded": "Le calendrier des jours ouvrés n'a pas été chargé.",
+      "preHoliday": "Veille de jour férié",
+      "title": "Calendrier des jours ouvrés",
+      "upload": "Charger un fichier",
+      "weekend": "Jour de repos",
+      "workday": "Jour ouvré",
+      "workHours": "Heures de travail"
+    },
+    "settings": {
+      "pageTitle": "Titre de la page",
+      "title": "Paramètres"
+    },
+    "skills": {
+      "add": "Ajouter une compétence",
+      "deleteLogo": "Supprimer le logo",
+      "hint": "Indication",
+      "name": "Nom"
+    }
+  }
+}
