@@ -24,8 +24,8 @@ export class CalendarBlockComponent implements OnInit {
   date?: DateCalendar;
 
   public daysInMonth: number[];
-  /** Short weekday names in the current locale, Monday first. */
-  public readonly weekdays = moment.weekdaysShort(true);
+  /** Two-letter weekday names in the current locale, Monday first like the grid (whatever the locale's first day). */
+  public readonly weekdays = [1, 2, 3, 4, 5, 6, 0].map((day) => moment.weekdaysMin(day));
 
   constructor() {}
 

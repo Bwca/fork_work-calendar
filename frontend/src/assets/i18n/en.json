@@ -16,7 +16,7 @@
     "notSpecified": "Not specified",
     "notSpecifiedOther": "Not specified / Other",
     "operationSucceeded": "Done",
-    "peopleCount": "{{count}} people",
+    "peopleCount": "{{count}}",
     "position": "Item",
     "positionDeleted": "Item deleted",
     "project": "Project",
@@ -134,12 +134,12 @@
     "employee": "Employee"
   },
   "people": {
-    "subtotal": "Total: {{count}} people",
-    "total": "All: {{count}} people"
+    "subtotal": "Total: {{count}}",
+    "total": "Overall: {{count}}"
   },
   "projectsTeams": {
     "fte": "{{value}} p/m",
-    "fteWithPeople": "{{value}} p/m ({{count}} people)",
+    "fteWithPeople": "{{value}} p/m, headcount: {{count}}",
     "peopleOnProject": "(People on the project: {{value}})"
   },
   "profile": {
