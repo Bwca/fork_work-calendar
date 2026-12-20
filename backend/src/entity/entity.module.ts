@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { FollowSchema } from './schemas/follow.schemas';
-import { HolidaysSchema } from './schemas/holidays.schemas';
+import { HolidayCalendarSchema } from './schemas/holiday-calendar.schemas';
 import { JobPositionSchema } from './schemas/job-position.schemas';
 import { ProjectOfficeSchema } from './schemas/project-office.schemas';
 import { ProjectSchema } from './schemas/project.schemas';
@@ -19,7 +19,7 @@ const mongoModule = MongooseModule.forFeature([
   { name: 'Project', schema: ProjectSchema },
   { name: 'Tasks', schema: TaskSchema },
   { name: 'Subdivision', schema: SubdivisionSchema },
-  { name: 'Holidays', schema: HolidaysSchema },
+  { name: 'HolidayCalendars', schema: HolidayCalendarSchema },
   { name: 'Follow', schema: FollowSchema },
   { name: 'Settings', schema: SettingsSchema },
   { name: 'RefreshToken', schema: RefreshTokenSchema },

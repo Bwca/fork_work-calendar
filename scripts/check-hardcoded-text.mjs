@@ -10,7 +10,7 @@ import { join, relative } from 'node:path';
 // Files whose Cyrillic text is data, not UI: say why when adding one.
 const ALLOWED = [
   // Column headers of the government production-calendar CSV that admins upload.
-  'src/app/shared/models/holidays.model.ts',
+  'src/app/admin/components/holidays/importers/russian-production-calendar.ts',
 ];
 
 const CYRILLIC = /[\u0400-\u04FF]/;

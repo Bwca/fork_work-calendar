@@ -11,6 +11,7 @@
     [class.selected]="selected"
     [class.focused]="focused"
     [ngClass]="[date | transformTaskType: tasks, date | isHolidayDayForNgbModel: holidays]"
+    [title]="date | holidayName: holidays"
   >
     {{ date.day }}
   </span>

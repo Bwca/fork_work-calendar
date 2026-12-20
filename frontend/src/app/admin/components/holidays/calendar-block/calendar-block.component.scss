@@ -10,12 +10,6 @@
   color: #4b830d;
 }
 
-.holidays-list {
-  font-size: 12px;
-  line-height: 16px;
-  text-align: center;
-}
-
 .day-of-week,
 .date-grid {
   display: grid;
@@ -35,9 +29,11 @@
   margin-top: 10px;
 }
 
-.date-grid div {
+.date-grid button {
   position: relative;
+  padding: 0;
   border: 0;
+  background: none;
   width: 30px;
   height: 30px;
   font-size: 12px;
@@ -51,11 +47,16 @@
   }
 }
 
-.holiday {
+.date-grid .holiday {
   background-color: #c5e1a5;
 }
-.pre-holiday {
+.date-grid .pre-holiday {
   background-color: rgba(197, 225, 165, 0.36);
+}
+// A working day moved onto a weekly day off
+.date-grid .moved {
+  text-decoration: underline;
+  font-weight: bold;
 }
 
 // Month and weekday names come from the moment locale, which lowercases them in some languages.

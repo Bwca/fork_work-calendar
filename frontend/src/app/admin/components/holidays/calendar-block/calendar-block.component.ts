@@ -1,81 +1,66 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, OnChanges, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import moment from 'moment';
 
-interface DateCalendar {
-  year: string;
-  month: number;
+import { HolidayCalendar } from '../../../../shared/models/holiday-calendar.model';
+import { dayKind, DayKind, specialDay } from '../../../../shared/utils/holiday-calendar.utils';
+
+interface BlockDay {
+  date: string;
+  day: number;
+  kind: DayKind;
+  /** A working day on a weekly day off */
+  moved: boolean;
+  title: string;
 }
 
+/** One month of a holiday calendar; clicking a day asks to edit it. */
 @Component({
   selector: 'app-calendar-block',
   templateUrl: './calendar-block.component.html',
   styleUrls: ['./calendar-block.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
 })
-export class CalendarBlockComponent implements OnInit {
+export class CalendarBlockComponent implements OnChanges {
   private readonly translate = inject(TranslateService);
 
-  @Input()
-  days: string;
+  @Input() calendar: HolidayCalendar;
+  @Input() year: number;
+  /** 1-12 */
+  @Input() month: number;
+  @Output() dayClick = new EventEmitter<string>();
 
-  @Input()
-  date?: DateCalendar;
-
-  public daysInMonth: number[];
+  public monthName: string;
+  /** Grid column of the 1st (Monday first) */
+  public firstColumn: number;
+  public days: BlockDay[] = [];
   /** Two-letter weekday names in the current locale, Monday first like the grid (whatever the locale's first day). */
   public readonly weekdays = [1, 2, 3, 4, 5, 6, 0].map((day) => moment.weekdaysMin(day));
 
-  constructor() {}
-
-  ngOnInit() {
-    this.daysInMonth = this.getDaysInMonth(this.date);
-  }
-
-  public getDayNumber(): string {
-    if (!this.date) {
-      return '1';
+  ngOnChanges(): void {
+    const first = moment({ year: this.year, month: this.month - 1, day: 1 });
+    this.monthName = first.format('MMMM');
+    this.firstColumn = first.isoWeekday();
+    this.days = [];
+    for (const date = first.clone(); date.month() === this.month - 1; date.add(1, 'day')) {
+      const key = date.format('YYYY-MM-DD');
+      const kind = dayKind(this.calendar, date);
+      const special = specialDay(this.calendar, key);
+      const label = this.translate.instant(
+        kind === 'HOLIDAY'
+          ? 'admin.holidays.weekend'
+          : kind === 'PRE_HOLIDAY'
+            ? 'admin.holidays.preHoliday'
+            : 'admin.holidays.workday'
+      );
+      this.days.push({
+        date: key,
+        day: date.date(),
+        kind,
+        moved: special?.type === 'WORKING',
+        title: special?.name ? `${special.name} (${label})` : label,
+      });
     }
-    const date = new Date(`${this.date.year}-${this.date.month}-01`);
-    const dayNumber = date.getDay();
-    return dayNumber === 0 ? '7' : `${dayNumber}`;
-  }
-
-  public getMonthName(month: number) {
-    return moment()
-      .month(month - 1)
-      .format('MMMM');
-  }
-
-  public getDateOfMonth(year: string, month: number): string {
-    return `${year}-${month}-01`;
-  }
-
-  public getDaysInMonth(date: DateCalendar): number[] {
-    const days = new Date(Number(date.year), date.month, 0).getDate();
-    return new Array(days - 1).fill(0).map((x, i) => i + 2);
-  }
-
-  public isHoliday(day: number): boolean {
-    return this.prepareDaysArr(this.days).includes(`${day}`);
-  }
-
-  public isPreHoliday(day: number): boolean {
-    return this.prepareDaysArr(this.days).includes(`${day}*`);
-  }
-
-  public prepareDaysArr(data: string) {
-    return data.split(',');
-  }
-
-  public getTitle(day: number): string {
-    if (this.isHoliday(day)) {
-      return this.translate.instant('admin.holidays.weekend');
-    }
-    if (this.isPreHoliday(day)) {
-      return this.translate.instant('admin.holidays.preHoliday');
-    }
-    return this.translate.instant('admin.holidays.workday');
   }
 }

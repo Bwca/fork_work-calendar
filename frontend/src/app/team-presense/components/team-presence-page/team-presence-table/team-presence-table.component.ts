@@ -1,6 +1,15 @@
-import { ChangeDetectionStrategy, Component, HostBinding, Input, OnChanges, SimpleChanges } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostBinding,
+  inject,
+  Input,
+  OnChanges,
+  SimpleChanges,
+} from '@angular/core';
 import moment from 'moment';
-import { HolidaysModel } from '../../../../shared/models/holidays.model';
+import { ContextStoreService } from '../../../../core/store/context-store.service';
+import { HolidayCalendar } from '../../../../shared/models/holiday-calendar.model';
 import { PresenceModel } from '../../../../shared/models/presence.page.model';
 
 @Component({
@@ -20,8 +29,12 @@ export class TeamPresenceTableComponent implements OnChanges {
   @Input()
   date: moment.Moment;
 
+  /** All holiday calendars: each row uses its person's; the header the viewer's. */
   @Input()
-  holidays: HolidaysModel[];
+  holidays: HolidayCalendar[];
+
+  private readonly contextStore = inject(ContextStoreService);
+  public readonly viewer = this.contextStore.getCurrentUser();
 
   @Input()
   @HostBinding('class.blur')

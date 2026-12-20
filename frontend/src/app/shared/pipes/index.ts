@@ -1,6 +1,8 @@
 import { AvatarSourcePipe } from './avatar-source.pipe';
 import { IsHolidayDayForNgbModelPipe } from './calendar/is-holiday-day-for-ngb-model.pipe';
 import { IsHolidayDataPipe } from './calendar/is-holidays-data.pipe';
+import { CalendarForPipe } from './calendar/calendar-for.pipe';
+import { HolidayNamePipe } from './calendar/holiday-name.pipe';
 import { TransformTaskTypePipe } from './calendar/transform-task-type.pipe';
 import { ColorSubdivisionPipe } from './color-subdivision.pipe';
 import { CurrentProjectsPipe } from './current-projects.pipe';
@@ -29,6 +31,8 @@ export const pipes = [
   IsWeekendDayPipe,
   IsCurrentDayPipe,
   IsHolidayDataPipe,
+  CalendarForPipe,
+  HolidayNamePipe,
   UsernameToArrPipe,
   FollowUsersFilterPipe,
   IsHolidayDayForNgbModelPipe,

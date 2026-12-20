@@ -1,40 +1,87 @@
-.file-input-wrapper {
-  max-width: 500px;
-  padding: 20px;
-}
-
 .page-title {
   font-size: 18px;
   font-weight: bold;
   padding: 10px 0 20px;
 }
 
-.infoblock {
-  display: grid;
-  grid-template-columns: repeat(2, 50%);
-  margin-bottom: 30px;
+.toolbar,
+.import-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
 }
 
-.empty-data {
-  padding: 30px 0;
+.calendar-select {
+  min-width: 280px;
+}
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin: 8px 0 16px;
+}
+
+.offices {
+  min-width: 360px;
+}
+
+.other-calendar,
+.note {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+}
+
+.label {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.weekend mat-checkbox {
+  text-transform: capitalize;
+}
+
+.import {
+  max-width: 820px;
+  padding: 12px 16px;
+  border: 1px solid #c5e1a5;
+  margin-bottom: 16px;
+
+  .sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .note {
+    margin-top: 4px;
+  }
 }
 
 .holidays-wrapper {
   display: grid;
   grid-template-columns: 300px 1fr;
-  grid-template-rows: 42px 1fr;
+  grid-template-rows: 48px 1fr;
   grid-gap: 20px;
   grid-template-areas: 'head head' 'info calendar';
-
   margin: 20px 0;
+
+  &.busy {
+    opacity: 0.6;
+    pointer-events: none;
+  }
 }
 
 .holidays-year {
   grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 28px;
   color: #4b830d;
-  padding-left: 30px;
-  line-height: 42px;
+  padding-left: 20px;
   background-color: rgba(197, 225, 165, 0.36);
 }
 
@@ -42,6 +89,10 @@
   width: 300px;
   padding-left: 30px;
   grid-area: info;
+
+  .note {
+    margin-top: 12px;
+  }
 }
 
 .year-wrapper {
@@ -50,25 +101,4 @@
   justify-content: end;
   grid-template-columns: repeat(3, 240px);
   grid-gap: 10px;
-}
-
-.filter {
-  display: grid;
-  grid-template-columns: repeat(10, 80px);
-  grid-gap: 2px;
-
-  div {
-    padding: 3px 5px;
-    text-align: center;
-    background-color: rgba(197, 225, 165, 0.36);
-
-    &:hover {
-      background-color: #c5e1a5;
-      cursor: pointer;
-    }
-
-    &.active {
-      background-color: #c5e1a5;
-    }
-  }
 }

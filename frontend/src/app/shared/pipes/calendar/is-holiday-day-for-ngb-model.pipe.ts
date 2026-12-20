@@ -1,40 +1,17 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import moment from 'moment';
-import { HolidaysModel, MonthNumber } from '../../models/holidays.model';
 
-@Pipe({
-  name: 'isHolidayDayForNgbModel',
-  standalone: false,
-})
+import { HolidayCalendar } from '../../models/holiday-calendar.model';
+import { dayKind } from '../../utils/holiday-calendar.utils';
+
+/** The day_* CSS class of a datepicker date in a holiday calendar. */
+@Pipe({ name: 'isHolidayDayForNgbModel', standalone: false })
 export class IsHolidayDayForNgbModelPipe implements PipeTransform {
-  transform(dateSrc: NgbDateStruct, holidays: HolidaysModel[]): string {
-    if (!dateSrc || !holidays?.length) {
-      return `day_WORK`;
+  transform(date: NgbDateStruct, calendar: HolidayCalendar | null): string {
+    if (!date) {
+      return 'day_WORK';
     }
-
-    const dateMoment = {
-      year: dateSrc.year,
-      month: dateSrc.month - 1,
-      day: dateSrc.day,
-    };
-
-    const date = moment(dateMoment);
-
-    const currentYear = holidays[0].data.find((item) => item.year === date.year().toString());
-    const monthName = MonthNumber[date.month()];
-    const arr = currentYear && currentYear[monthName] && currentYear[monthName].split(',');
-
-    const isHoliday = arr ? arr.includes(`${date.format('D')}`) : false;
-    if (isHoliday) {
-      return `day_HOLIDAY`;
-    }
-
-    const isPreHoliday = arr ? arr.includes(`${date.format('D')}*`) : false;
-    if (isPreHoliday) {
-      return `day_PRE_HOLIDAY`;
-    }
-
-    return `day_WORK`;
+    return `day_${dayKind(calendar, moment({ year: date.year, month: date.month - 1, day: date.day }))}`;
   }
 }

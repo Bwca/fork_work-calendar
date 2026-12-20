@@ -6,12 +6,12 @@ import { BehaviorSubject, combineLatest, forkJoin, Observable, Subscription } fr
 import { distinctUntilChanged, filter, first, map, share, switchMap, tap } from 'rxjs/operators';
 import { EmployeeApiService } from 'src/app/core/services/employee-api.service';
 import { DictionaryApiService } from '../../../core/services/dictionary-api.service';
-import { HolidaysApiService } from '../../../core/services/holidays-api.service';
+import { HolidayCalendarsApiService } from '../../../core/services/holiday-calendars-api.service';
 import { TaskApiService } from '../../../core/services/task-api.service';
 import { ContextStoreService } from '../../../core/store/context-store.service';
 import { SelectInputDataModel } from '../../../shared/components/single-select/single-select.component';
 import { DictionaryModel } from '../../../shared/models/dictionary.model';
-import { HolidaysModel } from '../../../shared/models/holidays.model';
+import { HolidayCalendar } from '../../../shared/models/holiday-calendar.model';
 import { PresenceModel } from '../../../shared/models/presence.page.model';
 
 @Component({
@@ -31,7 +31,7 @@ export class TeamPresencePageComponent implements OnInit, OnDestroy {
   public monthDays$: Observable<moment.Moment[]>;
 
   public filtersForm: UntypedFormGroup;
-  public holidays: HolidaysModel[];
+  public holidays: HolidayCalendar[];
   public projects: SelectInputDataModel[];
   public jobPositions: SelectInputDataModel[];
   public subdivisions: SelectInputDataModel[];
@@ -47,7 +47,7 @@ export class TeamPresencePageComponent implements OnInit, OnDestroy {
     private router: Router,
     private fb: UntypedFormBuilder,
     private dictionaryApi: DictionaryApiService,
-    private holidaysApi: HolidaysApiService,
+    private holidaysApi: HolidayCalendarsApiService,
     private contextStoreService: ContextStoreService,
     private employeeApiService: EmployeeApiService
   ) {}
@@ -81,7 +81,7 @@ export class TeamPresencePageComponent implements OnInit, OnDestroy {
 
   private getCommonData() {
     const locations$ = this.employeeApiService.getEmployeesLocations();
-    const holidays$ = this.holidaysApi.getAllHolidays();
+    const holidays$ = this.holidaysApi.getAll();
     const projects$ = this.dictionaryApi.getAll('project');
     const jobPositions$ = this.dictionaryApi.getAll('jobPosition');
     const projectOffices$ = this.dictionaryApi.getAll('projectOffice');
