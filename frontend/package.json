@@ -12,7 +12,7 @@
     "build:test": "npm run preBuild && ng build --configuration=test --base-href /work-calendar/",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "ng e2e"
+    "prepare": "cd .. && husky frontend/.husky"
   },
   "private": true,
   "dependencies": {
@@ -47,35 +47,24 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "22.3.2",
+    "@angular/build": "^22.3.2",
     "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.4",
     "@angular/language-service": "22.3.4",
-    "@types/jasmine": "~3.6.0",
-    "@types/jasminewd2": "2.0.8",
+    "@eslint/js": "^10.0.1",
     "@types/lodash": "^4.17.28",
     "@types/node": "^24.19.5",
     "@types/papaparse": "^5.5.3",
-    "codelyzer": "^6.0.0",
+    "angular-eslint": "22.8.0",
+    "eslint": "^10.14.0",
     "git-repo-info": "2.1.1",
-    "husky": "4.2.5",
+    "husky": "^9.1.7",
     "istanbul-lib-instrument": "^6.0.3",
-    "jasmine-core": "~3.6.0",
-    "jasmine-spec-reporter": "~5.0.0",
-    "karma": "6.4.4",
-    "karma-chrome-launcher": "~3.1.0",
-    "karma-coverage-istanbul-reporter": "3.0.3",
-    "karma-jasmine": "~4.0.0",
-    "karma-jasmine-html-reporter": "^1.5.0",
-    "prettier": "2.1.1",
-    "pretty-quick": "3.0.0",
-    "protractor": "7.0.0",
-    "ts-node": "9.0.0",
-    "tslint": "6.1.3",
-    "typescript": "6.0.3"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "pretty-quick --staged"
-    }
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "pretty-quick": "^4.2.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vitest": "^5.1.2"
   }
 }

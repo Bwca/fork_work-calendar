@@ -123,7 +123,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
   private getNumberOfUsersBySubdivision(subdivison: string, users: Employee[]): boolean {
     return !!users.reduce((acc, user) => {
       if (user.subdivision?.name === subdivison && user.projectsNew?.length && this.isAnyCurrentProject(user)) {
-        return (acc = acc + 1);
+        return acc + 1;
       }
       return acc;
     }, 0);

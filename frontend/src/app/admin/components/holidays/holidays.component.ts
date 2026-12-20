@@ -21,7 +21,7 @@ export class HolidaysComponent implements OnInit {
   public buttonText = 'Загрузить файл';
   public fileControl: UntypedFormControl;
 
-  public isLoading: Boolean = true;
+  public isLoading = true;
 
   constructor(private holidaysService: HolidaysApiService) {}
 

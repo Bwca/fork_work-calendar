@@ -1,16 +1,14 @@
 language: node_js
 node_js:
-  - '12'
-dist: trusty
+  - '24'
+dist: jammy
 sudo: required
 branches:
   only:
     - master
-before_script:
-  - npm install -g @angular/cli
 script:
   - cd frontend
-  - npm install
+  - npm ci
   - npm run build:test
   - cd ..
 deploy:

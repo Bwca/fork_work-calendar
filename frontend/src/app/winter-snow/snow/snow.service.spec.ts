@@ -3,14 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { SnowService } from './snow.service';
 
 describe('SnowService', () => {
-  let service: SnowService;
+  it('adds snowflakes to the page and removes them when destroyed', () => {
+    TestBed.configureTestingModule({ providers: [SnowService] });
+    TestBed.inject(SnowService);
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(SnowService);
-  });
+    expect(document.querySelectorAll('.snowflake').length).toBeGreaterThan(0);
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+    TestBed.resetTestingModule();
+
+    expect(document.querySelectorAll('.snowflake').length).toBe(0);
   });
 });

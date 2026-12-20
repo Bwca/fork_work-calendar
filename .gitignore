@@ -56,3 +56,6 @@ Thumbs.db
 
 
 git-info.json
+
+# Angular CLI cache
+.angular/

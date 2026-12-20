@@ -55,7 +55,7 @@ export class SingleSelectComponent implements OnInit, ControlValueAccessor, OnDe
 
   ngOnInit(): void {
     this.controlSubscription = this.control.valueChanges.subscribe((element: SelectInputDataModel) =>
-      this.onSelectChange(!!element ? element : null)
+      this.onSelectChange(element ? element : null)
     );
   }
 
