@@ -132,7 +132,7 @@ export class UserDto {
   birthdayHideYear: boolean;
 }
 
-/** Получение последних активных проектов */
+/** The latest active projects */
 function lastProjectsMapper(val: null, src: UserEntity): LastProjectDto[] {
   if (!src.projectsNew) {
     return [];
@@ -161,14 +161,14 @@ function lastProjectsMapper(val: null, src: UserEntity): LastProjectDto[] {
         (m) => m.year === lastMetadata.year && m.month === lastMetadata.month
       );
 
-      /** Если нет проекта в последнем месяце, то проект не включаем */
+      /** Skip projects missing from the latest month */
       if (!projectLastMetadata) {
         return null;
       }
 
       const projectLastMetadataDate = moment(`${projectLastMetadata}-${projectLastMetadata.year}`, 'M-YYYY');
 
-      /** Если последний месяц был больше 3х месяцев назад, то проект не включаем */
+      /** Skip projects whose latest month is more than 3 months ago */
       if (currentDate.diff(projectLastMetadataDate, 'months') > 3) {
         return null;
       }

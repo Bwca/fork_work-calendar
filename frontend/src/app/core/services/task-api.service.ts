@@ -46,7 +46,7 @@ export class TaskApiService {
   public addResolution(taskId: string, inputFile: InputFile): Observable<TaskModel> {
     const formData = new FormData();
 
-    /** Добавляем файл для случаев с файловым хранилищем */
+    /** Add the file when a file storage is configured */
     if (inputFile && inputFile.file) {
       formData.append('file', inputFile.file);
     }

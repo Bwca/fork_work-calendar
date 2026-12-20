@@ -4,16 +4,16 @@ import { FileStorageService } from './services/file-storage.service';
 import { MinioStorageService } from './services/minio-storage.service';
 
 /**
- * Подмена реализации файлового хранилища на выбранную в настройках.
+ * Provides the file storage implementation chosen in the settings.
  */
 const config = getConfig();
 const fileStorageProvider: Provider = {
   provide: FileStorageService,
-  useValue: config.FEATURE_FILE_STORAGE === 'YES' ? new MinioStorageService() : new FileStorageService()
+  useValue: config.FEATURE_FILE_STORAGE === 'YES' ? new MinioStorageService() : new FileStorageService(),
 };
 
 @Module({
   providers: [fileStorageProvider],
-  exports: [fileStorageProvider]
+  exports: [fileStorageProvider],
 })
 export class FileStorageModule {}

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Fails when source files contain Cyrillic text outside comments, so UI and message text
-// goes into the translation files instead of being hardcoded. With --languages <dir>, also fails
-// on language codes of the translations in <dir> (e.g. 'ru', "en-US", { fr: ... }): which
-// languages a deployment uses is a setting, so code must not name them.
-// Usage: node scripts/check-hardcoded-text.mjs [--languages <dir>] <dir> [<dir> ...]
+// Fails when source files contain Cyrillic text, comments included: UI and message text goes into
+// the translation files instead of being hardcoded, and comments are written in English. With
+// --languages <dir>, also fails on language codes of the translations in <dir> (e.g. 'ru', "en-US",
+// { fr: ... }) outside comments: which languages a deployment uses is a setting, so code must not
+// name them.
+// Usage: node scripts/check-hardcoded-text.mjs [--languages <dir>] <dir or file> [...]
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -33,6 +34,10 @@ const LANGUAGE_CODE = codes.length
   : null;
 
 function* sourceFiles(dir) {
+  if (!statSync(dir).isDirectory()) {
+    yield dir;
+    return;
+  }
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) {
@@ -40,7 +45,7 @@ function* sourceFiles(dir) {
         // testing/ holds test helpers, like specs
         yield* sourceFiles(path);
       }
-    } else if (/\.(ts|html)$/.test(name) && !/\.spec\.ts$/.test(name)) {
+    } else if (/\.(ts|html|scss|m?js)$/.test(name) && !/\.spec\.ts$/.test(name)) {
       yield path;
     }
   }
@@ -62,21 +67,22 @@ for (const root of roots) {
     if (ALLOWED.some((allowed) => shown.endsWith(allowed))) {
       continue;
     }
-    stripComments(readFileSync(file, 'utf8'))
-      .split('\n')
-      .forEach((line, i) => {
-        if (CYRILLIC.test(line)) {
-          problems.push(`${shown}:${i + 1}: ${line.trim()}`);
-        } else if (LANGUAGE_CODE?.test(line)) {
-          problems.push(`${shown}:${i + 1}: language code: ${line.trim()}`);
-        }
-      });
+    const text = readFileSync(file, 'utf8');
+    const code = /\.(ts|html)$/.test(file) ? stripComments(text).split('\n') : [];
+    text.split('\n').forEach((line, i) => {
+      if (CYRILLIC.test(line)) {
+        problems.push(`${shown}:${i + 1}: ${line.trim()}`);
+      } else if (LANGUAGE_CODE?.test(code[i] ?? '')) {
+        problems.push(`${shown}:${i + 1}: language code: ${line.trim()}`);
+      }
+    });
   }
 }
 
 if (problems.length) {
   console.error(
-    'Hardcoded text found; move text to the translation files, and take languages from the settings:\n' +
+    'Hardcoded text found; move text to the translation files, write comments in English, ' +
+      'and take languages from the settings:\n' +
       problems.join('\n')
   );
   process.exit(1);

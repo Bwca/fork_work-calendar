@@ -29,7 +29,7 @@ export class ProjectTeamsTerminatedEmployeesFilterPipe implements PipeTransform 
     });
   }
 
-  /** Отсеять сотрудников, уволившихся до начала выбранного месяца */
+  /** Leaves out employees who left before the selected month */
   private filterTerminatedEmployeesByStartOfMonth(employee: Employee, startOfMonth: Moment): boolean {
     if (!employee.terminationDate) {
       return true;

@@ -37,7 +37,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
 
   public users: Employee[];
 
-  /** уникальные города пользователей */
+  /** Users' cities, without duplicates */
   public location: Set<string> = new Set();
 
   public filtersForm: UntypedFormGroup;
@@ -49,10 +49,10 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
 
   private unsubscriber$ = new Subject<void>();
 
-  /** всего человек */
+  /** Number of people */
   public totalUsers: number;
 
-  /** все подразделения */
+  /** All departments */
   /** Subdivisions to count per city: id (or NOT_SPECIFIED) and display name. */
   public allSubdivisions: { value: string; title: string }[];
 
@@ -84,7 +84,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
     this.unsubscriber$.next();
     this.unsubscriber$.complete();
   }
-  /** инициализировать форму */
+  /** Builds the filter form */
   private initFilterForm(filters?: Params): void {
     this.filtersForm = this.fb.group({
       month: [moment()],
@@ -96,7 +96,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
     }
   }
 
-  /** подписка за изменение контролов */
+  /** Reacts to filter changes */
   private subscribeToFormControlChange(): void {
     this.filtersForm.valueChanges.pipe(takeUntil(this.unsubscriber$)).subscribe((filters) => {
       const { month, ...otherFilters } = filters;
@@ -106,7 +106,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
     });
   }
 
-  /** подписаться на изменение роута */
+  /** Reacts to route changes */
   private subscribeToRouteChange(): void {
     this.route.queryParams.pipe(takeUntil(this.unsubscriber$)).subscribe((res) => {
       this.filtersForm.patchValue(res, { emitEvent: false });
@@ -125,7 +125,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
   private getData() {
     this.loadInProgress = true;
     const users$ = this.employeeApiService.loadAllEmployees().pipe(
-      // Если уже уволился
+      // Already left the company
       map((users) =>
         users.filter((user) => (user.terminationDate ? new Date(user.terminationDate) > new Date() : true))
       ),

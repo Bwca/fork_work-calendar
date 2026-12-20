@@ -58,7 +58,7 @@ export class UserSearchComponent implements OnInit {
   }
 
   onFilterBlur() {
-    /** Таймаут нужен, чтоб успела отработать навигация */
+    /** The timeout lets the navigation finish */
     setTimeout(() => {
       this.showDropdown = false;
       this.filter = '';
@@ -69,8 +69,8 @@ export class UserSearchComponent implements OnInit {
   }
 
   /**
-   * Если результат один, то переходим на присутствие пользователя
-   * Если результатов несколько, то переходим на список
+   * One result opens that user's presence;
+   * several open the list of people
    */
   onFilterEnterPress() {
     if (!this.filteredEmployees.length) {

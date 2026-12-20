@@ -4,7 +4,7 @@ import moment from 'moment';
 import { BehaviorSubject, interval, Observable, of } from 'rxjs';
 import { catchError, filter, map, switchMap, tap } from 'rxjs/operators';
 
-/** Сервис дает возможность просмотра информации из гита по последнему коммиту сборки */
+/** Git info about the build's last commit */
 @Injectable({
   providedIn: 'root',
 })
@@ -31,17 +31,17 @@ export class GitInfoService {
       });
   }
 
-  /** Возвращает проверку обновления версии гита */
+  /** Whether a newer version has been deployed */
   public checkIsVersionUpdated(): Observable<boolean> {
     return this.isVersionUpdated$;
   }
 
-  /** Сбрасывает результаты проверки версии */
+  /** Resets the version check */
   public removeVersionUpdated(): void {
     this.isVersionUpdated$.next(false);
   }
 
-  /** Получение инфы в виде строки */
+  /** The info as a string */
   public getVersionAsString(): Observable<string> {
     return this.version$.pipe(
       filter((v) => !!v),
@@ -54,7 +54,7 @@ export class GitInfoService {
     );
   }
 
-  /** Добавляет возможность смотреть инфу по гиту из консоли */
+  /** Makes the git info available from the browser console */
   private addGitInfoToConsole(): void {
     window['gitInfo'] = () => {
       const info = {

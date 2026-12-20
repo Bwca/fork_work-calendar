@@ -12,8 +12,8 @@ export class LdapService {
   constructor(private configService: Config) {}
 
   /**
-   * Находит пользователя через учётку читателя и проверяет его пароль bind-ом.
-   * При add = true (админ добавляет сотрудника) достаточно успешного bind.
+   * Finds the user with the reader account and checks the password by binding as the user.
+   * With add = true (an administrator adds an employee) a successful bind is enough.
    */
   public async auth(credentials: LoginModel, add?: boolean): Promise<UserDto> {
     const client = new Client({ url: this.configService.LDAP_SERVER_URL });

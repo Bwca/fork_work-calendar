@@ -133,7 +133,7 @@ export class ProfileProjectsComponent implements OnInit, OnChanges {
       });
   }
 
-  /** отфильтровать проекты для выбора при имеющихся */
+  /** Projects to choose from, without those already added */
   private filterProjectsToChoose(selectableProjects: DictionaryModel[]): DictionaryModel[] {
     const currentProjectsIds = this.projects.map((project) => project.project_id);
     return selectableProjects.filter((project) => {

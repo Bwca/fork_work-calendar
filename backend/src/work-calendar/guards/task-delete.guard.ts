@@ -5,7 +5,7 @@ import { AdminActionGuard } from '../../profile/guards/admin-action.guard';
 import { TaskService } from '../services/task.service';
 import { TokenService } from '../services/token.service';
 
-/** Guard для контроля запроса удаления Задачи */
+/** Allows deleting a presence entry to administrators and, before it starts, to its owner */
 @Injectable()
 export class TaskDeleteGuard implements CanActivate {
   constructor(
@@ -22,7 +22,7 @@ export class TaskDeleteGuard implements CanActivate {
       return false;
     }
 
-    /** администратор может удалять без доп. проверок ниже */
+    /** Administrators may delete without the checks below */
     if (await this.adminActionGuard.canActivate(context)) {
       return true;
     }
@@ -30,7 +30,7 @@ export class TaskDeleteGuard implements CanActivate {
     const authUser = await this.tokenService.verifyByRequesAndGetUser(request);
     const task = await this.taskService.getTaskById(taskId);
 
-    /** владелец может удалить свое событие, которое еще не началось */
+    /** Owners may delete their own entries that have not started yet */
     return task.employee === authUser.mailNickname && moment(task.dateStart).isSameOrAfter(moment(), 'day');
   }
 }

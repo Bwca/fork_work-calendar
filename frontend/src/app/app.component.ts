@@ -51,7 +51,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.contextStoreService.settings$.subscribe((s) => this.addGitVersionToPageTitle(s?.TITLE));
   }
 
-  /** отправить на бэк последнее время онлайна */
+  /** Sends the last time online to the backend */
 
   private thirdSeptemberAnimations() {
     const now = moment();
@@ -93,7 +93,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.configurationApi.loadSettings().subscribe((res) => this.contextStoreService.settings$.next(res));
   }
 
-  /** Добавление версии в заголовок */
+  /** Adds the version to the page title */
   private addGitVersionToPageTitle(title: string): void {
     const currentTitle = title || this.title.getTitle();
 

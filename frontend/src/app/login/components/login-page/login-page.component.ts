@@ -31,7 +31,7 @@ export class LoginPageComponent implements OnInit {
   ngOnInit() {
     this.initForm();
     this.settings$ = this.contextStoreService.settings$.pipe(filter((s) => !!s));
-    /** Искуственное обнаружение изменений, чтоб подхватилось браузерное автозаполнение */
+    /** Detect changes once more so that the browser's autofill is picked up */
     setTimeout(() => this.cdr.detectChanges(), 150);
   }
 

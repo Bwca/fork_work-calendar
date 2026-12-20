@@ -39,21 +39,21 @@ export class TeamsFiltersComponent {
 
   public date$ = new BehaviorSubject<moment.Moment>(moment());
 
-  /** предыдущий месяц */
+  /** Previous month */
   public prevMonth(): void {
     const newData = this.date$.value.clone().subtract(1, 'months');
     this.date$.next(newData);
     this.changeData(newData);
   }
 
-  /** следующий месяц */
+  /** Next month */
   public nextMonth(): void {
     const newData = this.date$.value.clone().add(1, 'months');
     this.date$.next(newData);
     this.changeData(newData);
   }
 
-  /** пропатчить месяц */
+  /** Sets the month */
   public changeData(data) {
     this.filtersForm.patchValue({ month: data });
   }

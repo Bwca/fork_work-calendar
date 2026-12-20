@@ -6,7 +6,7 @@ import { FollowService } from '../services/follow.service';
 import { AdminActionGuard } from './admin-action.guard';
 import { UserEntity } from '../../entity/entities/user.entity';
 
-/** Guard для контроля запроса удаления Задачи */
+/** Allows deleting a subscription to its owner and administrators */
 @Injectable()
 export class FollowDeleteGuard implements CanActivate {
   constructor(
@@ -23,7 +23,7 @@ export class FollowDeleteGuard implements CanActivate {
       return false;
     }
 
-    /** администратор может удалять без доп. проверок ниже */
+    /** Administrators may delete without the checks below */
     if (await this.adminActionGuard.canActivate(context)) {
       return true;
     }
@@ -31,11 +31,11 @@ export class FollowDeleteGuard implements CanActivate {
     const authUser = await this.tokenService.verifyByRequesAndGetUser(request);
     const follow: FollowEntity = await this.followService.getOneFollowsByID(followId);
 
-    /** TODO: Сделать нормальную бизнесовую модель вместо подхачивания типа */
-    const follower = (follow.followerId as unknown) as UserEntity;
-    const following = (follow.followingId as unknown) as UserEntity;
+    /** TODO: use a proper domain model instead of casting the type */
+    const follower = follow.followerId as unknown as UserEntity;
+    const following = follow.followingId as unknown as UserEntity;
 
-    /** владелец может удалить свои подписки */
+    /** Owners may delete their own subscriptions */
     return follower.id.toString() === authUser.id.toString() || following.toString() === authUser.id.toString();
   }
 }

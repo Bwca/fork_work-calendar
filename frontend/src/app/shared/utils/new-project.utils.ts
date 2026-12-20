@@ -9,7 +9,7 @@ export class NewProjectUtils {
   }
 
   /**
-   * Проверяет входит-ли проект в число проектов пользователя в этом месяце
+   * Whether the project is among the user's projects this month
    */
   public static isSomeProjectAtMonth(
     projects: ProjectNewModel[],
@@ -32,7 +32,7 @@ export class NewProjectUtils {
   }
 
   /**
-   * Проверяет входит-ли текущий проект в число последних проектов пользователя.
+   * Whether the current project is among the user's latest projects.
    */
   public static isSameLastProjectAtMonth(
     projects: LastProjectModel[],

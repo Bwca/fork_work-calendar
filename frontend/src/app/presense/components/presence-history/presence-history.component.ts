@@ -59,8 +59,8 @@ export class PresenceHistoryComponent {
   }
 
   /**
-   * Попап с драг-н-дропом файла в случае если файловое хранилище включено
-   * Мапим его к формату InputFile
+   * A drag-and-drop file popup when a file storage is configured;
+   * the file is mapped to InputFile
    * */
   private getVacationApproveDialog(): Observable<InputFile> {
     const settings = this.contextStoreService.settings$.value;

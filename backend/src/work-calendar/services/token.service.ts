@@ -25,10 +25,12 @@ export class TokenService {
     const login = user.mailNickname;
     const refreshSign: JwtRefreshSignModel = {
       mailNickname: login,
-      refresh: randomUUID()
+      refresh: randomUUID(),
     };
 
-    const refreshToken = this.jwtService.sign(refreshSign, { expiresIn: this.config.JWT_REFRESH_EXPIRES as StringValue });
+    const refreshToken = this.jwtService.sign(refreshSign, {
+      expiresIn: this.config.JWT_REFRESH_EXPIRES as StringValue,
+    });
 
     await this.createOrUpdateRefreshToken(user.id, refreshToken);
 
@@ -53,13 +55,13 @@ export class TokenService {
       username: user.username,
       location: user.location,
       position: user.position,
-      email: user.email
+      email: user.email,
     };
 
     return `Bearer ${this.jwtService.sign(sign)}`;
   }
 
-  /** подтвердить валидность сеесси и получить автоизованного Пользователя по запросу */
+  /** Checks the session and returns the authenticated user of a request */
   async verifyByRequesAndGetUser(req: Request): Promise<UserEntity> {
     const authHeader = req.header('Authorization');
     const [, jwt] = authHeader.split(' ');
@@ -67,7 +69,7 @@ export class TokenService {
     return await this.verifyAndGetUser(jwt);
   }
 
-  /** подтвердить валидность сеесси и получить автоизованного Пользователя по JWT */
+  /** Checks the session and returns the authenticated user of a JWT */
   async verifyAndGetUser(jwt: string): Promise<UserEntity> {
     if (!jwt) {
       return Promise.reject('JWT not found');

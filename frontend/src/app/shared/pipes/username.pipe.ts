@@ -5,7 +5,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   standalone: false,
 })
 export class UsernamePipe implements PipeTransform {
-  /**Функция получения первых букв фамилии, имени */
+  /** Initials of the last and first name */
   transform(value: string): string {
     if (!value) {
       return;

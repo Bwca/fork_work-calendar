@@ -5,7 +5,7 @@ import moment from 'moment';
   standalone: false,
 })
 export class DatePipe implements PipeTransform {
-  /**Функция форматирования строки */
+  /** Formats a date string */
   transform(value: string, args: string): string {
     if (!value) {
       return '';

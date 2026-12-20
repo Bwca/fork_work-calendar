@@ -1,12 +1,12 @@
 import { Document } from 'mongoose';
 
 export interface FollowEntity extends Document {
-  followerId: string; // кто подписан
-  followingId: string; // на кого подписан
-  followType: FollowType; // тип подписки добавлен или в черном списке )))
+  followerId: string; // who follows
+  followingId: string; // who is followed
+  followType: FollowType; // whether the person was added or blocked
 }
 
 export enum FollowType {
   add = 'add',
-  remove = 'remove'
+  remove = 'remove',
 }
