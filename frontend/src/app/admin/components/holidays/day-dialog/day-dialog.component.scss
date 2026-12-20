@@ -1,0 +1,19 @@
+.title {
+  text-transform: capitalize;
+}
+
+.types {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.names .hint {
+  margin-bottom: 8px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.input {
+  width: 100%;
+}

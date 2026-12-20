@@ -4,11 +4,11 @@ import { InputFile } from '../../../shared/models/input-file.model';
 import { Observable, Subscription } from 'rxjs';
 import { filter, switchMap, tap } from 'rxjs/operators';
 import { EmployeeApiService } from '../../../core/services/employee-api.service';
-import { HolidaysApiService } from '../../../core/services/holidays-api.service';
+import { HolidayCalendarsApiService } from '../../../core/services/holiday-calendars-api.service';
 import { TaskApiService } from '../../../core/services/task-api.service';
 import { ContextStoreService } from '../../../core/store/context-store.service';
 import { Employee } from '../../../shared/models/employee.model';
-import { HolidaysModel } from '../../../shared/models/holidays.model';
+import { HolidayCalendar } from '../../../shared/models/holiday-calendar.model';
 import { TaskModel } from '../../../shared/models/tasks.model';
 import { TaskMapperService } from '../../../shared/services/task-mapper.service';
 
@@ -22,7 +22,7 @@ import { TaskMapperService } from '../../../shared/services/task-mapper.service'
 export class PresencePageComponent implements OnInit, OnDestroy {
   public selectedUser: Employee;
   public currentUser: Employee;
-  public holidays$: Observable<HolidaysModel[]>;
+  public calendars$: Observable<HolidayCalendar[]>;
   private getCurrentUserSub = new Subscription();
   public tasks: TaskModel[] = [];
   public tasksToCalendar: TaskModel[] = [];
@@ -33,12 +33,12 @@ export class PresencePageComponent implements OnInit, OnDestroy {
     private tasksApi: TaskApiService,
     private tasksMapper: TaskMapperService,
     private employeeApiService: EmployeeApiService,
-    private holidaysService: HolidaysApiService
+    private holidayCalendarsApi: HolidayCalendarsApiService
   ) {}
 
   ngOnInit() {
     this.checkRoute();
-    this.holidays$ = this.holidaysService.getAllHolidays();
+    this.calendars$ = this.holidayCalendarsApi.getAll();
     this.currentUser = this.contextStoreService.getCurrentUser();
   }
 

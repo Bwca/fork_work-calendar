@@ -1,19 +1,23 @@
 <div class="calendar">
-  <div class="month-indicator">
-    <div>{{ getMonthName(date.month) }}</div>
-  </div>
-  <div class="holidays-list">{{ days }}</div>
+  <div class="month-indicator">{{ monthName }}</div>
   <div class="day-of-week">
-    @for (weekday of weekdays; track weekday) {
+    @for (weekday of weekdays; track $index) {
       <div>{{ weekday }}</div>
     }
   </div>
   <div class="date-grid">
-    <div [ngStyle]="{ 'grid-column': getDayNumber() }" [ngClass]="{ holiday: isHoliday(1) }">1</div>
-    @for (day of daysInMonth; track day) {
-      <div title="{{ getTitle(day) }}" [ngClass]="{ holiday: isHoliday(day), 'pre-holiday': isPreHoliday(day) }">
-        {{ day }}
-      </div>
+    @for (day of days; track day.date; let first = $first) {
+      <button
+        type="button"
+        [style.grid-column]="first ? firstColumn : null"
+        [class.holiday]="day.kind === 'HOLIDAY'"
+        [class.pre-holiday]="day.kind === 'PRE_HOLIDAY'"
+        [class.moved]="day.moved"
+        [title]="day.title"
+        (click)="dayClick.emit(day.date)"
+      >
+        {{ day.day }}
+      </button>
     }
   </div>
 </div>

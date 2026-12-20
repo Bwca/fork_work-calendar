@@ -7,4 +7,6 @@ export class DictionaryModel {
   name: string;
   /** Every language, for editing; projects have none. */
   names?: LocalizedText;
+  /** Offices only: the holiday calendar their people follow (none: the default calendar). */
+  holidayCalendar?: string;
 }

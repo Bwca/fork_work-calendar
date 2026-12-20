@@ -1,6 +1,10 @@
 @if (selectedUser && tasks) {
   <app-current-day class="title" [selectedUser]="selectedUser"></app-current-day>
-  <app-calendar class="calendar" [tasks]="tasksToCalendar" [holidays]="holidays$ | async"></app-calendar>
+  <app-calendar
+    class="calendar"
+    [tasks]="tasksToCalendar"
+    [holidays]="selectedUser | calendarFor: (calendars$ | async)"
+  ></app-calendar>
   <app-agenda class="agenda" [isLineView]="true"></app-agenda>
   <app-description
     class="description"

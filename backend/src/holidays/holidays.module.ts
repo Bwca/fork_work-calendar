@@ -1,12 +1,14 @@
 import { Module } from '@nestjs/common';
+
 import { EntityModule } from '../entity/entity.module';
-import { SharedModule } from '../shared/shared.module';
-import { HolidaysController } from './holidays.controller';
-import { HolidaysService } from './services/holidays.service';
+import { ProfileModule } from '../profile/profile.module';
+import { HolidayCalendarsController } from './holiday-calendars.controller';
+import { HolidayCalendarsService } from './services/holiday-calendars.service';
 
 @Module({
-  imports: [EntityModule, SharedModule],
-  controllers: [HolidaysController],
-  providers: [HolidaysService]
+  // ProfileModule exports AdminActionGuard and the TokenService it needs.
+  imports: [EntityModule, ProfileModule],
+  controllers: [HolidayCalendarsController],
+  providers: [HolidayCalendarsService],
 })
 export class HolidaysModule {}

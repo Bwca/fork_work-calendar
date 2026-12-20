@@ -15,7 +15,7 @@ export class SkillsDto {
 
   @Expose()
   @Transform(({ obj: src }) => localize(src.name))
-  @ApiProperty({ description: "Name in the request's Accept-Language, falling back to Russian" })
+  @ApiProperty({ description: "Name in the request's Accept-Language, falling back to the default language" })
   name: string;
 
   @Expose()

@@ -3,7 +3,7 @@ import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } f
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 
 import { ContextStoreService } from '../../../core/store/context-store.service';
-import { HolidaysModel } from '../../../shared/models/holidays.model';
+import { HolidayCalendar } from '../../../shared/models/holiday-calendar.model';
 import { TaskModel } from '../../../shared/models/tasks.model';
 import { DateConvertService } from '../../../shared/services/date-convert.service';
 import { DayTypeGetterService } from '../../../shared/services/day-type-getter.service';
@@ -17,7 +17,8 @@ import { DayTypeGetterService } from '../../../shared/services/day-type-getter.s
 })
 export class CalendarComponent implements OnChanges {
   @Input() tasks: TaskModel[];
-  @Input() holidays: HolidaysModel[];
+  /** The holiday calendar of the person shown */
+  @Input() holidays: HolidayCalendar | null;
 
   public selectedDate: NgbDateStruct;
 

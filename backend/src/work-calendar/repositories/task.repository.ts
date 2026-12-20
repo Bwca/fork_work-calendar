@@ -52,12 +52,28 @@ export class TaskRepository {
             preserveNullAndEmptyArrays: true,
           },
         },
+        // The office tells which holiday calendar colours the person's row.
+        {
+          $lookup: {
+            from: 'projectoffices',
+            localField: 'projectOffice',
+            foreignField: '_id',
+            as: 'po',
+          },
+        },
+        {
+          $unwind: {
+            path: '$po',
+            preserveNullAndEmptyArrays: true,
+          },
+        },
         {
           $project: {
             employee: {
               mailNickname: '$mailNickname',
               username: '$username',
               jobPosition: '$jp',
+              projectOffice: '$po',
             },
             tasks: {
               $filter: {

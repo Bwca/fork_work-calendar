@@ -11,7 +11,7 @@ import { EmployeeAddComponent } from './components/employee-list/employee-add/em
 import { EmployeeListComponent } from './components/employee-list/employee-list.component';
 import { CalendarBlockComponent } from './components/holidays/calendar-block/calendar-block.component';
 import { HolidaysComponent } from './components/holidays/holidays.component';
-import { HolidaysYearFilterPipe } from './components/holidays/pipes/holidays-year-filter.pipe';
+import { DayDialogComponent } from './components/holidays/day-dialog/day-dialog.component';
 import { AddPopupComponent } from './components/popups/add-popup/add-popup.component';
 import { AddSkillPopupComponent } from './components/popups/add-skill-popup/add-skill-popup.component';
 import { SettingsComponent } from './components/settings/settings.component';
@@ -33,17 +33,16 @@ const components = [
   DictionaryAdminComponent,
   HolidaysComponent,
   CalendarBlockComponent,
+  DayDialogComponent,
   SettingsComponent,
   SkillsAdminComponent,
   AddSkillPopupComponent,
 ];
 
-const pieps = [HolidaysYearFilterPipe];
-
 const entryComponents = [AddPopupComponent, EmployeeAddComponent];
 
 @NgModule({
-  declarations: [...components, ...pieps],
+  declarations: [...components],
   imports: [
     CommonModule,
     MaterialModule,

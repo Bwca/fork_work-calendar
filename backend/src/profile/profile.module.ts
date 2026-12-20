@@ -64,6 +64,6 @@ const avatarServiceProvider = {
     },
     ...guards,
   ],
-  exports: [UsersService, FollowService, AdminActionGuard],
+  exports: [UsersService, FollowService, AdminActionGuard, TokenService],
 })
 export class ProfileModule {}

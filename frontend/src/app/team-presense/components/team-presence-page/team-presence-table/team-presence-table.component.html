@@ -1,7 +1,12 @@
 <div class="table-header row_{{ daysInMonth }}">
   <div class="title header">{{ 'teamPresence.employee' | translate }}</div>
   @for (date of daysHeader; track date) {
-    <div class="day header" [class.currentDay]="date | isCurrentDayPipe" [ngClass]="date | isHolidayData: holidays">
+    <div
+      class="day header"
+      [class.currentDay]="date | isCurrentDayPipe"
+      [ngClass]="date | isHolidayData: (viewer | calendarFor: holidays)"
+      [title]="date | holidayName: (viewer | calendarFor: holidays)"
+    >
       <div>{{ date | datePipe: 'D' }}</div>
       <div>{{ date | datePipe: 'ddd' }}</div>
     </div>
@@ -24,7 +29,7 @@
     @for (task of data.tasks; track task; let i = $index) {
       <div
         [title]="task?.comment || ''"
-        [ngClass]="i + 1 | getDateFromIndex: yearAndMonth | isHolidayData: holidays"
+        [ngClass]="i + 1 | getDateFromIndex: yearAndMonth | isHolidayData: (data.employee | calendarFor: holidays)"
         [class.is-approved]="task.approved"
         class="day {{ task?.type }}"
       ></div>
