@@ -1,4 +1,5 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { BehaviorSubject, Subscription } from 'rxjs';
@@ -17,6 +18,8 @@ import { DICTIONARIES } from './dictionaries.const';
   standalone: false,
 })
 export class DictionaryAdminComponent implements OnInit, OnDestroy {
+  private readonly translate = inject(TranslateService);
+
   public readonly dictionariesList = DICTIONARIES;
   public dictionaryControl = new UntypedFormControl();
   public selectedDictionary$: BehaviorSubject<DictionaryModel[]> = new BehaviorSubject([]);
@@ -57,7 +60,7 @@ export class DictionaryAdminComponent implements OnInit, OnDestroy {
   public delete(item: DictionaryModel) {
     this.dictionaryApi.delete(this.dictionaryControl.value, item._id).subscribe(() => {
       this.selectedDictionary$.next(this.selectedDictionary$.value.filter((i) => i._id !== item._id));
-      this.snackbar.showSuccessSnackBar('Позиция успешно удалена');
+      this.snackbar.showSuccessSnackBar(this.translate.instant('common.positionDeleted'));
     });
   }
 
@@ -80,7 +83,7 @@ export class DictionaryAdminComponent implements OnInit, OnDestroy {
         })
       )
       .subscribe((res) => {
-        this.snackbar.showSuccessSnackBar('Операция выполнена успешно');
+        this.snackbar.showSuccessSnackBar(this.translate.instant('common.operationSucceeded'));
         const currentDictionaryState = this.selectedDictionary$.value.filter((d) => d._id !== res._id);
         this.selectedDictionary$.next([...currentDictionaryState, res].sort(this.sortByName));
       });

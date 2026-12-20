@@ -6,8 +6,8 @@
   [style.background-color]="src && !imageFailed ? 'transparent' : background"
 >
   @if (src && !imageFailed) {
-  <img [src]="src" alt="" (error)="onImageError()" />
+    <img [src]="src" alt="" (error)="onImageError()" />
   } @else {
-  {{ value }}
+    {{ value }}
   }
 </div>

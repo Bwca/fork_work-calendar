@@ -5,7 +5,7 @@ import { environment } from '../../../environments/environment';
 import { FollowModel, UserFollow } from '../../shared/models/follow.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class FollowApiService {
   constructor(private http: HttpClient) {}

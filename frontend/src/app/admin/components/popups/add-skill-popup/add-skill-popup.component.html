@@ -1,34 +1,36 @@
 <div class="profile-form" [formGroup]="addSkillFormGroup">
   <mat-form-field class="form-group">
-    <input matInput placeholder="имя" autocomplete="off" formControlName="name" />
+    <input matInput [placeholder]="'admin.skills.name' | translate" autocomplete="off" formControlName="name" />
   </mat-form-field>
 
   <mat-form-field class="form-group">
-    <input matInput placeholder="подсказка" autocomplete="off" formControlName="hint" />
+    <input matInput [placeholder]="'admin.skills.hint' | translate" autocomplete="off" formControlName="hint" />
   </mat-form-field>
 </div>
 
 <div class="logo-container">
-  <div class="page-title">Логотип</div>
+  <div class="page-title">{{ 'common.logo' | translate }}</div>
   @if (logoName) {
-  <div class="logo-preview">
-    <img class="logo" [src]="baseUrl + '/skills/logo/' + logoName" />
-    <button mat-raised-button color="primary" (click)="deleteLogo()">Удалить лого</button>
-  </div>
+    <div class="logo-preview">
+      <img class="logo" [src]="baseUrl + '/skills/logo/' + logoName" />
+      <button mat-raised-button color="primary" (click)="deleteLogo()">
+        {{ 'admin.skills.deleteLogo' | translate }}
+      </button>
+    </div>
   } @else {
-  <div class="file-container">
-    <app-file-input
-      fileAccept="image/*"
-      formControlName="logoName"
-      [fileLimit]="1"
-      (acceptedFile)="addLogo($event)"
-    ></app-file-input>
-    <div class="file-placeholder">Добавьте или перетащите</div>
-  </div>
+    <div class="file-container">
+      <app-file-input
+        fileAccept="image/*"
+        formControlName="logoName"
+        [fileLimit]="1"
+        (acceptedFile)="addLogo($event)"
+      ></app-file-input>
+      <div class="file-placeholder">{{ 'common.dropFile' | translate }}</div>
+    </div>
   }
 </div>
 <div class="buttons">
-  <button mat-button (click)="onEnter()" [disabled]="!addSkillFormGroup.valid">Добавить</button>
+  <button mat-button (click)="onEnter()" [disabled]="!addSkillFormGroup.valid">{{ 'common.add' | translate }}</button>
 
-  <button mat-button (click)="onNoClick()">Закрыть</button>
+  <button mat-button (click)="onNoClick()">{{ 'common.close' | translate }}</button>
 </div>

@@ -1,4 +1,5 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import * as Papa from 'papaparse';
 import { ParseResult } from 'papaparse';
@@ -14,11 +15,13 @@ import { HolidaysModel, HolidaysRawData, HolidaysYearModel } from '../../../shar
   standalone: false,
 })
 export class HolidaysComponent implements OnInit {
+  private readonly translate = inject(TranslateService);
+
   public holidays$: BehaviorSubject<HolidaysModel> = new BehaviorSubject(null);
   public filterYear: string;
 
   public fileType = '.csv';
-  public buttonText = 'Загрузить файл';
+  public buttonText = this.translate.instant('admin.holidays.upload');
   public fileControl: UntypedFormControl;
 
   public isLoading = true;

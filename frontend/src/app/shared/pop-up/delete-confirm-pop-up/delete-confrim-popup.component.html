@@ -1,9 +1,9 @@
 <div mat-dialog-content>
-  <p>Точно хотите удалить?</p>
+  <p>{{ 'deleteConfirm.question' | translate }}</p>
 </div>
 
 <div class="buttons">
-  <button mat-button color="warn" (click)="onEnter()" [disabled]>Удалить</button>
+  <button mat-button color="warn" (click)="onEnter()" [disabled]>{{ 'common.delete' | translate }}</button>
 
-  <button mat-button (click)="onNoClick()">Отмена</button>
+  <button mat-button (click)="onNoClick()">{{ 'common.cancel' | translate }}</button>
 </div>

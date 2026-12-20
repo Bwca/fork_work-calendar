@@ -1,24 +1,26 @@
 <div class="file-input" [class.disabled]="disabled">
   @for (item of files; track item) {
-  <div class="file-item">
-    @if (item.preview) {
-    <img [src]="item.preview" alt="" />
-    } @else {
-    <span class="file-name">{{ item.file?.name }}</span>
-    } @if (!disabled) {
-    <button type="button" class="remove" (click)="remove(item)" aria-label="✕">✕</button>
-    }
-  </div>
-  } @if (canAdd) {
-  <label
-    class="drop-zone"
-    [class.drag-over]="isDragOver"
-    (dragover)="onDragOver($event)"
-    (dragleave)="isDragOver = false"
-    (drop)="onDrop($event)"
-  >
-    <span class="plus">+</span>
-    <input type="file" [accept]="fileAccept" [multiple]="fileLimit > 1" (change)="onPicked($event)" />
-  </label>
+    <div class="file-item">
+      @if (item.preview) {
+        <img [src]="item.preview" alt="" />
+      } @else {
+        <span class="file-name">{{ item.file?.name }}</span>
+      }
+      @if (!disabled) {
+        <button type="button" class="remove" (click)="remove(item)" aria-label="✕">✕</button>
+      }
+    </div>
+  }
+  @if (canAdd) {
+    <label
+      class="drop-zone"
+      [class.drag-over]="isDragOver"
+      (dragover)="onDragOver($event)"
+      (dragleave)="isDragOver = false"
+      (drop)="onDrop($event)"
+    >
+      <span class="plus">+</span>
+      <input type="file" [accept]="fileAccept" [multiple]="fileLimit > 1" (change)="onPicked($event)" />
+    </label>
   }
 </div>

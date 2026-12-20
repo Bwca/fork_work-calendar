@@ -1,114 +1,124 @@
 <div class="subscriptions">
   <div class="subscription">
     <div class="title">
-      Подписан я:
+      {{ 'profile.subscriptions.following' | translate }}
       <div class="counter">{{ following?.length }}</div>
     </div>
 
     @if (following?.length) {
-    <div>
-      @for (user of following; track user) {
-      <div class="follow-item">
-        <a [routerLink]="['/profile', user.mailNickname]" [queryParams]="{ tab: 0 }">{{ user?.username }}</a>
-        @if (userCanEdit()) {
-        <div>
-          <i
-            class="fa fa-eye icon-btn"
-            [ngClass]="{ 'active-eye': isAddedUser(user) }"
-            [title]="
-              isAddedUser(user) ? 'Вы подписаны на этого пользователя. Отписаться?' : 'Получать уведомления постоянно'
-            "
-            (click)="toggleFollow(user)"
-            aria-hidden="true"
-          ></i>
-          <i
-            class="fa fa-ban icon-btn"
-            (click)="removeFollowing(user)"
-            title="Исключить пользователя из подписки"
-            aria-hidden="true"
-          ></i>
-        </div>
+      <div>
+        @for (user of following; track user) {
+          <div class="follow-item">
+            <a [routerLink]="['/profile', user.mailNickname]" [queryParams]="{ tab: 0 }">{{ user?.username }}</a>
+            @if (userCanEdit()) {
+              <div>
+                <i
+                  class="fa fa-eye icon-btn"
+                  [ngClass]="{ 'active-eye': isAddedUser(user) }"
+                  [title]="
+                    (isAddedUser(user) ? 'profile.subscriptions.unsubscribe' : 'profile.subscriptions.notifyAlways')
+                      | translate
+                  "
+                  (click)="toggleFollow(user)"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  class="fa fa-ban icon-btn"
+                  (click)="removeFollowing(user)"
+                  [title]="'profile.subscriptions.remove' | translate"
+                  aria-hidden="true"
+                ></i>
+              </div>
+            }
+          </div>
         }
       </div>
-      }
-    </div>
-    } @else { Нет подписок. } @if (userCanEdit()) {
-    <div class="add-subscriptions">
-      <mat-form-field class="form-inline">
-        <mat-select [formControl]="followingForm" [placeholder]="'Добавить подписку'">
-          <mat-option>Сбросить</mat-option>
-          @for (user of users$ | async | followUsersFilter: following:removedFromMe; track user) {
-          <mat-option [value]="user._id">
-            {{ user?.username }}
-          </mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
-      <button [disabled]="!followingForm.value" mat-mini-fab color="primary" (click)="addFollowingByForm()">
-        <i class="fa fa-plus" aria-hidden="true"></i>
-      </button>
-    </div>
+    } @else {
+      {{ 'profile.subscriptions.none' | translate }}
+    }
+    @if (userCanEdit()) {
+      <div class="add-subscriptions">
+        <mat-form-field class="form-inline">
+          <mat-select [formControl]="followingForm" [placeholder]="'profile.subscriptions.add' | translate">
+            <mat-option>{{ 'common.reset' | translate }}</mat-option>
+            @for (user of users$ | async | followUsersFilter: following : removedFromMe; track user) {
+              <mat-option [value]="user._id">
+                {{ user?.username }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <button [disabled]="!followingForm.value" mat-mini-fab color="primary" (click)="addFollowingByForm()">
+          <i class="fa fa-plus" aria-hidden="true"></i>
+        </button>
+      </div>
     }
 
     <div class="title">
-      Никогда не получать уведомления от:
+      {{ 'profile.subscriptions.blocked' | translate }}
       <div class="counter">{{ removedFromMe?.length }}</div>
     </div>
 
     @if (removedFromMe?.length) {
-    <div>
-      @for (user of removedFromMe; track user) {
-      <div class="follow-item">
-        {{ user?.followingId?.username }}
-        @if (userCanEdit()) {
-        <div>
-          <i
-            class="fa fa-eye icon-btn"
-            title="Получать уведомления постоянно"
-            (click)="toggleFollow($safeNavigationMigration(user?.followingId))"
-            aria-hidden="true"
-          ></i>
-          <i
-            class="fa fa-ban icon-btn ban-active"
-            (click)="deleteFollowing.emit(user._id)"
-            title="Вернуть в общий список"
-            aria-hidden="true"
-          ></i>
-        </div>
+      <div>
+        @for (user of removedFromMe; track user) {
+          <div class="follow-item">
+            {{ user?.followingId?.username }}
+            @if (userCanEdit()) {
+              <div>
+                <i
+                  class="fa fa-eye icon-btn"
+                  [title]="'profile.subscriptions.notifyAlways' | translate"
+                  (click)="toggleFollow($safeNavigationMigration(user?.followingId))"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  class="fa fa-ban icon-btn ban-active"
+                  (click)="deleteFollowing.emit(user._id)"
+                  [title]="'profile.subscriptions.restore' | translate"
+                  aria-hidden="true"
+                ></i>
+              </div>
+            }
+          </div>
         }
       </div>
-      }
-    </div>
-    } @else { Нет заблокированных подписок. }
+    } @else {
+      {{ 'profile.subscriptions.noBlocked' | translate }}
+    }
   </div>
 
   <div class="subscription">
     <div class="title">
-      Подписаны на меня:
+      {{ 'profile.subscriptions.followers' | translate }}
       <div class="counter">{{ followers?.length }}</div>
     </div>
     @if (followers?.length) {
-    <div>
-      @for (user of followers; track user) {
-      <div class="follow-item">
-        <a [routerLink]="['/profile', user.mailNickname]" [queryParams]="{ tab: 0 }">{{ user?.username }}</a>
+      <div>
+        @for (user of followers; track user) {
+          <div class="follow-item">
+            <a [routerLink]="['/profile', user.mailNickname]" [queryParams]="{ tab: 0 }">{{ user?.username }}</a>
+          </div>
+        }
       </div>
-      }
-    </div>
-    } @else { Нет подписок. }
+    } @else {
+      {{ 'profile.subscriptions.none' | translate }}
+    }
 
     <div class="title">
-      От вас не приходят уведомления к:
+      {{ 'profile.subscriptions.blockedByOthers' | translate }}
       <div class="counter">{{ IRemovedFrom?.length }}</div>
     </div>
     @if (IRemovedFrom?.length) {
-    <div>
-      @for (user of IRemovedFrom; track user) {
-      <div class="follow-item">
-        {{ user?.followerId?.username }}
+      <div>
+        @for (user of IRemovedFrom; track user) {
+          <div class="follow-item">
+            {{ user?.followerId?.username }}
+          </div>
+        }
       </div>
-      }
-    </div>
-    } @else { Нет заблокированных подписок. }
+    } @else {
+      {{ 'profile.subscriptions.noBlocked' | translate }}
+    }
   </div>
 </div>

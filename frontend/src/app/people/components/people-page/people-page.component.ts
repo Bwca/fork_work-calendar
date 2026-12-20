@@ -11,6 +11,7 @@ import { ProjectDataModel } from '../../../projects-teams/models/project-data.mo
 import { ToggleButtonDataModel } from '../../../shared/components/radio-button-group/radio-button-group.model';
 import {
   notFindColor,
+  NOT_SPECIFIED,
   radioButtonGroupCommonColor,
   subdivisionColors,
 } from '../../../shared/const/subdivision-colors.const';
@@ -154,7 +155,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
         .map((sub) => {
           return sub.name;
         })
-        .concat('Не указано');
+        .concat(NOT_SPECIFIED);
 
       this.subdivisionData = this.getColorForSubdivisions(subdivision);
       this.location.forEach((location) => this.locationUser[location]);

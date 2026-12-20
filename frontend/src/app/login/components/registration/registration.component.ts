@@ -1,4 +1,5 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { switchMap } from 'rxjs/operators';
 import { AuthApiService } from '../../../core/services/auth-api.service';
@@ -12,9 +13,14 @@ import { LoginService } from '../../services/login.service';
   standalone: false,
 })
 export class RegistrationComponent implements OnInit {
+  private readonly translate = inject(TranslateService);
+
   public registrationForm: UntypedFormGroup;
 
-  constructor(private authService: AuthApiService, private loginService: LoginService) {}
+  constructor(
+    private authService: AuthApiService,
+    private loginService: LoginService
+  ) {}
 
   ngOnInit() {
     this.initForm();
@@ -31,7 +37,7 @@ export class RegistrationComponent implements OnInit {
       .pipe(switchMap(() => this.authService.login({ username: credentials.username, password: credentials.password })))
       .subscribe(
         (res) => this.loginService.onSuccessedLogin(res),
-        () => this.loginService.onError('Ошибка при регистрации')
+        () => this.loginService.onError(this.translate.instant('registration.error'))
       );
   }
 

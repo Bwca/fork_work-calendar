@@ -1,40 +1,40 @@
 <mat-form-field class="dictionary-control">
-  <mat-label>Словарь</mat-label>
+  <mat-label>{{ 'admin.dictionaries.dictionary' | translate }}</mat-label>
   <mat-select [formControl]="dictionaryControl">
-    <mat-option>Сбросить</mat-option>
+    <mat-option>{{ 'common.reset' | translate }}</mat-option>
     @for (dictionaries of dictionariesList; track dictionaries) {
-    <mat-option [value]="dictionaries.id">
-      {{ dictionaries.name }}
-    </mat-option>
+      <mat-option [value]="dictionaries.id">
+        {{ dictionaries.name | translate }}
+      </mat-option>
     }
   </mat-select>
 </mat-form-field>
 
 <button mat-raised-button color="primary" [disabled]="!dictionaryControl?.value" (click)="openDialog()">
-  Добавить позицию
+  {{ 'admin.dictionaries.addPosition' | translate }}
 </button>
 
 @if ((selectedDictionary$ | async)?.length) {
-<table mat-table [dataSource]="selectedDictionary$ | async" [trackBy]="trackByFn" class="mat-elevation-z6">
-  <ng-container matColumnDef="name">
-    <th mat-header-cell *matHeaderCellDef>Позиция</th>
-    <td mat-cell *matCellDef="let dictionary">
-      {{ dictionary?.name }}
-    </td>
-  </ng-container>
-  <ng-container matColumnDef="edit">
-    <th mat-header-cell *matHeaderCellDef></th>
-    <td class="delete" mat-cell *matCellDef="let dictionary" (click)="openDialog(dictionary)">
-      <i class="fa fa-pencil icon-btn" aria-hidden="true"></i>
-    </td>
-  </ng-container>
-  <ng-container matColumnDef="delete">
-    <th mat-header-cell *matHeaderCellDef></th>
-    <td class="delete" mat-cell *matCellDef="let dictionary" (click)="delete(dictionary)">
-      <i class="fa fa-times icon-btn" aria-hidden="true"></i>
-    </td>
-  </ng-container>
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-</table>
+  <table mat-table [dataSource]="selectedDictionary$ | async" [trackBy]="trackByFn" class="mat-elevation-z6">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>{{ 'common.position' | translate }}</th>
+      <td mat-cell *matCellDef="let dictionary">
+        {{ dictionary?.name }}
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="edit">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td class="delete" mat-cell *matCellDef="let dictionary" (click)="openDialog(dictionary)">
+        <i class="fa fa-pencil icon-btn" aria-hidden="true"></i>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="delete">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td class="delete" mat-cell *matCellDef="let dictionary" (click)="delete(dictionary)">
+        <i class="fa fa-times icon-btn" aria-hidden="true"></i>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
 }

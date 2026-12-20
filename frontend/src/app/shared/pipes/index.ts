@@ -12,6 +12,7 @@ import { FollowUsersFilterPipe } from './follow-users-fiter.pipe';
 import { IsCurrentDayPipe } from './is-current-day.pipe';
 import { IsWeekendDayPipe } from './is-weekend-day.pipe';
 import { SortTasksByDateStartPipe } from './sort-tasks-by-date-start.pipe';
+import { SubdivisionLabelPipe } from './subdivision-label.pipe';
 import { UserForLocationPipe } from './user-for-location.pipe';
 import { UsernameToArrPipe } from './username-to-arr.pipe';
 import { UsernamePipe } from './username.pipe';
@@ -34,4 +35,5 @@ export const pipes = [
   CanDeleteTaskPipe,
   ColorSubdivisionPipe,
   UserForLocationPipe,
+  SubdivisionLabelPipe,
 ];

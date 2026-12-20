@@ -1,13 +1,12 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Employee } from '../models/employee.model';
-import { LocationEnum } from '../models/location.enum';
 
 @Pipe({
   name: 'userForLocation',
   standalone: false,
 })
 export class UserForLocationPipe implements PipeTransform {
-  transform(users: Employee[], location: LocationEnum): Employee[] {
+  transform(users: Employee[], location: string): Employee[] {
     if (!users) {
       return [];
     }

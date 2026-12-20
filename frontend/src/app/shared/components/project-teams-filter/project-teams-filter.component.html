@@ -1,16 +1,17 @@
 @if (!hideMonths) {
-<app-month-selector [date]="date$ | async" (nextMonth)="nextMonth()" (prevMonth)="prevMonth()"></app-month-selector>
-} @if (isMobileVersion) {
-<app-single-select
-  [formControl]="filtersForm.get('subdivision')"
-  [elements]="subdivision"
-  placeholder="Подразделение"
-></app-single-select>
+  <app-month-selector [date]="date$ | async" (nextMonth)="nextMonth()" (prevMonth)="prevMonth()"></app-month-selector>
+}
+@if (isMobileVersion) {
+  <app-single-select
+    [formControl]="filtersForm.get('subdivision')"
+    [elements]="subdivision"
+    [placeholder]="'common.subdivision' | translate"
+  ></app-single-select>
 } @else {
-<app-radio-button-group
-  (valueChosen)="changeSubdivision($event)"
-  [data]="subdivision"
-  [groupName]="'jobPositions-filter'"
-  [defaultChoice]="filtersForm.value['subdivision']"
-></app-radio-button-group>
+  <app-radio-button-group
+    (valueChosen)="changeSubdivision($event)"
+    [data]="subdivision"
+    [groupName]="'jobPositions-filter'"
+    [defaultChoice]="filtersForm.value['subdivision']"
+  ></app-radio-button-group>
 }

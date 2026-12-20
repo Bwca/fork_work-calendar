@@ -1,4 +1,5 @@
-import { Component, HostBinding, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, HostBinding, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Title } from '@angular/platform-browser';
 import { NavigationStart, Router } from '@angular/router';
 import { SwPush } from '@angular/service-worker';
@@ -21,6 +22,8 @@ import { Employee } from './shared/models/employee.model';
   standalone: false,
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private readonly translate = inject(TranslateService);
+
   public userSession: string;
   public subscription = new Subscription();
 
@@ -92,7 +95,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const currentTitle = title || this.title.getTitle();
 
     this.gitInfo.getVersionAsString().subscribe((version) => {
-      this.title.setTitle(`${currentTitle} (версия от ${version})`);
+      this.title.setTitle(this.translate.instant('app.titleWithVersion', { title: currentTitle, version }));
     });
   }
 }

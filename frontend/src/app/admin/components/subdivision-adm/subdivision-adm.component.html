@@ -1,9 +1,9 @@
 <div class="container">
-  <button mat-raised-button color="primary" (click)="openDialog()">Добавить подразделение</button>
+  <button mat-raised-button color="primary" (click)="openDialog()">{{ 'admin.subdivisions.add' | translate }}</button>
 
   <table mat-table [dataSource]="subdivisions$ | async" class="mat-elevation-z6">
     <ng-container matColumnDef="title">
-      <th mat-header-cell *matHeaderCellDef>Название подразделения</th>
+      <th mat-header-cell *matHeaderCellDef>{{ 'admin.subdivisions.name' | translate }}</th>
       <td mat-cell *matCellDef="let subdivision">
         <a routerLink="/employee-list" [queryParams]="{ subdivision: subdivision.name }">{{ subdivision.name }}</a>
       </td>

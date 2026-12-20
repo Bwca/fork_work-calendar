@@ -1,3 +1,4 @@
+import { NOT_SPECIFIED_OTHER } from 'src/app/shared/const/subdivision-colors.const';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
@@ -7,7 +8,6 @@ import moment from 'moment';
 import { forkJoin, Subscription } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { SelectInputDataModel } from 'src/app/shared/components/single-select/single-select.component';
-import { LocationEnum, mainLocations } from 'src/app/shared/models/location.enum';
 
 import { DictionaryApiService } from '../../core/services/dictionary-api.service';
 import { EmployeeApiService } from '../../core/services/employee-api.service';
@@ -112,7 +112,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
       .filter((value) => {
         return this.getNumberOfUsersBySubdivision(value, this.users);
       })
-      .concat(['Не указано / Другое']);
+      .concat([NOT_SPECIFIED_OTHER]);
 
     this.totalColumnsProjectGrid = this.sanitizer.bypassSecurityTrustStyle(
       `--total-columns: ${this.subdivisionData.length}`

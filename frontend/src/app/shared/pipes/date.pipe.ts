@@ -10,6 +10,6 @@ export class DatePipe implements PipeTransform {
     if (!value) {
       return '';
     }
-    return moment(value).locale('ru').format(args);
+    return moment(value).format(args);
   }
 }

@@ -10,14 +10,18 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import moment from 'moment';
-// esbuild bundles only imported locales; webpack used to include all of them.
+// esbuild bundles only imported locales; import one per supported language (English is built in).
 import 'moment/locale/ru';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { firstValueFrom } from 'rxjs';
 import { environment } from '../environments/environment';
 import { AppComponent } from './app.component';
 import { CoreModule } from './core/core.module';
 import { AuthInterceptorProvider } from './core/interceptors/auth.interceptor';
 import { AuthApiService } from './core/services/auth-api.service';
 import { CustomDateAdapter } from './core/services/custom-date-adapter.service';
+import { DEFAULT_LANGUAGE, getInitialLanguage, LOCALE_IDS } from './core/i18n/language';
 import { LoginModule } from './login/login.module';
 import { PeopleModule } from './people/people.module';
 import { PresenseModule } from './presense/presense.module';
@@ -29,10 +33,18 @@ import { SharedModule } from './shared/shared.module';
 import { TeamPresenseModule } from './team-presense/team-presense.module';
 
 registerLocaleData(localeRu);
-moment.locale('ru');
+
+const language = getInitialLanguage();
+moment.locale(language);
+document.documentElement.lang = language;
 
 export function onInit(appLoadService: AppLoadService) {
   return () => appLoadService.initializeApp();
+}
+
+/** Loads the translations before the first render, so TranslateService.instant() works in code. */
+export function loadTranslations(translate: TranslateService) {
+  return () => firstValueFrom(translate.use(language));
 }
 
 @NgModule({
@@ -62,8 +74,13 @@ export function onInit(appLoadService: AppLoadService) {
     PeopleModule,
   ],
   providers: [
-    { provide: MAT_DATE_LOCALE, useValue: 'ru-RU' },
-    { provide: LOCALE_ID, useValue: 'ru-RU' },
+    { provide: MAT_DATE_LOCALE, useValue: LOCALE_IDS[language] },
+    { provide: LOCALE_ID, useValue: LOCALE_IDS[language] },
+    provideTranslateService({
+      fallbackLang: DEFAULT_LANGUAGE,
+      loader: provideTranslateHttpLoader({ prefix: './assets/i18n/', suffix: '.json', useHttpBackend: true }),
+    }),
+    { provide: APP_INITIALIZER, useFactory: loadTranslations, deps: [TranslateService], multi: true },
     AuthApiService,
     AppLoadService,
     AuthInterceptorProvider,

@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -15,6 +16,8 @@ import { LoginService } from '../../services/login.service';
   standalone: false,
 })
 export class LoginPageComponent implements OnInit {
+  private readonly translate = inject(TranslateService);
+
   public loginForm: UntypedFormGroup;
   public settings$: Observable<SettingsModel>;
 
@@ -37,7 +40,7 @@ export class LoginPageComponent implements OnInit {
     info.username = info.username.toLowerCase();
     this.authService.login(info).subscribe(
       (res) => this.loginService.onSuccessedLogin(res),
-      (err) => this.loginService.onError('Не верный логин или пароль')
+      (err) => this.loginService.onError(this.translate.instant('login.invalidCredentials'))
     );
   }
 

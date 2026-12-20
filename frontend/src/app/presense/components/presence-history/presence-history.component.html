@@ -1,38 +1,47 @@
-<div class="header element start">С</div>
-<div class="header element end">По</div>
-<div class="header element type">Тип</div>
-<div class="header element comment element-hidden">Комментарий</div>
+<div class="header element start">{{ 'presence.start' | translate }}</div>
+<div class="header element end">{{ 'presence.end' | translate }}</div>
+<div class="header element type">{{ 'presence.type' | translate }}</div>
+<div class="header element comment element-hidden">{{ 'common.comment' | translate }}</div>
 <div class="header element"></div>
 
 @for (task of tasks | sortTasksByDateStart; track task) {
-<div class="element start">{{ task.dateStart | date: 'dd MMMM yyyy' }}</div>
-<div class="element end">{{ task.dateEnd | date: 'dd MMMM yyyy' }}</div>
-<div class="element type">
-  <div class="type-badge" [ngClass]="task.type" [class.is-approved]="task.approved">
-    {{ task.type | taskType }}
+  <div class="element start">{{ task.dateStart | date: 'dd MMMM yyyy' }}</div>
+  <div class="element end">{{ task.dateEnd | date: 'dd MMMM yyyy' }}</div>
+  <div class="element type">
+    <div class="type-badge" [ngClass]="task.type" [class.is-approved]="task.approved">
+      {{ task.type | taskType }}
+    </div>
   </div>
-</div>
-<div class="element comment element-hidden">{{ task.comment }}</div>
-<div class="element buttons">
-  @if (task.type === dayTypes.VACATION) { @if (!task.approved) {
-  <i
-    title="Подтвердить согласование отпуска"
-    class="fa fa-check"
-    aria-hidden="true"
-    (click)="openApproveDialog(task._id)"
-  ></i>
-  } @else {
-  <i title="Отпуск согласован" class="fa disabled fa-check-circle" aria-hidden="true"></i>
-  <i (click)="printStatement(task)" title="Распечатать заявление на отпуск" class="fa fa-print" aria-hidden="true"></i>
-  } @if (task?.attachment?.fileName) {
-  <i
-    (click)="downloadAttachment(task._id)"
-    title="Скачать прикрепленные материалы"
-    class="fa fa-download"
-    aria-hidden="true"
-  ></i>
-  } } @if (task | canDeleteTask: user:currentUser) {
-  <i (click)="openDeleteDialog(task._id)" class="fa fa-times" aria-hidden="true"></i>
-  }
-</div>
+  <div class="element comment element-hidden">{{ task.comment }}</div>
+  <div class="element buttons">
+    @if (task.type === dayTypes.VACATION) {
+      @if (!task.approved) {
+        <i
+          [title]="'presence.approveVacation' | translate"
+          class="fa fa-check"
+          aria-hidden="true"
+          (click)="openApproveDialog(task._id)"
+        ></i>
+      } @else {
+        <i [title]="'presence.vacationApproved' | translate" class="fa disabled fa-check-circle" aria-hidden="true"></i>
+        <i
+          (click)="printStatement(task)"
+          [title]="'presence.printStatement' | translate"
+          class="fa fa-print"
+          aria-hidden="true"
+        ></i>
+      }
+      @if (task?.attachment?.fileName) {
+        <i
+          (click)="downloadAttachment(task._id)"
+          [title]="'presence.downloadAttachments' | translate"
+          class="fa fa-download"
+          aria-hidden="true"
+        ></i>
+      }
+    }
+    @if (task | canDeleteTask: user : currentUser) {
+      <i (click)="openDeleteDialog(task._id)" class="fa fa-times" aria-hidden="true"></i>
+    }
+  </div>
 }

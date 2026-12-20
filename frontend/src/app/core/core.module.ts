@@ -11,6 +11,6 @@ const components = [NavigationMenuComponent, PersonalMenuComponent, HeaderCompon
 @NgModule({
   declarations: [...components],
   exports: [...components],
-  imports: [CommonModule, SharedModule, ProjectsTeamsModule]
+  imports: [CommonModule, SharedModule, ProjectsTeamsModule],
 })
 export class CoreModule {}

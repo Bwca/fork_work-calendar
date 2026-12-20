@@ -4,28 +4,27 @@ import { AgendaOptionsModel } from '../models/agenda-options.model';
 export const AgendaOptions: AgendaOptionsModel[] = [
   {
     id: DayType.COMMON,
-    title: 'Стандартно',
-    tooltip: 'Стандартное присутствие на рабочем месте, заполнено по умолчанию согласно графику'
+    title: 'taskTypes.COMMON.title',
+    tooltip: 'taskTypes.COMMON.tooltip',
   },
   {
     id: DayType.CUSTOM,
-    title: 'Особое',
-    tooltip:
-      'Измененное присутствие (работа из дома, пришел попозже / ушёл попозже, сегодня не доработаю потом отработаю, и т.д.)'
+    title: 'taskTypes.CUSTOM.title',
+    tooltip: 'taskTypes.CUSTOM.tooltip',
   },
   {
     id: DayType.LEFT,
-    title: 'Отсутствие',
-    tooltip: 'Заранее согласовано с руководителем (например из-за переработок), либо форс-мажор'
+    title: 'taskTypes.LEFT.title',
+    tooltip: 'taskTypes.LEFT.tooltip',
   },
   {
     id: DayType.VACATION,
-    title: 'Отпуск',
-    tooltip: 'Запланировать заранее'
+    title: 'taskTypes.VACATION.title',
+    tooltip: 'taskTypes.VACATION.tooltip',
   },
   {
     id: DayType.SICK,
-    title: 'Болезнь',
-    tooltip: 'Заболел, отсутствую на работе'
-  }
+    title: 'taskTypes.SICK.title',
+    tooltip: 'taskTypes.SICK.tooltip',
+  },
 ];

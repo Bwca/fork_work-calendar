@@ -3,24 +3,26 @@
 
   <div class="custom-upload-file-input">
     @if (!file) {
-    <button
-      mat-raised-button
-      class="custom-upload-file-input-label"
-      type="button"
-      (click)="customFileInput.click()"
-      form="file-input"
-      color="primary"
-    >
-      {{ buttonText }}
-    </button>
-    } @if (!!file) {
-    <div class="selected-file-name">
-      {{ file.name }}
-    </div>
-    } @if (!!file) {
-    <button mat-icon-button (click)="onFileReset()" class="close-button">
-      <i class="fa fa-times delete-btn" aria-hidden="true"></i>
-    </button>
+      <button
+        mat-raised-button
+        class="custom-upload-file-input-label"
+        type="button"
+        (click)="customFileInput.click()"
+        form="file-input"
+        color="primary"
+      >
+        {{ buttonText }}
+      </button>
+    }
+    @if (!!file) {
+      <div class="selected-file-name">
+        {{ file.name }}
+      </div>
+    }
+    @if (!!file) {
+      <button mat-icon-button (click)="onFileReset()" class="close-button">
+        <i class="fa fa-times delete-btn" aria-hidden="true"></i>
+      </button>
     }
     <div class="error-message">
       <ng-content></ng-content>

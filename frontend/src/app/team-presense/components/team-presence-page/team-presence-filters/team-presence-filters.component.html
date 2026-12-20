@@ -1,20 +1,33 @@
 <form class="form" [formGroup]="filtersForm">
   <mat-form-field [ngClass]="{ 'active-field': filtersForm.controls['name'].value }">
-    <input matInput formControlName="name" placeholder="Ф.И.О." />
+    <input matInput formControlName="name" [placeholder]="'common.fullName' | translate" />
     @if (filtersForm.controls['name'].value) {
-    <button mat-button matSuffix mat-icon-button aria-label="Clear" (click)="filtersForm.controls['name'].reset()">
-      <i class="fa fa-times icon-btn active-clear-button"></i>
-    </button>
+      <button
+        mat-icon-button
+        matSuffix
+        [attr.aria-label]="'presence.clear' | translate"
+        (click)="filtersForm.controls['name'].reset()"
+      >
+        <i class="fa fa-times icon-btn active-clear-button"></i>
+      </button>
     }
   </mat-form-field>
 
-  <app-single-select formControlName="project" [elements]="projects" placeholder="Проект"></app-single-select>
+  <app-single-select
+    formControlName="project"
+    [elements]="projects"
+    [placeholder]="'common.project' | translate"
+  ></app-single-select>
 
   <app-single-select
     formControlName="subdivision"
     [elements]="subdivisions"
-    placeholder="Подразделение"
+    [placeholder]="'common.subdivision' | translate"
   ></app-single-select>
 
-  <app-single-select formControlName="location" [elements]="locations" placeholder="Регион"></app-single-select>
+  <app-single-select
+    formControlName="location"
+    [elements]="locations"
+    [placeholder]="'common.region' | translate"
+  ></app-single-select>
 </form>

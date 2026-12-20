@@ -1,4 +1,5 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Pipe, PipeTransform, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Moment } from 'moment';
 import { NewProjectUtils } from '../../shared/utils/new-project.utils';
 import { ProjectDataModel } from '../models/project-data.model';
@@ -8,6 +9,8 @@ import { ProjectDataModel } from '../models/project-data.model';
   standalone: false,
 })
 export class UsersQuantityByProjectPipe implements PipeTransform {
+  private readonly translate = inject(TranslateService);
+
   transform(project: ProjectDataModel, date: Moment): string {
     const users = project.users;
     const projectId = project.projectId;
@@ -20,6 +23,9 @@ export class UsersQuantityByProjectPipe implements PipeTransform {
       .map((u) => NewProjectUtils.getProjectMetadataByDate(u, date, projectId))
       .reduce((acc, val) => acc + val.percent, 0);
 
-    return `${summary / 100} ч/м (${usersWithProjectInCurrentMonth.length} чел.)`;
+    return this.translate.instant('projectsTeams.fteWithPeople', {
+      value: summary / 100,
+      count: usersWithProjectInCurrentMonth.length,
+    });
   }
 }

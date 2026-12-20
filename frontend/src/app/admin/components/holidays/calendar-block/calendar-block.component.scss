@@ -57,3 +57,9 @@
 .pre-holiday {
   background-color: rgba(197, 225, 165, 0.36);
 }
+
+// Month and weekday names come from the moment locale, which lowercases them in some languages.
+.month-indicator,
+.day-of-week {
+  text-transform: capitalize;
+}

@@ -2,16 +2,16 @@
   <div>
     <div class="avatar-area">
       @if ((settings$ | async)?.FEATURE_AVATAR_SOURCE === 'CONFLUENCE') {
-      <div>
-        <app-avatar
-          [src]="user | avatarSource"
-          class="avatar-center"
-          size="50"
-          value="{{ user.username | usernamePipe }}"
-        ></app-avatar>
-      </div>
+        <div>
+          <app-avatar
+            [src]="user | avatarSource"
+            class="avatar-center"
+            size="50"
+            value="{{ user.username | usernamePipe }}"
+          ></app-avatar>
+        </div>
       } @else {
-      <app-avatar size="50" class="avatar-center" value="{{ user.username | usernamePipe }}"></app-avatar>
+        <app-avatar size="50" class="avatar-center" value="{{ user.username | usernamePipe }}"></app-avatar>
       }
     </div>
     <div
@@ -23,22 +23,23 @@
   <div class="user-name">
     <a [routerLink]="['/profile', user.mailNickname]" class="name">
       @for (nameItem of user.username | usernameToArr; track nameItem) {
-      <div>
-        {{ nameItem }}
-      </div>
+        <div>
+          {{ nameItem }}
+        </div>
       }
     </a>
     <div class="jobPosition">{{ user?.jobPosition?.name }}</div>
     <div class="user-skills">
       @for (skill of user.skills; track skill) {
-      <img class="skill-logo" [src]="baseUrl + '/skills/logo/' + skill.logoName" [title]="skill.hint" />
+        <img class="skill-logo" [src]="baseUrl + '/skills/logo/' + skill.logoName" [title]="skill.hint" />
       }
     </div>
 
     @if (isMobileVersion) {
-    <div class="location">{{ user?.location }}</div>
-    } @if (projectId) {
-    <div class="percent">{{ getPercent() }}</div>
+      <div class="location">{{ user?.location }}</div>
+    }
+    @if (projectId) {
+      <div class="percent">{{ getPercent() }}</div>
     }
   </div>
 </div>

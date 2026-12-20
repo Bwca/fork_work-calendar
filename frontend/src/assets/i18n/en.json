@@ -1,0 +1,268 @@
+{
+  "common": {
+    "add": "Add",
+    "all": "All",
+    "cancel": "Cancel",
+    "close": "Close",
+    "comment": "Comment",
+    "delete": "Delete",
+    "dropFile": "Add or drop a file",
+    "edit": "Edit",
+    "error": "Something went wrong",
+    "fullName": "Full name",
+    "icon": "Icon",
+    "logo": "Logo",
+    "no": "No",
+    "notSpecified": "Not specified",
+    "notSpecifiedOther": "Not specified / Other",
+    "operationSucceeded": "Done",
+    "peopleCount": "{{count}} people",
+    "position": "Item",
+    "positionDeleted": "Item deleted",
+    "project": "Project",
+    "region": "Region",
+    "reset": "Reset",
+    "save": "Save",
+    "skill": "Skill",
+    "subdivision": "Department",
+    "yes": "Yes"
+  },
+  "app": {
+    "titleWithVersion": "{{title}} (version of {{version}})"
+  },
+  "language": {
+    "label": "Language",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "nav": {
+    "calendar": "Calendar",
+    "myPresence": "My presence",
+    "people": "People",
+    "projects": "Projects",
+    "quickSearch": "Quick search by name"
+  },
+  "menu": {
+    "dictionaries": "Dictionaries",
+    "employees": "Employees",
+    "greeting": "Hi, {{name}}!",
+    "holidays": "Working-day calendar",
+    "logout": "Log out",
+    "profile": "Profile",
+    "projects": "Projects",
+    "settings": "Settings",
+    "skills": "Skills",
+    "subscriptions": "Subscriptions"
+  },
+  "login": {
+    "invalidCredentials": "Wrong login or password",
+    "login": "Login",
+    "password": "Password",
+    "register": "Sign up",
+    "signIn": "Sign in"
+  },
+  "registration": {
+    "backToLogin": "Sign in",
+    "email": "E-Mail",
+    "error": "Registration failed",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "password": "Password",
+    "submit": "Sign up"
+  },
+  "taskTypes": {
+    "COMMON": {
+      "title": "Standard",
+      "tooltip": "Regular presence at the workplace, filled in by default according to the schedule"
+    },
+    "CUSTOM": {
+      "title": "Special",
+      "tooltip": "Changed presence (working from home, coming in later / leaving later, making up the hours later, etc.)"
+    },
+    "LEFT": {
+      "title": "Absence",
+      "tooltip": "Agreed with the manager in advance (for example, for overtime), or force majeure"
+    },
+    "VACATION": {
+      "title": "Vacation",
+      "tooltip": "Plan in advance"
+    },
+    "SICK": {
+      "title": "Sick leave",
+      "tooltip": "Ill, not at work"
+    }
+  },
+  "dayTypes": {
+    "holiday": "Day off / Public holiday",
+    "preHoliday": "Day before a holiday"
+  },
+  "presence": {
+    "approveVacation": "Confirm vacation approval",
+    "clear": "Clear",
+    "confirmDelete": "Are you sure you want to delete this entry?",
+    "confirmVacation": "Has the vacation been approved?",
+    "dateFrom": "from",
+    "dateTo": "to",
+    "downloadAttachments": "Download attachments",
+    "end": "To",
+    "eventAdded": "Entry added",
+    "fillForm": "Fill in the form",
+    "printStatement": "Print the vacation request",
+    "start": "From",
+    "title": "Presence on {{date}}",
+    "type": "Type",
+    "typePlaceholder": "type",
+    "vacationApproved": "Vacation approved"
+  },
+  "vacationResolution": {
+    "dropFile": "Add or drop a file",
+    "question": "Confirm the vacation approval"
+  },
+  "usernameUpdate": {
+    "genitive": "Of whom (genitive)",
+    "name": "first name",
+    "nominative": "Who (nominative)",
+    "patronymic": "patronymic",
+    "submit": "Create the request",
+    "surname": "last name",
+    "title": "Check the details"
+  },
+  "deleteConfirm": {
+    "question": "Are you sure you want to delete this?"
+  },
+  "teamPresence": {
+    "employee": "Employee"
+  },
+  "people": {
+    "subtotal": "Total: {{count}} people",
+    "total": "All: {{count}} people"
+  },
+  "projectsTeams": {
+    "fte": "{{value}} p/m",
+    "fteWithPeople": "{{value}} p/m ({{count}} people)",
+    "peopleOnProject": "(People on the project: {{value}})"
+  },
+  "profile": {
+    "lastOnline": "Last seen:",
+    "lastOnlineFormat": "dd.MM 'at' HH:mm",
+    "presence": "Presence",
+    "tabs": {
+      "history": "History",
+      "info": "Information",
+      "projects": "Projects",
+      "skills": "Skills",
+      "subscriptions": "Subscriptions"
+    },
+    "form": {
+      "admin": "admin",
+      "birthday": "birthday",
+      "city": "city",
+      "fullName": "last name, first name",
+      "hideBirthYear": "hide birth year",
+      "office": "assigned to office",
+      "phone": "phone",
+      "position": "position",
+      "remoteWork": "remote work",
+      "startDate": "start date",
+      "subdivision": "department",
+      "terminationDate": "termination date"
+    },
+    "subscriptions": {
+      "add": "Add a subscription",
+      "blocked": "Never get notifications from:",
+      "blockedByOthers": "These people don't get notifications from you:",
+      "followers": "Following me:",
+      "following": "I follow:",
+      "noBlocked": "No blocked subscriptions.",
+      "none": "No subscriptions.",
+      "notifyAlways": "Always get notifications",
+      "remove": "Remove from subscriptions",
+      "restore": "Return to the main list",
+      "unsubscribe": "You follow this user. Unsubscribe?"
+    },
+    "history": {
+      "changeDate": "Changed on",
+      "date": "Date",
+      "empty": "No history yet.",
+      "employee": "For",
+      "type": "Type",
+      "until": "to {{date}}"
+    },
+    "skills": {
+      "available": "Available skills",
+      "title": "User skills"
+    },
+    "projects": {
+      "addMonth": "Add a month",
+      "addProject": "Add a project",
+      "month": "month",
+      "monthAdded": "Month added",
+      "projectAdded": "Project added",
+      "projectName": "Project name",
+      "year": "year"
+    }
+  },
+  "admin": {
+    "dictionaries": {
+      "addPosition": "Add an item",
+      "dictionary": "Dictionary",
+      "jobPosition": "Job position",
+      "project": "Project",
+      "projectOffice": "Assigned to office",
+      "subdivision": "Department"
+    },
+    "employees": {
+      "add": "Add a user",
+      "added": "User added",
+      "alreadyExists": "The user already exists",
+      "deleted": "User deleted",
+      "enterLogin": "Enter the employee's login",
+      "notFound": "User not found",
+      "columns": {
+        "admin": "Admin",
+        "birthday": "Birthday",
+        "jobPosition": "Position",
+        "location": "City",
+        "login": "Login",
+        "projectOffice": "Assigned to office",
+        "projects": "Projects",
+        "subdivision": "Department",
+        "telNumber": "Phone",
+        "terminationDate": "Termination date",
+        "username": "Name",
+        "whenCreated": "Start date"
+      }
+    },
+    "holidays": {
+      "allDays": "Days off and holidays: {{count}}",
+      "allWork": "Working days: {{count}}",
+      "downloadHint": "Download the current version here:",
+      "downloadOption": "When downloading, choose: Последний набор (UFR-8)",
+      "hoursPerWeek": "{{hours}} h/week: {{count}}",
+      "loading": "Please wait...",
+      "notLoaded": "The working-day calendar has not been uploaded.",
+      "preHoliday": "Day before a holiday",
+      "title": "Working-day calendar",
+      "upload": "Upload a file",
+      "weekend": "Day off",
+      "workday": "Working day",
+      "workHours": "Working hours"
+    },
+    "settings": {
+      "pageTitle": "Page title",
+      "title": "Settings"
+    },
+    "skills": {
+      "add": "Add a skill",
+      "deleteLogo": "Delete logo",
+      "hint": "hint",
+      "name": "name"
+    },
+    "subdivisions": {
+      "add": "Add a department",
+      "added": "Department added",
+      "enterName": "Enter the department name",
+      "name": "Department name"
+    }
+  }
+}

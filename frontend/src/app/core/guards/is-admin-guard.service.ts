@@ -10,7 +10,10 @@ import { ContextStoreService } from '../store/context-store.service';
   providedIn: 'root',
 })
 export class IsAdminGuardService {
-  constructor(public contextStoreService: ContextStoreService, public router: Router) {}
+  constructor(
+    public contextStoreService: ContextStoreService,
+    public router: Router
+  ) {}
 
   public canActivate(): Observable<boolean> {
     return this.contextStoreService.isCurrentUserAdmin$().pipe(

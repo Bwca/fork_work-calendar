@@ -1,9 +1,10 @@
 @if (logoName$ | async) {
-<div class="main-logo">
-  <img [src]="baseUrl + '/settings/logo/' + (logoName$ | async)" />
-</div>
-} @if (currentUser$ | async) {
-<app-user-search class="search"></app-user-search>
+  <div class="main-logo">
+    <img [src]="baseUrl + '/settings/logo/' + (logoName$ | async)" />
+  </div>
+}
+@if (currentUser$ | async) {
+  <app-user-search class="search"></app-user-search>
 }
 
 <app-navigation-menu class="nav-menu" [isMobile]="isMobile" [currentUser]="currentUser$ | async"></app-navigation-menu>

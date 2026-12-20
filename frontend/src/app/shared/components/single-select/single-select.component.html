@@ -1,19 +1,19 @@
 <mat-form-field [ngClass]="{ 'active-field': !!control.value }">
   <mat-select #mySelect [placeholder]="placeholder" [formControl]="control">
     @for (element of elements; track element) {
-    <mat-option [value]="element.value">
-      {{ element.name || element.title }}
-    </mat-option>
+      <mat-option [value]="element.value">
+        {{ element.name || element.title }}
+      </mat-option>
     }
   </mat-select>
 </mat-form-field>
 @if (!!control.value) {
-<i
-  (click)="resetSelect()"
-  matRipple
-  [matRippleUnbounded]="true"
-  [matRippleCentered]="true"
-  class="fa fa-times icon-btn active-clear-button"
-  aria-hidden="true"
-></i>
+  <i
+    (click)="resetSelect()"
+    matRipple
+    [matRippleUnbounded]="true"
+    [matRippleCentered]="true"
+    class="fa fa-times icon-btn active-clear-button"
+    aria-hidden="true"
+  ></i>
 }

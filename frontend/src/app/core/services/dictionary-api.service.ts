@@ -6,7 +6,7 @@ import { DictionaryNames } from '../../shared/models/dictionary-names.model';
 import { DictionaryModel } from '../../shared/models/dictionary.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DictionaryApiService {
   constructor(private http: HttpClient) {}

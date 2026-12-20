@@ -1,15 +1,21 @@
 <app-profile-projects-chart [projects]="projects" [projectsMaxPeriod]="projectsMaxPeriod"></app-profile-projects-chart>
 
 @if (projects?.length) {
-<app-profile-projects-table
-  [projects]="projects"
-  [projectsMaxPeriod]="projectsMaxPeriod"
-  [isAdmin]="isAdmin"
-  [projectDict]="projectDict"
-  (updateValue)="updateValue.emit($event)"
-></app-profile-projects-table>
-} @if (isAdmin) {
-<button mat-raised-button color="primary" (click)="addProjectDialog()">Добавить проект</button>
-} @if (isAdmin) {
-<button mat-raised-button color="primary" (click)="addDateDialog()">Добавить месяц</button>
+  <app-profile-projects-table
+    [projects]="projects"
+    [projectsMaxPeriod]="projectsMaxPeriod"
+    [isAdmin]="isAdmin"
+    [projectDict]="projectDict"
+    (updateValue)="updateValue.emit($event)"
+  ></app-profile-projects-table>
+}
+@if (isAdmin) {
+  <button mat-raised-button color="primary" (click)="addProjectDialog()">
+    {{ 'profile.projects.addProject' | translate }}
+  </button>
+}
+@if (isAdmin) {
+  <button mat-raised-button color="primary" (click)="addDateDialog()">
+    {{ 'profile.projects.addMonth' | translate }}
+  </button>
 }

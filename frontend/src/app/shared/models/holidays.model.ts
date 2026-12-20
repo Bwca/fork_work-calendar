@@ -25,6 +25,10 @@ export interface HolidaysYearModel {
   fileName: string;
 }
 
+/**
+ * Column headers of the production calendar CSV from data.gov.ru that admins upload.
+ * They are a file format, not UI text, so they stay in Russian whatever the UI language.
+ */
 export enum HolidaysRawData {
   Jan = 'Январь',
   Feb = 'Февраль',
@@ -43,20 +47,20 @@ export enum HolidaysRawData {
   yearMonth = 'Год/Месяц',
   hours24 = 'Количество рабочих часов при 24-часовой рабочей неделе',
   hours36 = 'Количество рабочих часов при 36-часовой рабочей неделе',
-  hours40 = 'Количество рабочих часов при 40-часовой рабочей неделе'
+  hours40 = 'Количество рабочих часов при 40-часовой рабочей неделе',
 }
 
 export enum MonthNumber {
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'June',
-  'July',
-  'Aug',
-  'Sept',
-  'Oct',
-  'Nov',
-  'Dec'
+  Jan,
+  Feb,
+  Mar,
+  Apr,
+  May,
+  June,
+  July,
+  Aug,
+  Sept,
+  Oct,
+  Nov,
+  Dec,
 }

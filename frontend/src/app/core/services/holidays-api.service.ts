@@ -5,7 +5,7 @@ import { environment } from '../../../environments/environment';
 import { HolidaysModel } from '../../shared/models/holidays.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class HolidaysApiService {
   constructor(private http: HttpClient) {}

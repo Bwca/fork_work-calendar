@@ -4,61 +4,65 @@
 
 <div class="projects-grid location-sticky" [attr.style]="totalColumnsProjectGrid">
   @for (subdivision of subdivisionData; track subdivision) {
-  <div class="location">
-    {{ subdivision }}
-  </div>
+    <div class="location">
+      {{ subdivision | subdivisionLabel }}
+    </div>
   }
 </div>
 <div>
   @for (project of projectsData | projectTeamsFilter: filtersForm.value; track trackByFn($index, project)) {
-  <ng-container class="project-table">
-    <div class="projects-grid" [attr.style]="totalColumnsProjectGrid">
-      @if (getProjectVisability(project)) { @if (!isMobileVersion) {
-      <app-projects-title [date]="filtersForm.get('month').value" [project]="project"></app-projects-title>
-      }
-      <ng-container
-        *ngTemplateOutlet="isMobileVersion ? mobileTable : desktopTable; context: { project: project }"
-      ></ng-container>
-      }
-    </div>
-  </ng-container>
+    <ng-container class="project-table">
+      <div class="projects-grid" [attr.style]="totalColumnsProjectGrid">
+        @if (getProjectVisability(project)) {
+          @if (!isMobileVersion) {
+            <app-projects-title [date]="filtersForm.get('month').value" [project]="project"></app-projects-title>
+          }
+          <ng-container
+            *ngTemplateOutlet="isMobileVersion ? mobileTable : desktopTable; context: { project: project }"
+          ></ng-container>
+        }
+      </div>
+    </ng-container>
   }
 </div>
 
 <ng-template #mobileTable let-project="project">
-  @for (subdivision of subdivisionData; track subdivision) { @for (user of project.users | userForSubdivision:
-  subdivision; track user) {
-  <div>
-    <app-user-card
-      [user]="user"
-      [projectId]="project.projectId"
-      [date]="filtersForm.get('month').value"
-    ></app-user-card>
-  </div>
-  } }
+  @for (subdivision of subdivisionData; track subdivision) {
+    @for (user of project.users | userForSubdivision: subdivision; track user) {
+      <div>
+        <app-user-card
+          [user]="user"
+          [projectId]="project.projectId"
+          [date]="filtersForm.get('month').value"
+        ></app-user-card>
+      </div>
+    }
+  }
 </ng-template>
 
 <ng-template #desktopTable let-project="project">
   @for (subdivision of subdivisionData; track subdivision) {
-  <div class="border desktop-item">
-    <span class="total-by-subdivision">
-      {{ project.users | usersQuantityBySubdivision: subdivision:project.projectId:filtersForm.get('month').value }}
-    </span>
-    @for (user of project.users | userForSubdivision: subdivision; track user) {
-    <div>
-      <app-user-card
-        [user]="user"
-        [projectId]="project.projectId"
-        [date]="filtersForm.get('month').value"
-      ></app-user-card>
+    <div class="border desktop-item">
+      <span class="total-by-subdivision">
+        {{
+          project.users | usersQuantityBySubdivision: subdivision : project.projectId : filtersForm.get('month').value
+        }}
+      </span>
+      @for (user of project.users | userForSubdivision: subdivision; track user) {
+        <div>
+          <app-user-card
+            [user]="user"
+            [projectId]="project.projectId"
+            [date]="filtersForm.get('month').value"
+          ></app-user-card>
+        </div>
+      }
     </div>
-    }
-  </div>
   }
 </ng-template>
 
 @if (loadInProgress) {
-<div class="loader-container">
-  <mat-spinner class="page-spinner" [diameter]="80"></mat-spinner>
-</div>
+  <div class="loader-container">
+    <mat-spinner class="page-spinner" [diameter]="80"></mat-spinner>
+  </div>
 }

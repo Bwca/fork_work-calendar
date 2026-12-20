@@ -49,7 +49,10 @@ export class ProfileFormComponent implements OnChanges, OnDestroy {
 
   private unsubscriber$ = new Subject<void>();
 
-  constructor(private fb: UntypedFormBuilder, private dictionaryApi: DictionaryApiService) {}
+  constructor(
+    private fb: UntypedFormBuilder,
+    private dictionaryApi: DictionaryApiService
+  ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.selectedUser && changes.selectedUser.currentValue) {

@@ -30,7 +30,10 @@ export class PersonalMenuComponent implements OnInit {
   public settings$: Observable<SettingsModel>;
   public selectedUser$: Observable<Employee>;
 
-  constructor(private contextStoreService: ContextStoreService, private loginService: LoginService) {}
+  constructor(
+    private contextStoreService: ContextStoreService,
+    private loginService: LoginService
+  ) {}
 
   ngOnInit() {
     this.isAuth$ = this.contextStoreService.getCurrentUser$().pipe(map((user) => !!user));
