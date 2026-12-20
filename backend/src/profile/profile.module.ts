@@ -1,4 +1,6 @@
-import { HttpModule, HttpService, Module } from '@nestjs/common';
+import { HttpModule, HttpService } from '@nestjs/axios';
+import type { StringValue } from 'ms';
+import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { Config, getConfig } from '../config/config';
 import { EntityModule } from '../entity/entity.module';
@@ -42,7 +44,7 @@ const avatarServiceProvider = {
     HttpModule,
     JwtModule.register({
       secret: config.JWT_SECRET_KEY,
-      signOptions: { expiresIn: config.JWT_EXPIRES },
+      signOptions: { expiresIn: config.JWT_EXPIRES as StringValue },
     }),
   ],
   controllers: [UsersController, AvatarsController, FollowController, BirthdayController],

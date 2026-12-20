@@ -3,7 +3,7 @@ import { InjectModel } from '@nestjs/mongoose';
 
 import * as moment from 'moment';
 import { Model } from 'mongoose';
-import { UsersService } from 'src/profile/services/users.service';
+import { UsersService } from '../../profile/services/users.service';
 import { TaskEntity } from '../../entity/entities/task.entity';
 import { PresenceRequestDto } from '../dto/presence-request.dto';
 import { TaskType } from '../models/task-type.enum';
@@ -53,9 +53,12 @@ export class PresenceSerivce {
   private removeRepeatedWrongInfo(result: PresenceRequestDto[]): PresenceRequestDto[] {
     const newResult = [];
     result.reverse().forEach((task) => {
-      !newResult.find((innerTask) => {
-        return innerTask.date === task.date && innerTask.email === task.email;
-      }) && newResult.push(task);
+      const isDuplicate = newResult.some(
+        (innerTask) => innerTask.date === task.date && innerTask.email === task.email
+      );
+      if (!isDuplicate) {
+        newResult.push(task);
+      }
     });
 
     return newResult.reverse();

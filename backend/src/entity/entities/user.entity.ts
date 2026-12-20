@@ -6,6 +6,7 @@ import { SkillsEntity } from './skills.entity.model';
 import { SubdivisionEntity } from './subdivision.entity.model';
 
 export interface UserEntity extends Document {
+  id: string;
   username: string;
   patronymic: string;
   location: string;

@@ -1,80 +1,80 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose } from 'class-transformer';
 
 export class HolidaysYearDto {
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   year: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   Jan: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   Feb: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   Mar: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   Apr: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   May: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   June: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   July: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   Aug: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   Sept: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   Oct: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   Nov: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   Dec: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   allDays: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   allWork: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   hours24: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   hours36: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   hours40: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   fileName: string;
 }

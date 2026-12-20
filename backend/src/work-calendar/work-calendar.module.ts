@@ -1,4 +1,6 @@
-import { HttpModule, MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
+import { HttpModule } from '@nestjs/axios';
+import type { StringValue } from 'ms';
+import { MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { Config, getConfig } from '../config/config';
 import { EntityModule } from '../entity/entity.module';
@@ -33,7 +35,7 @@ const config = getConfig();
     FileStorageModule,
     JwtModule.register({
       secret: config.JWT_SECRET_KEY,
-      signOptions: { expiresIn: config.JWT_EXPIRES },
+      signOptions: { expiresIn: config.JWT_EXPIRES as StringValue },
     }),
   ],
   controllers: [AuthController, TasksController, PresenceController],
@@ -51,6 +53,6 @@ const config = getConfig();
 })
 export class WorkCalendarModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(AuthMiddleware).forRoutes({ path: '*', method: RequestMethod.ALL });
+    consumer.apply(AuthMiddleware).forRoutes({ path: '{*splat}', method: RequestMethod.ALL });
   }
 }

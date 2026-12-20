@@ -1,11 +1,11 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiUseTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { PresenceRequestDto } from '../dto/presence-request.dto';
 
 import { PresenceSerivce } from '../services/presence.service';
 
 @ApiBearerAuth()
-@ApiUseTags('Presence')
+@ApiTags('Presence')
 @Controller('presence')
 export class PresenceController {
   constructor(private presenceService: PresenceSerivce) {}

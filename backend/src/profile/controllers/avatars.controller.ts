@@ -1,8 +1,8 @@
 import { Controller, Get, Header, Query, Res } from '@nestjs/common';
-import { ApiUseTags } from '@nestjs/swagger';
+import { ApiTags } from '@nestjs/swagger';
 import { AvatarsService } from '../services/avatars/avatars.service';
 
-@ApiUseTags('Avatars')
+@ApiTags('Avatars')
 @Controller('avatar')
 export class AvatarsController {
   constructor(private avatarService: AvatarsService) {}

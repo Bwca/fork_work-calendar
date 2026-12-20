@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import * as moment from 'moment';
 import { Model } from 'mongoose';
-import { FollowEntity } from 'src/entity/entities/follow.entity.model';
+import { FollowEntity } from '../../entity/entities/follow.entity.model';
 import { UserEntity } from '../../entity/entities/user.entity';
 import { UserDto } from '../dto/user.dto';
 

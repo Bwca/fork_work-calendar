@@ -70,7 +70,7 @@ export class FollowService {
   }
 
   async addFollow(data: FollowDto): Promise<FollowEntity> {
-    const newFollow = await this.followModel.create(data);
+    const newFollow = await this.followModel.create(data as unknown as Partial<FollowEntity>);
     return newFollow.save();
   }
 

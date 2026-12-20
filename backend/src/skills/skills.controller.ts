@@ -13,7 +13,7 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';
-import { SkillsEntity } from 'src/entity/entities/skills.entity.model';
+import { SkillsEntity } from '../entity/entities/skills.entity.model';
 import { SkillsDto } from './dto/skills.dto';
 import { SkillsService } from './skills.service';
 

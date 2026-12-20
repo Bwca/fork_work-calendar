@@ -1,17 +1,16 @@
+import { randomUUID } from 'crypto';
+import type { StringValue } from 'ms';
 import { Injectable, NotAcceptableException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
 import { Request } from 'express';
 import { Model } from 'mongoose';
-import { v4 as uuidv4 } from 'uuid';
 import { Config } from '../../config/config';
 import { RefreshTokenEntity } from '../../entity/entities/refresh-token.entity.model';
 import { UserEntity } from '../../entity/entities/user.entity';
 import { UsersService } from '../../profile/services/users.service';
 import { JwtRefreshSignModel } from '../models/jwt-refresh-sign.model';
 import { JwtSignModel } from '../models/jwt-sign.model';
-// tslint:disable-next-line: no-var-requires
-const ms = require('ms');
 
 @Injectable()
 export class TokenService {
@@ -26,12 +25,12 @@ export class TokenService {
     const login = user.mailNickname;
     const refreshSign: JwtRefreshSignModel = {
       mailNickname: login,
-      refresh: uuidv4()
+      refresh: randomUUID()
     };
 
-    const refreshToken = this.jwtService.sign(refreshSign, { expiresIn: this.config.JWT_REFRESH_EXPIRES });
+    const refreshToken = this.jwtService.sign(refreshSign, { expiresIn: this.config.JWT_REFRESH_EXPIRES as StringValue });
 
-    await this.createOrUpdateRefreshToken(user._id, refreshToken);
+    await this.createOrUpdateRefreshToken(user.id, refreshToken);
 
     return refreshToken;
   }
@@ -88,7 +87,7 @@ export class TokenService {
     if (currentToken) {
       await this.refreshTokenModel.findByIdAndUpdate(currentToken._id, { token, date: new Date() });
     } else {
-      await this.refreshTokenModel.create({ token, date: new Date(), userId });
+      await this.refreshTokenModel.create({ token, date: new Date(), userId } as Partial<RefreshTokenEntity>);
     }
   }
 }

@@ -1,13 +1,13 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Transform } from 'class-transformer';
 
 export class DictionaryDto {
   @Expose()
-  @Transform((val, src) => src.id)
-  @ApiModelProperty({ type: String })
+  @Transform(({ obj: src }) => src.id)
+  @ApiProperty({ type: String })
   _id: string;
 
   @Expose()
-  @ApiModelProperty({ type: String })
+  @ApiProperty({ type: String })
   name: string;
 }

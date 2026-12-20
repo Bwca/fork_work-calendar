@@ -1,4 +1,4 @@
-FROM node:14.17
+FROM node:24-bookworm-slim
 
 WORKDIR /usr/src/app
 

@@ -1,14 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { plainToClass } from 'class-transformer';
-import { ClassType } from 'class-transformer/ClassTransformer';
+import { ClassConstructor, plainToInstance } from 'class-transformer';
 
 @Injectable()
 export class CustomMapper {
-  map<TOut, TIn>(clazz: ClassType<TOut>, entity: TIn): TOut {
-    return plainToClass(clazz, entity, { excludeExtraneousValues: true });
+  map<TOut, TIn>(clazz: ClassConstructor<TOut>, entity: TIn): TOut {
+    return plainToInstance(clazz, entity, { excludeExtraneousValues: true });
   }
 
-  mapArray<TOut, TIn>(clazz: ClassType<TOut>, entities: TIn[]): TOut[] {
+  mapArray<TOut, TIn>(clazz: ClassConstructor<TOut>, entities: TIn[]): TOut[] {
     return entities.map(e => this.map(clazz, e));
   }
 }

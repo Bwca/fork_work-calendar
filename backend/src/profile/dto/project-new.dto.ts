@@ -1,19 +1,19 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Transform, Type } from 'class-transformer';
 import { ProjectNewMetadataDto } from './project-new-metadata.dto';
 
 export class ProjectNewDto {
   @Expose()
-  @Transform((val, src) => src.project_id.toString())
-  @ApiModelProperty()
+  @Transform(({ obj: src }) => src.project_id.toString())
+  @ApiProperty()
   project_id: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   project_name: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   @Type(() => ProjectNewMetadataDto)
   metadata: ProjectNewMetadataDto[];
 }

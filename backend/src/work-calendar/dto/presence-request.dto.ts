@@ -1,16 +1,16 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose } from 'class-transformer';
 
 export class PresenceRequestDto {
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   date: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   email: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   type: string;
 }

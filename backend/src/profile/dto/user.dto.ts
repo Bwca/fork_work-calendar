@@ -1,7 +1,7 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Transform, Type } from 'class-transformer';
 import * as moment from 'moment';
-import { SkillsDto } from 'src/skills/dto/skills.dto';
+import { SkillsDto } from '../../skills/dto/skills.dto';
 import { DictionaryDto } from '../../dictionary/dto/dictionary.dto';
 import { ProjectNewMetadataEntity } from '../../entity/entities/project-new-metadata.entity';
 import { UserEntity } from '../../entity/entities/user.entity';
@@ -10,121 +10,121 @@ import { ProjectNewDto } from './project-new.dto';
 
 export class UserDto {
   @Expose()
-  @Transform((val, src) => src.id)
-  @ApiModelProperty()
+  @Transform(({ obj: src }) => src.id)
+  @ApiProperty()
   _id: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   username: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   patronymic: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   location: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   position: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   whenCreated: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   email: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   telNumber: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   skype: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   telegram: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   physicalDeliveryOfficeName: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   mailNickname: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   isAdmin: boolean;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   hasMailing: boolean;
 
   @Expose()
   @Type(() => DictionaryDto)
-  @ApiModelProperty()
+  @ApiProperty()
   subdivision: DictionaryDto;
 
   @Expose()
   @Type(() => DictionaryDto)
-  @ApiModelProperty()
+  @ApiProperty()
   jobPosition: DictionaryDto;
 
   @Expose()
   @Type(() => DictionaryDto)
-  @ApiModelProperty()
+  @ApiProperty()
   projectOffice: DictionaryDto;
 
   @Expose()
   @Type(() => ProjectNewDto)
-  @ApiModelProperty()
+  @ApiProperty()
   projectsNew: ProjectNewDto[];
 
   @Expose()
   @Type(() => SkillsDto)
-  @ApiModelProperty()
+  @ApiProperty()
   skills: SkillsDto[];
 
-  @ApiModelProperty()
+  @ApiProperty()
   authType: string;
 
-  @ApiModelProperty()
+  @ApiProperty()
   hashPassword: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   terminationDate: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   birthday: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   remoteWork: boolean;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   lastTimeOnline: string;
 
   @Expose()
   @Type(() => LastProjectDto)
-  @Transform(lastProjectsMapper)
-  @ApiModelProperty()
+  @Transform(({ value, obj }) => lastProjectsMapper(value, obj))
+  @ApiProperty()
   lastProjects: LastProjectDto[];
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   mattermost: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   birthdayHideYear: boolean;
 }
 

@@ -15,7 +15,8 @@ export class MinioStorageService implements FileStorage {
 
   async putObject(fileName: string, file: Buffer, bucketName = this.config.MINIO_BUCKET_NAME): Promise<string> {
     try {
-      return await this.minioClient.putObject(bucketName, fileName, file, {});
+      const info = await this.minioClient.putObject(bucketName, fileName, file, file.length);
+      return info.etag;
     } catch (e) {
       this.logger.error('minio putObject', e.stack);
       throw e;

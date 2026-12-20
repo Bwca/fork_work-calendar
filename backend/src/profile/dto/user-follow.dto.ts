@@ -1,4 +1,4 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Type } from 'class-transformer';
 import { FollowDto } from './follow.dto';
 import { UserDto } from './user.dto';
@@ -6,16 +6,16 @@ import { UserDto } from './user.dto';
 export class UserFollowDto {
   @Expose()
   @Type(() => UserDto)
-  @ApiModelProperty()
+  @ApiProperty()
   following: UserDto[];
 
   @Expose()
   @Type(() => UserDto)
-  @ApiModelProperty()
+  @ApiProperty()
   followers: UserDto[];
 
   @Expose()
   @Type(() => FollowDto)
-  @ApiModelProperty()
+  @ApiProperty()
   allForUser: FollowDto[];
 }

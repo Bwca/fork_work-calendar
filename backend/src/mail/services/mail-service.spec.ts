@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { SendMailService } from './send-mail.service';
 import { SendMailRequestModel } from '../models/send-mail.request.model';
-import { Config } from 'src/config/config';
+import { Config } from '../../config/config';
 import * as dotenv from 'dotenv';
 import * as fs from 'fs';
 

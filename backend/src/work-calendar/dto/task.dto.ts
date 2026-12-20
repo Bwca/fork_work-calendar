@@ -1,47 +1,47 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Transform, Type } from 'class-transformer';
 import { AttachmentDto } from './attachment.dto';
 
 export class TaskDto {
   @Expose()
-  @Transform((val, src) => src.id)
-  @ApiModelProperty()
+  @Transform(({ obj: src }) => src.id)
+  @ApiProperty()
   _id: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   comment: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   dateEnd: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   dateStart: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   dtCreated: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   employee: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   type: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   approved: boolean;
 
   @Expose()
   @Type(() => AttachmentDto)
-  @ApiModelProperty()
+  @ApiProperty()
   attachment: AttachmentDto;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   employeeCreated: string;
 }

@@ -1,10 +1,10 @@
 import { Body, Controller, Get, NotFoundException, Post, Put } from '@nestjs/common';
-import { ApiUseTags } from '@nestjs/swagger';
+import { ApiTags } from '@nestjs/swagger';
 import { CustomMapper } from '../shared/services/custom-mapper.service';
 import { HolidaysDto } from './dto/holidays.dto';
 import { HolidaysService } from './services/holidays.service';
 
-@ApiUseTags('Holidays')
+@ApiTags('Holidays')
 @Controller('holidays')
 export class HolidaysController {
   constructor(private holidaysService: HolidaysService, private mapper: CustomMapper) {}

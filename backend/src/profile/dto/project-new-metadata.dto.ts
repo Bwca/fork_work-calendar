@@ -1,16 +1,16 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose } from 'class-transformer';
 
 export class ProjectNewMetadataDto {
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   month: number;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   year: number;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   percent: number;
 }
