@@ -24,7 +24,11 @@ const routes: Routes = [
   { path: 'people', component: PeoplePageComponent, canActivate: [AuthGuard] },
   { path: 'login', component: LoginPageComponent },
   { path: 'registration', component: RegistrationComponent },
-  { path: 'admin', loadChildren: '../admin/admin.module#AdminModule', canActivate: [AuthGuard, IsAdminGuardService] },
+  {
+    path: 'admin',
+    loadChildren: () => import('../admin/admin.module').then((m) => m.AdminModule),
+    canActivate: [AuthGuard, IsAdminGuardService],
+  },
   { path: '', redirectTo: 'people', pathMatch: 'full' },
 ];
 
