@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { Employee } from 'src/app/shared/models/employee.model';
@@ -9,6 +9,7 @@ import { incline } from 'lvovich';
   selector: 'app-username-update-dialog',
   templateUrl: './username-update-dialog.component.html',
   styleUrls: ['./username-update-dialog.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class UsernameUpdateComponent {

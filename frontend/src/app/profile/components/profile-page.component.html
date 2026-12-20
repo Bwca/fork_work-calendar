@@ -63,7 +63,7 @@
     ></app-profile-subscriptions>
   </mat-tab>
   <mat-tab label="История">
-    <app-profile-history [userLogin]="selectedUser?.mailNickname"></app-profile-history>
+    <app-profile-history [userLogin]="$safeNavigationMigration(selectedUser?.mailNickname)"></app-profile-history>
   </mat-tab>
   <mat-tab label="Скиллы">
     <app-profile-skills

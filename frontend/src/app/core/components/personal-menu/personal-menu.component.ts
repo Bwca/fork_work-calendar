@@ -1,4 +1,4 @@
-import { Component, HostBinding, Input, OnInit } from '@angular/core';
+import { Component, HostBinding, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
@@ -12,6 +12,7 @@ import { ContextStoreService } from '../../store/context-store.service';
   selector: 'app-personal-menu',
   templateUrl: './personal-menu.component.html',
   styleUrls: ['./personal-menu.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PersonalMenuComponent implements OnInit {

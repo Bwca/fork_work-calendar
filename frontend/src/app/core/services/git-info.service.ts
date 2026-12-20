@@ -1,12 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 import { BehaviorSubject, interval, Observable, of } from 'rxjs';
 import { catchError, filter, map, switchMap, tap } from 'rxjs/operators';
 
 /** Сервис дает возможность просмотра информации из гита по последнему коммиту сборки */
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class GitInfoService {
   private initializationTimestamp = moment().format('YYYY-MM-DD HH:mm:SS');
@@ -17,12 +17,12 @@ export class GitInfoService {
     this.http
       .get<any>('assets/git-info.json')
       .pipe(
-        tap(version => {
+        tap((version) => {
           this.version$.next(version.git);
           this.addGitInfoToConsole();
         }),
         switchMap(() => interval(2 * 60 * 1000)),
-        switchMap(() => this.http.get('assets/git-info.json').pipe(catchError(err => of(err))))
+        switchMap(() => this.http.get('assets/git-info.json').pipe(catchError((err) => of(err))))
       )
       .subscribe((res: any) => {
         if (res.sha && this.version$.getValue().git.sha !== res.git.sha) {
@@ -44,8 +44,8 @@ export class GitInfoService {
   /** Получение инфы в виде строки */
   public getVersionAsString(): Observable<string> {
     return this.version$.pipe(
-      filter(v => !!v),
-      map(version => {
+      filter((v) => !!v),
+      map((version) => {
         const date = moment(version.committerDate);
         const result = `${date.format('DD.MM.YYYY HH:mm:ss')}`;
 
@@ -60,8 +60,8 @@ export class GitInfoService {
       const info = {
         ...this.version$.getValue(),
         app: {
-          initializationTimestamp: this.initializationTimestamp
-        }
+          initializationTimestamp: this.initializationTimestamp,
+        },
       };
       console.log(info);
     };

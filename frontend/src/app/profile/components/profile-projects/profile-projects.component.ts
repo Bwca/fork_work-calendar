@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 
-import * as moment from 'moment';
+import moment from 'moment';
 import { filter, first } from 'rxjs/operators';
 import { DictionaryApiService } from 'src/app/core/services/dictionary-api.service';
 import { EmployeeApiService } from 'src/app/core/services/employee-api.service';

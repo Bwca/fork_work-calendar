@@ -1,8 +1,8 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import * as moment from 'moment';
+import moment from 'moment';
 import { forkJoin, Subject } from 'rxjs';
 import { map, takeUntil, tap } from 'rxjs/operators';
 import { DictionaryApiService } from '../../../core/services/dictionary-api.service';
@@ -22,6 +22,7 @@ import { LocationUserModel } from '../../models/location-user.model';
   selector: 'app-people-page',
   templateUrl: './people-page.component.html',
   styleUrls: ['./people-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PeoplePageComponent implements OnInit, OnDestroy {

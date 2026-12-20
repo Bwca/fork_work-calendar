@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import * as Papa from 'papaparse';
 import { ParseResult } from 'papaparse';
@@ -10,6 +10,7 @@ import { HolidaysModel, HolidaysRawData, HolidaysYearModel } from '../../../shar
   selector: 'app-holidays',
   templateUrl: './holidays.component.html',
   styleUrls: ['./holidays.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class HolidaysComponent implements OnInit {

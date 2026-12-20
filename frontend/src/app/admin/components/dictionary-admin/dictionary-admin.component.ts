@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { BehaviorSubject, Subscription } from 'rxjs';
@@ -13,6 +13,7 @@ import { DICTIONARIES } from './dictionaries.const';
   selector: 'app-dictionary-admin',
   templateUrl: './dictionary-admin.component.html',
   styleUrls: ['./dictionary-admin.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class DictionaryAdminComponent implements OnInit, OnDestroy {

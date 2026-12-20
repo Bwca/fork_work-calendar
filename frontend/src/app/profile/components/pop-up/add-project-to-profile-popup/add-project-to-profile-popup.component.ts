@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
@@ -8,6 +8,7 @@ import { DictionaryModel } from '../../../../shared/models/dictionary.model';
   selector: 'app-add-project-to-profile-popup',
   templateUrl: './add-project-to-profile-popup.component.html',
   styleUrls: ['./add-project-to-profile-popup.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AddProjectToProfilePopupComponent implements OnInit {

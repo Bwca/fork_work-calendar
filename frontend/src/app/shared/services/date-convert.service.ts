@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
-import * as moment from 'moment';
+import moment from 'moment';
 import { Moment } from 'moment';
 
 @Injectable({ providedIn: 'root' })
@@ -11,7 +11,7 @@ export class DateConvertService {
     return {
       year: dateMoment.year(),
       month: dateMoment.month() + 1,
-      day: dateMoment.date()
+      day: dateMoment.date(),
     };
   }
 
@@ -19,7 +19,7 @@ export class DateConvertService {
     const dateMoment = {
       year: dateNgbDate.year,
       month: dateNgbDate.month - 1,
-      day: dateNgbDate.day
+      day: dateNgbDate.day,
     };
     return moment(dateMoment);
   }

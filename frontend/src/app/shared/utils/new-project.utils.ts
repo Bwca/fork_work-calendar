@@ -1,4 +1,4 @@
-import * as moment from 'moment';
+import moment from 'moment';
 import { Employee } from '../models/employee.model';
 import { LastProjectModel } from '../models/last-project.model';
 import { ProjectNewModel, ProjectStatsMetadataNewModel } from '../models/project-new.model';
@@ -20,12 +20,14 @@ export class NewProjectUtils {
       return false;
     }
 
-    return projects.some(p => {
+    return projects.some((p) => {
       if (p.project_id !== selectedProject) {
         return false;
       }
 
-      return p.metadata.filter(m => m.percent).some(m => NewProjectUtils.mapMetadataToDate(m).isSame(date, 'month'));
+      return p.metadata
+        .filter((m) => m.percent)
+        .some((m) => NewProjectUtils.mapMetadataToDate(m).isSame(date, 'month'));
     });
   }
 
@@ -41,7 +43,7 @@ export class NewProjectUtils {
       return false;
     }
 
-    return projects.some(p => {
+    return projects.some((p) => {
       if (p.project_id !== selectedProject) {
         return false;
       }
@@ -65,15 +67,15 @@ export class NewProjectUtils {
     projectId: string
   ): ProjectStatsMetadataNewModel {
     const metadata = employee?.projectsNew
-      .find(p => p.project_id === projectId)
-      ?.metadata.find(m => NewProjectUtils.mapMetadataToDate(m).isSame(date, 'month'));
+      .find((p) => p.project_id === projectId)
+      ?.metadata.find((m) => NewProjectUtils.mapMetadataToDate(m).isSame(date, 'month'));
 
     if (metadata) {
       return metadata;
     }
 
     return employee?.lastProjects?.find(
-      p => p.project_id === projectId && NewProjectUtils.mapMetadataToDate(p).isBefore(date, 'month')
+      (p) => p.project_id === projectId && NewProjectUtils.mapMetadataToDate(p).isBefore(date, 'month')
     );
   }
 }

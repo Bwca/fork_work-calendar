@@ -22,14 +22,15 @@
     <div class="filter">
       <div (click)="setFilter('')" [ngClass]="{ active: filterYear === '' }">Все</div>
       @for (year of (holidays$ | async)?.data; track year) {
-      <div (click)="setFilter(year?.year)" [ngClass]="{ active: filterYear === year?.year }">
+      <div (click)="setFilter($safeNavigationMigration(year?.year))" [ngClass]="{ active: filterYear === year?.year }">
         {{ year?.year }}
       </div>
       }
     </div>
     } @if ((holidays$ | async)?.data?.length > 0) {
     <div>
-      @for (year of (holidays$ | async)?.data | holidaysYearFilterPipe: filterYear; track year; let i = $index) {
+      @for (year of $safeNavigationMigration((holidays$ | async)?.data) | holidaysYearFilterPipe: filterYear; track
+      year; let i = $index) {
       <div class="holidays-wrapper">
         <div class="holidays-year">{{ year?.year }}</div>
         <div class="info">

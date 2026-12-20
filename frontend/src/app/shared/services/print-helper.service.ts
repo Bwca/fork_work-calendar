@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 import { Moment } from 'moment';
 import { ContextStoreService } from '../../core/store/context-store.service';
 import { HttpClient } from '@angular/common/http';
 import { PrintInfo } from './print-info';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class PrintHelperService {
   constructor(private contextStoreService: ContextStoreService, private http: HttpClient) {}
@@ -39,9 +39,7 @@ export class PrintHelperService {
 
     const daysCount = dateEnd ? `${dateEndMoment.diff(dateStart, 'days') + 1}` : '__';
 
-    const dayNow = moment()
-      .format('D MMMM YYYY')
-      .split(' ');
+    const dayNow = moment().format('D MMMM YYYY').split(' ');
 
     const fullNameFrom = `${printInfo.surnameFrom} ${printInfo.nameFrom} ${printInfo.patronymicFrom}`;
     const headersHtml = this.createHeaderHtml(blocks, companyName, position, mainManager, fullNameFrom);

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { BehaviorSubject } from 'rxjs';
 import { filter, first, switchMap } from 'rxjs/operators';
@@ -11,6 +11,7 @@ import { AddPopupComponent } from '../popups/add-popup/add-popup.component';
   selector: 'app-subdivision-adm',
   templateUrl: './subdivision-adm.component.html',
   styleUrls: ['./subdivision-adm.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SubdivisionAdmComponent implements OnInit {

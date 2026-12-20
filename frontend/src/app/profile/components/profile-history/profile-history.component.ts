@@ -1,5 +1,5 @@
-import { Component, Input, OnInit, SimpleChanges, OnChanges } from '@angular/core';
-import * as moment from 'moment';
+import { Component, Input, OnInit, SimpleChanges, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import moment from 'moment';
 import { Observable } from 'rxjs';
 import { TaskApiService } from '../../../core/services/task-api.service';
 import { DayType } from '../../../shared/const/day-type.const';
@@ -9,6 +9,7 @@ import { TaskModel } from '../../../shared/models/tasks.model';
   selector: 'app-profile-history',
   templateUrl: './profile-history.component.html',
   styleUrls: ['./profile-history.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ProfileHistoryComponent implements OnChanges {

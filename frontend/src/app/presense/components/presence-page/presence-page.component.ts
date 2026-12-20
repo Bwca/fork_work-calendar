@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { InputFile } from '../../../shared/models/input-file.model';
 import { Observable, Subscription } from 'rxjs';
@@ -16,6 +16,7 @@ import { TaskMapperService } from '../../../shared/services/task-mapper.service'
   selector: 'app-presence',
   templateUrl: './presence-page.component.html',
   styleUrls: ['./presence-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PresencePageComponent implements OnInit, OnDestroy {

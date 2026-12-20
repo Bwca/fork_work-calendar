@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { InputFile } from '../../../shared/models/input-file.model';
 import { Observable } from 'rxjs';
@@ -19,6 +19,7 @@ import { VacationResolutionComponent } from '../vacation-resolution/vacation-res
   selector: 'app-presence-history',
   templateUrl: './presence-history.component.html',
   styleUrls: ['./presence-history.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PresenceHistoryComponent {

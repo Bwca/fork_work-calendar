@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { radioButtonGroupCommonColor } from '../../const/subdivision-colors.const';
 import { ToggleButtonDataModel } from './radio-button-group.model';
 
@@ -6,6 +6,7 @@ import { ToggleButtonDataModel } from './radio-button-group.model';
   selector: 'app-radio-button-group',
   templateUrl: './radio-button-group.component.html',
   styleUrls: ['./radio-button-group.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class RadioButtonGroupComponent implements OnInit {

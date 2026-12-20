@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 import { Employee } from '../models/employee.model';
 import { NewProjectUtils } from '../utils/new-project.utils';
 

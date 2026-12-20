@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, FormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
@@ -9,6 +9,7 @@ import { DateInterface } from '../../profile-projects/profile-projects.component
   selector: 'app-add-month-to-profile-project-popup',
   templateUrl: './add-month-to-profile-project-popup.component.html',
   styleUrls: ['./add-month-to-profile-project-popup.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AddDateToProjectProfilePopupComponent implements OnInit {

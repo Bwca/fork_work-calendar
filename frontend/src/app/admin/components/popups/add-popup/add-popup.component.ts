@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { DictionaryModel } from '../../../../shared/models/dictionary.model';
 
@@ -6,6 +6,7 @@ import { DictionaryModel } from '../../../../shared/models/dictionary.model';
   selector: 'app-add-popup',
   templateUrl: './add-popup.component.html',
   styleUrls: ['./add-popup.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AddPopupComponent implements OnInit {

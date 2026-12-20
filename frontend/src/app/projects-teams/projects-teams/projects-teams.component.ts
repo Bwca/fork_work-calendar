@@ -1,9 +1,9 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser';
 
-import * as moment from 'moment';
+import moment from 'moment';
 import { forkJoin, Subscription } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { SelectInputDataModel } from 'src/app/shared/components/single-select/single-select.component';
@@ -19,6 +19,7 @@ import { ProjectDataModel } from '../models/project-data.model';
   selector: 'app-projects-teams',
   templateUrl: './projects-teams.component.html',
   styleUrls: ['./projects-teams.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ProjectsTeamsComponent implements OnInit, OnDestroy {

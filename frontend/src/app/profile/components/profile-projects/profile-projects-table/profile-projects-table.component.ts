@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 
-import * as moment from 'moment';
+import moment from 'moment';
 import { filter, first, switchMap } from 'rxjs/operators';
 import { EmployeeApiService } from 'src/app/core/services/employee-api.service';
 import { ContextStoreService } from 'src/app/core/store/context-store.service';

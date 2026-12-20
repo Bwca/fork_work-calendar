@@ -1,8 +1,8 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import * as moment from 'moment';
+import moment from 'moment';
 import { combineLatest, Observable, Subscription } from 'rxjs';
 import { filter, map, switchMap } from 'rxjs/operators';
 
@@ -21,6 +21,7 @@ import { NewProjectUtils } from '../../shared/utils/new-project.utils';
   selector: 'app-team',
   templateUrl: './profile-page.component.html',
   styleUrls: ['./profile-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ProfilePageComponent implements OnInit, OnDestroy {

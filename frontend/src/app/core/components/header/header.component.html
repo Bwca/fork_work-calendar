@@ -10,5 +10,5 @@
 
 <app-personal-menu
   class="personal-menu"
-  [color]="(currentUser$ | async)?.subdivision?._id | colorSubdivision"
+  [color]="$safeNavigationMigration((currentUser$ | async)?.subdivision?._id) | colorSubdivision"
 ></app-personal-menu>

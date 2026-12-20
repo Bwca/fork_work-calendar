@@ -1,4 +1,12 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { Employee } from '../../../shared/models/employee.model';
@@ -8,6 +16,7 @@ import { FollowModel, UserFollow } from '../../../shared/models/follow.model';
   selector: 'app-profile-subscriptions',
   templateUrl: './profile-subscriptions.component.html',
   styleUrls: ['./profile-subscriptions.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ProfileSubscriptionsComponent implements OnChanges {

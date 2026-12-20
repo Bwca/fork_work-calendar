@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AgendaOptions } from '../../const/agenda-options.const';
 import { AgendaOptionsModel } from '../../models/agenda-options.model';
 import { HolidayColorsModel } from '../../models/holiday-colors.model';
@@ -8,6 +8,7 @@ import { HolidayColors } from '../../const/holiday-color.const';
   selector: 'app-agenda',
   templateUrl: './agenda.component.html',
   styleUrls: ['./agenda.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AgendaComponent implements OnInit {

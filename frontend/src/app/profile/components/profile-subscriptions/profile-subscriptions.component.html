@@ -65,7 +65,7 @@
           <i
             class="fa fa-eye icon-btn"
             title="Получать уведомления постоянно"
-            (click)="toggleFollow(user?.followingId)"
+            (click)="toggleFollow($safeNavigationMigration(user?.followingId))"
             aria-hidden="true"
           ></i>
           <i

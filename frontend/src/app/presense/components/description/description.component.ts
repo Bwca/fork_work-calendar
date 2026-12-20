@@ -1,7 +1,7 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 
-import * as moment from 'moment';
+import moment from 'moment';
 import { BehaviorSubject, Subscription } from 'rxjs';
 import { filter, withLatestFrom } from 'rxjs/operators';
 
@@ -17,6 +17,7 @@ import { SnackbarService } from '../../../shared/services/snackbar.service';
   selector: 'app-description',
   templateUrl: './description.component.html',
   styleUrls: ['./description.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class DescriptionComponent implements OnInit {

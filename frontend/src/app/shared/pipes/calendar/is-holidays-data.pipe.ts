@@ -1,7 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { HolidaysModel, MonthNumber } from '../../models/holidays.model';
-import * as moment from 'moment';
+import moment from 'moment';
 
 @Pipe({
   name: 'isHolidayData',

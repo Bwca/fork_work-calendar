@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { Moment } from 'moment';
 import { DayType } from '../const/day-type.const';
 import { TaskModel } from '../models/tasks.model';
-import * as moment from 'moment';
+import moment from 'moment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DayTypeGetterService {
   public getDayType(dt: Moment, tasks: TaskModel[]): DayType {

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
-import * as moment from 'moment';
+import moment from 'moment';
 
 import { ToggleButtonDataModel } from '../../shared/components/radio-button-group/radio-button-group.model';
 import { ProjectDataModel } from '../models/project-data.model';

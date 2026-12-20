@@ -1,9 +1,9 @@
-import { Component, HostBinding, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostBinding, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { NavigationStart, Router } from '@angular/router';
 import { SwPush } from '@angular/service-worker';
 
-import * as moment from 'moment';
+import moment from 'moment';
 import { combineLatest, EMPTY, from, Subscription } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
 
@@ -17,6 +17,7 @@ import { Employee } from './shared/models/employee.model';
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AppComponent implements OnInit, OnDestroy {

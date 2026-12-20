@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 import { Moment } from 'moment';
 import { Employee } from 'src/app/shared/models/employee.model';
 import { ProjectTeamsFilterModel } from '../../shared/components/project-teams-filter/project-teams-filter.component';

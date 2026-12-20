@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, HostBinding, Input, OnChanges, SimpleChanges } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 import { HolidaysModel } from '../../../../shared/models/holidays.model';
 import { PresenceModel } from '../../../../shared/models/presence.page.model';
 
