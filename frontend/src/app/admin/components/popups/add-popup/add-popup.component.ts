@@ -1,11 +1,14 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import {
+  MatLegacyDialogRef as MatDialogRef,
+  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
+} from '@angular/material/legacy-dialog';
 import { DictionaryModel } from '../../../../shared/models/dictionary.model';
 
 @Component({
   selector: 'app-add-popup',
   templateUrl: './add-popup.component.html',
-  styleUrls: ['./add-popup.component.scss']
+  styleUrls: ['./add-popup.component.scss'],
 })
 export class AddPopupComponent implements OnInit {
   value: string;

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
 import { BehaviorSubject } from 'rxjs';
 import { filter, first, switchMap } from 'rxjs/operators';
 import { DictionaryApiService } from '../../../core/services/dictionary-api.service';
@@ -10,7 +10,7 @@ import { AddPopupComponent } from '../popups/add-popup/add-popup.component';
 @Component({
   selector: 'app-subdivision-adm',
   templateUrl: './subdivision-adm.component.html',
-  styleUrls: ['./subdivision-adm.component.scss']
+  styleUrls: ['./subdivision-adm.component.scss'],
 })
 export class SubdivisionAdmComponent implements OnInit {
   public subdivisions$: BehaviorSubject<DictionaryModel[]> = new BehaviorSubject([]);
@@ -23,23 +23,23 @@ export class SubdivisionAdmComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.dictionaryApi.getAll('subdivision').subscribe(res => this.subdivisions$.next(res));
+    this.dictionaryApi.getAll('subdivision').subscribe((res) => this.subdivisions$.next(res));
   }
 
   public openDialog(): void {
     const dialogRef = this.dialog.open(AddPopupComponent, {
       width: '400px',
-      data: { title: 'Введите название подразделения' }
+      data: { title: 'Введите название подразделения' },
     });
 
     dialogRef
       .afterClosed()
       .pipe(
         first(),
-        filter(res => !!res),
-        switchMap(res => this.dictionaryApi.add('subdivision', { name: res }))
+        filter((res) => !!res),
+        switchMap((res) => this.dictionaryApi.add('subdivision', { name: res }))
       )
-      .subscribe(res => {
+      .subscribe((res) => {
         this.snackbar.showSuccessSnackBar('Подразделение успешно добавлен');
         this.subdivisions$.next([...this.subdivisions$.value, res]);
       });

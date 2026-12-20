@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
 import { ConfirmDialogComponent } from '../components/confirm-dialog/confirm-dialog.component';
 import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ConfirmService {
   constructor(private dialog: MatDialog) {}
@@ -12,7 +12,7 @@ export class ConfirmService {
   openDialog(question: string, width = 300): Observable<boolean> {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       width: `${width}px`,
-      data: { question }
+      data: { question },
     });
 
     return dialogRef.afterClosed();
