@@ -1,5 +1,5 @@
 import { Component, forwardRef, HostListener, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, UntypedFormControl, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
 export interface SelectInputDataModel {
@@ -18,9 +18,9 @@ export type MultiSelectType = string | number | boolean;
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => SingleSelectComponent),
-      multi: true
-    }
-  ]
+      multi: true,
+    },
+  ],
 })
 export class SingleSelectComponent implements OnInit, ControlValueAccessor, OnDestroy {
   @Input()
@@ -29,7 +29,7 @@ export class SingleSelectComponent implements OnInit, ControlValueAccessor, OnDe
   @Input()
   elements: SelectInputDataModel[];
 
-  public control = new FormControl(null);
+  public control = new UntypedFormControl(null);
   private controlSubscription: Subscription;
 
   @ViewChild('mySelect', { static: true }) mySelect;

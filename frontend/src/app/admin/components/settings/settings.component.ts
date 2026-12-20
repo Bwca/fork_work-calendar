@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { InputFile } from '../../../shared/models/input-file.model';
 import { Observable } from 'rxjs';
 import { filter, first, map } from 'rxjs/operators';
@@ -17,12 +17,12 @@ export class SettingsComponent implements OnInit {
   logoName$: Observable<string>;
   baseUrl = environment.baseUrl;
   isLogoDisabled$: Observable<boolean>;
-  settingsForm: FormGroup;
+  settingsForm: UntypedFormGroup;
 
   constructor(
     private configApi: ConfigurationApiService,
     private context: ContextStoreService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit() {

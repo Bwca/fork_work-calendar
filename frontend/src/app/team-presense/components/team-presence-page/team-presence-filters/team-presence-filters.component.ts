@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { SelectInputDataModel } from '../../../../shared/components/single-select/single-select.component';
 
 @Component({
@@ -10,7 +10,7 @@ import { SelectInputDataModel } from '../../../../shared/components/single-selec
 })
 export class TeamPresenceFiltersComponent {
   @Input()
-  filtersForm: FormGroup;
+  filtersForm: UntypedFormGroup;
 
   @Input()
   projects: SelectInputDataModel[];

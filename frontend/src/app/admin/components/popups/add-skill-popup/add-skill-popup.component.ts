@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 import { InputFile } from '../../../../shared/models/input-file.model';
@@ -23,12 +23,12 @@ export class AddSkillPopupComponent implements OnInit {
 
   constructor(
     private skillsApi: SkillsApiService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     public dialogRef: MatDialogRef<AddSkillPopupComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { value: SkillsModel }
   ) {}
 
-  public addSkillFormGroup: FormGroup;
+  public addSkillFormGroup: UntypedFormGroup;
 
   public ngOnInit() {
     this.initFormGroup();

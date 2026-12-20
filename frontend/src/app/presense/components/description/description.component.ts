@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 
 import * as moment from 'moment';
 import { BehaviorSubject, Subscription } from 'rxjs';
@@ -24,7 +24,7 @@ export class DescriptionComponent implements OnInit {
 
   @Output() onAddTask = new EventEmitter<TaskModel>();
 
-  public form: FormGroup;
+  public form: UntypedFormGroup;
   public options: AgendaOptionsModel[];
   private activeDateControlName$ = new BehaviorSubject<'dateStart' | 'dateEnd'>('dateStart');
   private getCurrentDateSub = new Subscription();
@@ -34,7 +34,7 @@ export class DescriptionComponent implements OnInit {
     private snackbar: SnackbarService,
     private contextStoreService: ContextStoreService,
     private taskApiService: TaskApiService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
 
   ngOnInit() {

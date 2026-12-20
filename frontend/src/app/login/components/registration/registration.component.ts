@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { switchMap } from 'rxjs/operators';
 import { AuthApiService } from '../../../core/services/auth-api.service';
 import { LoginService } from '../../services/login.service';
@@ -7,10 +7,10 @@ import { LoginService } from '../../services/login.service';
 @Component({
   selector: 'app-registration',
   templateUrl: './registration.component.html',
-  styleUrls: ['./registration.component.scss']
+  styleUrls: ['./registration.component.scss'],
 })
 export class RegistrationComponent implements OnInit {
-  public registrationForm: FormGroup;
+  public registrationForm: UntypedFormGroup;
 
   constructor(private authService: AuthApiService, private loginService: LoginService) {}
 
@@ -22,23 +22,23 @@ export class RegistrationComponent implements OnInit {
     const credentials = {
       username: formData.username,
       password: formData.password,
-      name: `${formData.lastName} ${formData.firstName}`
+      name: `${formData.lastName} ${formData.firstName}`,
     };
     this.authService
       .registration(credentials)
       .pipe(switchMap(() => this.authService.login({ username: credentials.username, password: credentials.password })))
       .subscribe(
-        res => this.loginService.onSuccessedLogin(res),
+        (res) => this.loginService.onSuccessedLogin(res),
         () => this.loginService.onError('Ошибка при регистрации')
       );
   }
 
   private initForm(): void {
-    this.registrationForm = new FormGroup({
-      username: new FormControl(null, Validators.required),
-      password: new FormControl(null, Validators.required),
-      firstName: new FormControl(null, Validators.required),
-      lastName: new FormControl(null, Validators.required)
+    this.registrationForm = new UntypedFormGroup({
+      username: new UntypedFormControl(null, Validators.required),
+      password: new UntypedFormControl(null, Validators.required),
+      firstName: new UntypedFormControl(null, Validators.required),
+      lastName: new UntypedFormControl(null, Validators.required),
     });
   }
 }

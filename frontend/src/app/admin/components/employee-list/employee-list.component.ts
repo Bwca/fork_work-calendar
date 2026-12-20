@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
@@ -23,7 +23,7 @@ import { EmployeeAddComponent } from './employee-add/employee-add.component';
 export class EmployeeListComponent implements OnInit, OnDestroy {
   public employees: Employee[];
   public projects$: Observable<DictionaryModel[]>;
-  public filter: FormControl;
+  public filter: UntypedFormControl;
   public displayedColumns: string[];
   public login: string;
 
@@ -63,7 +63,7 @@ export class EmployeeListComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.filter = new FormControl();
+    this.filter = new UntypedFormControl();
     this.ar.queryParams.subscribe((res) => this.filter.setValue(res.project));
     this.projects$ = this.dictionaryApi.getAll('project');
     this.employeeApi.loadAllEmployees().subscribe((res) => (this.employees = res));

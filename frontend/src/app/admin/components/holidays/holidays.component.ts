@@ -2,14 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import * as Papa from 'papaparse';
 import { ParseResult } from 'papaparse';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { HolidaysApiService } from '../../../core/services/holidays-api.service';
 import { HolidaysModel, HolidaysRawData, HolidaysYearModel } from '../../../shared/models/holidays.model';
 
 @Component({
   selector: 'app-holidays',
   templateUrl: './holidays.component.html',
-  styleUrls: ['./holidays.component.scss']
+  styleUrls: ['./holidays.component.scss'],
 })
 export class HolidaysComponent implements OnInit {
   public holidays$: BehaviorSubject<HolidaysModel> = new BehaviorSubject(null);
@@ -17,24 +17,24 @@ export class HolidaysComponent implements OnInit {
 
   public fileType = '.csv';
   public buttonText = 'Загрузить файл';
-  public fileControl: FormControl;
+  public fileControl: UntypedFormControl;
 
   public isLoading: Boolean = true;
 
   constructor(private holidaysService: HolidaysApiService) {}
 
   ngOnInit() {
-    this.fileControl = new FormControl();
+    this.fileControl = new UntypedFormControl();
     this.filterYear = new Date().getFullYear().toString();
 
     this.holidaysService
       .getAllHolidays()
-      .subscribe(res => {
+      .subscribe((res) => {
         this.holidays$.next(res[0]);
       })
       .add(() => (this.isLoading = false));
 
-    this.fileControl.valueChanges.subscribe(res => {
+    this.fileControl.valueChanges.subscribe((res) => {
       if (res) {
         Papa.parse(res, {
           header: true,
@@ -48,7 +48,7 @@ export class HolidaysComponent implements OnInit {
               this.holidaysService.addHolidays({ data: this.mapper(result, file) }).subscribe();
               this.holidays$.next({ data: this.mapper(result, file) });
             }
-          }
+          },
         });
       }
     });
@@ -57,7 +57,7 @@ export class HolidaysComponent implements OnInit {
   public getDate(year: string, month: number) {
     return {
       year,
-      month
+      month,
     };
   }
 
@@ -70,7 +70,7 @@ export class HolidaysComponent implements OnInit {
   }
 
   private mapper(src: ParseResult<any>, file: File): HolidaysYearModel[] {
-    return src.data.map(item => {
+    return src.data.map((item) => {
       const year = item[HolidaysRawData.yearMonth];
       const Jan = this.removeChar(item[HolidaysRawData.Jan]);
       const Feb = this.removeChar(item[HolidaysRawData.Feb]);
@@ -110,7 +110,7 @@ export class HolidaysComponent implements OnInit {
         hours24,
         hours36,
         hours40,
-        fileName
+        fileName,
       };
     });
   }

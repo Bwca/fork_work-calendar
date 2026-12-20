@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import * as moment from 'moment';
 import { forkJoin, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -30,7 +30,7 @@ export class ProfileFormComponent implements OnChanges, OnDestroy {
 
   public birthdayWithHideYear: string;
 
-  public profileForm: FormGroup;
+  public profileForm: UntypedFormGroup;
   public jobPositions: DictionaryModel[];
   public subdivisions: DictionaryModel[];
   public projectOffices: DictionaryModel[];
@@ -38,7 +38,7 @@ export class ProfileFormComponent implements OnChanges, OnDestroy {
 
   private unsubscriber$ = new Subject();
 
-  constructor(private fb: FormBuilder, private dictionaryApi: DictionaryApiService) {}
+  constructor(private fb: UntypedFormBuilder, private dictionaryApi: DictionaryApiService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.selectedUser && changes.selectedUser.currentValue) {

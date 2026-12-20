@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 import { DictionaryModel } from '../../../../shared/models/dictionary.model';
@@ -12,7 +12,7 @@ import { DictionaryModel } from '../../../../shared/models/dictionary.model';
 export class AddProjectToProfilePopupComponent implements OnInit {
   public projectList: DictionaryModel[];
 
-  public projectControl = new FormControl();
+  public projectControl = new UntypedFormControl();
 
   constructor(
     public dialogRef: MatDialogRef<AddProjectToProfilePopupComponent>,

@@ -163,7 +163,6 @@
       }
     }
   },
-  "defaultProject": "work-calendar",
   "schematics": {
     "@schematics/angular:component": {
       "styleext": "scss"

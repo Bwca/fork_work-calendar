@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Params } from '@angular/router';
 
 import * as moment from 'moment';
@@ -24,7 +24,7 @@ export class ProjectTeamsFilterComponent {
   isMobileVersion: boolean;
 
   @Input()
-  filtersForm: FormGroup;
+  filtersForm: UntypedFormGroup;
 
   @Input()
   subdivision: ToggleButtonDataModel[];

@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { Employee } from 'src/app/shared/models/employee.model';
 import { incline } from 'lvovich';
 
@@ -8,7 +8,7 @@ import { incline } from 'lvovich';
 @Component({
   selector: 'app-username-update-dialog',
   templateUrl: './username-update-dialog.component.html',
-  styleUrls: ['./username-update-dialog.component.scss']
+  styleUrls: ['./username-update-dialog.component.scss'],
 })
 export class UsernameUpdateComponent {
   private name: string;
@@ -17,7 +17,7 @@ export class UsernameUpdateComponent {
   private nameFrom: string;
   private surnameFrom: string;
   private patronymicFrom: string;
-  public profileForm: FormGroup;
+  public profileForm: UntypedFormGroup;
 
   constructor(
     public dialogRef: MatDialogRef<UsernameUpdateComponent>,
@@ -34,13 +34,13 @@ export class UsernameUpdateComponent {
     this.surnameFrom = formatEmployee.last;
     this.patronymicFrom = formatEmployee.middle;
 
-    this.profileForm = new FormGroup({
-      name: new FormControl({ value: this.name, disabled: true }, Validators.required),
-      surname: new FormControl({ value: this.surname, disabled: true }, Validators.required),
-      patronymic: new FormControl(this.patronymic, Validators.required),
-      nameFrom: new FormControl(this.nameFrom, Validators.required),
-      surnameFrom: new FormControl(this.surnameFrom, Validators.required),
-      patronymicFrom: new FormControl(this.patronymicFrom, Validators.required)
+    this.profileForm = new UntypedFormGroup({
+      name: new UntypedFormControl({ value: this.name, disabled: true }, Validators.required),
+      surname: new UntypedFormControl({ value: this.surname, disabled: true }, Validators.required),
+      patronymic: new UntypedFormControl(this.patronymic, Validators.required),
+      nameFrom: new UntypedFormControl(this.nameFrom, Validators.required),
+      surnameFrom: new UntypedFormControl(this.surnameFrom, Validators.required),
+      patronymicFrom: new UntypedFormControl(this.patronymicFrom, Validators.required),
     });
   }
 
@@ -56,7 +56,7 @@ export class UsernameUpdateComponent {
       patronymic: this.profileForm.controls['patronymic'].value,
       surnameFrom: this.profileForm.controls['surnameFrom'].value,
       nameFrom: this.profileForm.controls['nameFrom'].value,
-      patronymicFrom: this.profileForm.controls['patronymicFrom'].value
+      patronymicFrom: this.profileForm.controls['patronymicFrom'].value,
     };
 
     this.dialogRef.close(result);

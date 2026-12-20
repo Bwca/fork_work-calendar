@@ -1,6 +1,6 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser';
 
 import * as moment from 'moment';
@@ -26,7 +26,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
   public locations: SelectInputDataModel[];
   public projects: SelectInputDataModel[];
 
-  public filtersForm: FormGroup;
+  public filtersForm: UntypedFormGroup;
 
   public projectsData: ProjectDataModel[];
   public subdivisionData: string[];
@@ -42,7 +42,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
   public totalColumnsProjectGrid: SafeStyle;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private dictionaryApi: DictionaryApiService,
     private employeeApiService: EmployeeApiService,
     private breakpointObserver: BreakpointObserver,

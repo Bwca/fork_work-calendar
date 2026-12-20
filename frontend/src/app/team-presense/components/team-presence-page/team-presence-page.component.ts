@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import * as moment from 'moment';
 import { BehaviorSubject, combineLatest, forkJoin, Observable, Subscription } from 'rxjs';
@@ -28,7 +28,7 @@ export class TeamPresencePageComponent implements OnInit, OnDestroy {
   public monthData$: Observable<PresenceModel[]>;
   public monthDays$: Observable<moment.Moment[]>;
 
-  public filtersForm: FormGroup;
+  public filtersForm: UntypedFormGroup;
   public holidays: HolidaysModel[];
   public projects: SelectInputDataModel[];
   public jobPositions: SelectInputDataModel[];
@@ -43,7 +43,7 @@ export class TeamPresencePageComponent implements OnInit, OnDestroy {
     private tasksApi: TaskApiService,
     private route: ActivatedRoute,
     private router: Router,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private dictionaryApi: DictionaryApiService,
     private holidaysApi: HolidaysApiService,
     private contextStoreService: ContextStoreService,

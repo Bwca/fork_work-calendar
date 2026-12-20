@@ -1,6 +1,6 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import * as moment from 'moment';
 import { forkJoin, Subject } from 'rxjs';
@@ -31,7 +31,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
   /** уникальные города пользователей */
   public location: Set<string> = new Set();
 
-  public filtersForm: FormGroup;
+  public filtersForm: UntypedFormGroup;
 
   public locationUser: LocationUserModel[];
   public projectsData: ProjectDataModel[];
@@ -47,7 +47,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
   public allSubdivisions: string[];
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private dictionaryApi: DictionaryApiService,
     private employeeApiService: EmployeeApiService,
     private breakpointObserver: BreakpointObserver,

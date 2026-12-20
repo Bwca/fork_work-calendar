@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import * as moment from 'moment';
 import { BehaviorSubject } from 'rxjs';
 import { SelectInputDataModel } from 'src/app/shared/components/single-select/single-select.component';
@@ -19,7 +19,7 @@ export interface TeamsFilterModel {
 })
 export class TeamsFiltersComponent {
   @Input()
-  filtersForm: FormGroup;
+  filtersForm: UntypedFormGroup;
 
   @Input()
   projects: SelectInputDataModel[];

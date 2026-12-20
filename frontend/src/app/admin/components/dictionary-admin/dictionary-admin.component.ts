@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { BehaviorSubject, Subscription } from 'rxjs';
 import { filter, first, switchMap, tap } from 'rxjs/operators';
@@ -16,7 +16,7 @@ import { DICTIONARIES } from './dictionaries.const';
 })
 export class DictionaryAdminComponent implements OnInit, OnDestroy {
   public readonly dictionariesList = DICTIONARIES;
-  public dictionaryControl = new FormControl();
+  public dictionaryControl = new UntypedFormControl();
   public selectedDictionary$: BehaviorSubject<DictionaryModel[]> = new BehaviorSubject([]);
   public displayedColumns: string[] = ['name', 'edit', 'delete'];
 
