@@ -46,7 +46,6 @@ const entryComponents = [AddPopupComponent, EmployeeAddComponent];
 
 @NgModule({
   declarations: [...components, ...pieps],
-  entryComponents: [...entryComponents],
   imports: [
     CommonModule,
     MaterialModule,

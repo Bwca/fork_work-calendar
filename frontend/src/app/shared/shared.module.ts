@@ -47,7 +47,6 @@ const privateComponents = [ConfirmDialogComponent];
 @NgModule({
   declarations: [...pipes, ...components, ...privateComponents, ...directives],
   imports: [...modules],
-  entryComponents: [...privateComponents],
   exports: [...pipes, ...modules, ...components],
 })
 export class SharedModule {}
