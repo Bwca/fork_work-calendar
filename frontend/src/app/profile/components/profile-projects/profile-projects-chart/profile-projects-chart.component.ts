@@ -7,8 +7,13 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { Chart, ChartDataSets } from 'chart.js';
+import { Chart, ChartDataset, registerables } from 'chart.js';
+import 'chartjs-adapter-moment';
 import moment from 'moment';
+
+Chart.register(...registerables);
+
+type ProjectPoint = { x: number; y: number };
 import { ProjectNewModel } from '../../../../shared/models/project-new.model';
 import { NewProjectUtils } from '../../../../shared/utils/new-project.utils';
 
@@ -46,7 +51,10 @@ export class ProfileProjectsChartComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes?.projects?.currentValue || changes?.projectsMaxPeriod?.currentValue) {
-      const datasets: ChartDataSets[] = this.generateDatasetsFromProjects(this.projects, this.projectsMaxPeriod);
+      const datasets: ChartDataset<'line', ProjectPoint[]>[] = this.generateDatasetsFromProjects(
+        this.projects,
+        this.projectsMaxPeriod
+      );
 
       this.generateBarChart(datasets);
     }
@@ -55,75 +63,54 @@ export class ProfileProjectsChartComponent implements OnChanges {
   private generateDatasetsFromProjects(projects: ProjectNewModel[], datesPeriod: moment.Moment[]) {
     return projects.map((p, i) => ({
       label: p.project_name,
-      steppedLine: 'middle' as 'middle',
+      stepped: 'middle' as const,
+      fill: true,
       backgroundColor: `${this.colors[i]} 1)`,
       borderWidth: 1,
       data: datesPeriod?.map((d) => {
         const fromMetadata = p.metadata.find((m) => d.isSame(NewProjectUtils.mapMetadataToDate(m), 'months'));
 
         return {
-          x: d,
+          x: d.valueOf(),
           y: fromMetadata ? fromMetadata.percent : 0,
         };
       }),
     }));
   }
 
-  private generateBarChart(datasets: ChartDataSets[]) {
+  private generateBarChart(datasets: ChartDataset<'line', ProjectPoint[]>[]) {
     const canvas = document.createElement('canvas');
     this.elRef.nativeElement.innerHTML = '';
     this.elRef.nativeElement.appendChild(canvas);
 
-    const myChart = new Chart(canvas.getContext('2d'), {
+    new Chart(canvas.getContext('2d'), {
       type: 'line',
       data: {
         datasets,
       },
       options: {
-        tooltips: {
-          mode: 'index',
-          intersect: false,
-          filter: (tooltipItem, data) => {
-            const setIndex = tooltipItem.datasetIndex;
-            const dataIndex = tooltipItem.index;
-
-            return data.datasets[setIndex].data[dataIndex]['y'] !== 0;
-          },
-          callbacks: {
-            title: (tooltipItems, data) => {
-              if (!tooltipItems || !tooltipItems.length) {
-                return '';
-              }
-
-              const label: string = tooltipItems[0]['xLabel'] as string;
-              const labelAsArray = label.split(' ');
-
-              return `${labelAsArray[0]} ${labelAsArray[2]}`.replace(',', '');
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          tooltip: {
+            // Hide projects the user had no share in that month.
+            filter: (item) => (item.raw as ProjectPoint).y !== 0,
+            callbacks: {
+              title: (items) => (items.length ? moment(items[0].parsed.x).format('MMM YYYY') : ''),
             },
           },
         },
         scales: {
-          xAxes: [
-            {
-              type: 'time',
-              stacked: true,
-              ticks: {
-                reverse: true,
-              },
-              time: {
-                unit: 'month',
-              },
-            },
-          ],
-          yAxes: [
-            {
-              stacked: true,
-              ticks: {
-                beginAtZero: true,
-                max: 110,
-              },
-            },
-          ],
+          x: {
+            type: 'time',
+            stacked: true,
+            reverse: true,
+            time: { unit: 'month' },
+          },
+          y: {
+            stacked: true,
+            beginAtZero: true,
+            max: 110,
+          },
         },
       },
     });

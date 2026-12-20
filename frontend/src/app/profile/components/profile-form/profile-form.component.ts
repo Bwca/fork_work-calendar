@@ -47,7 +47,7 @@ export class ProfileFormComponent implements OnChanges, OnDestroy {
   public projectOffices: DictionaryModel[];
   public isEdit = false;
 
-  private unsubscriber$ = new Subject();
+  private unsubscriber$ = new Subject<void>();
 
   constructor(private fb: UntypedFormBuilder, private dictionaryApi: DictionaryApiService) {}
 

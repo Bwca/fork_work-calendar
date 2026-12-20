@@ -91,3 +91,8 @@ button.calendar:active {
     stroke: #90caf9;
   }
 }
+
+/* Bootstrap 5 dropped .form-group; keep the spacing the templates rely on. */
+.form-group {
+  margin-bottom: 1rem;
+}

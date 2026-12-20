@@ -40,7 +40,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
   public subdivisionData: ToggleButtonDataModel[];
   public loadInProgress: boolean;
 
-  private unsubscriber$ = new Subject();
+  private unsubscriber$ = new Subject<void>();
 
   /** всего человек */
   public totalUsers: number;
