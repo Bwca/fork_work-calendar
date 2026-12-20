@@ -5,7 +5,7 @@
 ![](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square)
 ![](https://img.shields.io/badge/TypeScript-blue.svg)
 ![](https://img.shields.io/badge/NestJS-red.svg)
-![](https://img.shields.io/badge/Angular-9-red.svg)
+![](https://img.shields.io/badge/Angular-22-red.svg)
 
 Worktime planning tool.
 
@@ -17,12 +17,18 @@ login: 5, password: 5, or register
 
 ## Developer
 
-1. Run '/frontend/npm i' and '/backend/npm i' to get dependencies
+Requires Node.js 24 and Docker.
 
-2. Run '/docker/docker-compose up --build' to start MongoDB
+1. Run `npm ci` in `frontend/` and in `backend/` to get dependencies.
 
-3. !!! Create config file '\backend\environments\dev.env', use 'test.env' as example !!!
+2. Run `docker compose -f docker/docker-compose.yml up -d mongo` to start MongoDB.
 
-4. Run '/backend/npm run start:dev' to run Node backend.
+3. Create `backend/environments/dev.env` from `test.env`. For the compose MongoDB use
+   `DATABASE_URL = mongodb://root:root@localhost:27017/calendar?authSource=admin`.
 
-5. Run '/frontend/npm start' to run frontend. Navigate to `http://localhost:4200/`.
+4. Run `npm run seed:dev` in `backend/` to fill the database with sample data
+   (`npm run seed:dev -- --reset` replaces it). Log in as `admin` (administrator) or `ivanov`; the password is `password`.
+
+5. Run `npm run start:dev` in `backend/` to run the backend on port 3000.
+
+6. Run `npm start` in `frontend/` and open `http://localhost:4200/`.
