@@ -3,7 +3,7 @@
 
 all:
   vars:
-    ansible_user: root  # Работаем на хостах под пользователем root
+    ansible_user: root  # Work on the hosts as root
 
 application:
   hosts:

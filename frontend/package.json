@@ -13,7 +13,7 @@
     "build:test": "npm run preBuild && ng build --configuration=test --base-href /work-calendar/",
     "test": "ng test",
     "lint": "ng lint && npm run lint:i18n",
-    "lint:i18n": "node ../scripts/check-hardcoded-text.mjs --languages src/assets/i18n src/app && node ../scripts/check-translations.mjs src/assets/i18n --modules src/app/core/i18n/locales --same-languages-as ../backend/resources/i18n",
+    "lint:i18n": "node ../scripts/check-hardcoded-text.mjs --languages src/assets/i18n src/app src/styles.scss scripts && node ../scripts/check-translations.mjs src/assets/i18n --modules src/app/core/i18n/locales --same-languages-as ../backend/resources/i18n",
     "prepare": "cd .. && husky frontend/.husky"
   },
   "private": true,

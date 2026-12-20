@@ -12,12 +12,12 @@ export class FollowDto {
   @Expose()
   @Type(() => UserDto)
   @ApiProperty()
-  followerId: UserDto; // тот, кто следит
+  followerId: UserDto; // the follower
 
   @Expose()
   @Type(() => UserDto)
   @ApiProperty()
-  followingId: UserDto; // тот, за кем следят
+  followingId: UserDto; // the person followed
 
   @Expose()
   @ApiProperty()

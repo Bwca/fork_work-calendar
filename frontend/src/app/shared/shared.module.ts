@@ -52,7 +52,7 @@ const components = [
 
 const directives = [ClickOutsideDirective];
 
-/** Приватные компоненты попапов наружу предоставлять через сервисы */
+/** Private popup components: expose them through services */
 const privateComponents = [ConfirmDialogComponent];
 
 @NgModule({

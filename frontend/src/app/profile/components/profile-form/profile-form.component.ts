@@ -76,7 +76,7 @@ export class ProfileFormComponent implements OnChanges, OnDestroy {
     }
   }
 
-  /** динамически менять значение года при выбранном чекбоксе */
+  /** Updates the year while the checkbox is checked */
   private subscribeToHideYearControl(): void {
     this.profileForm.controls.birthdayHideYear.valueChanges.pipe(takeUntil(this.unsubscriber$)).subscribe((value) => {
       if (value) {

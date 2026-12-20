@@ -44,7 +44,6 @@ export const radioButtonGroupCommonColor: ToggleButtonDataModel[] = [
   },
 ];
 
-// если в фильтре и карточках появился этот цвет,
-// значит подразделений прибавилось,
-// и в SubdivisionColors надо добавить информацию
+// If this colour shows up in filters and cards, there are new departments:
+// add them to SubdivisionColors
 export const notFindColor = '#ff4ac7';

@@ -162,7 +162,7 @@ export class TeamPresencePageComponent implements OnInit, OnDestroy {
     });
   }
 
-  // выставляем текущий проект как основной у пользователя.
+  // Make the current project the user's main one.
   private setUserCurrentProjectToFilter(): void {
     if (this.route?.snapshot?.queryParams?.project || this.route?.snapshot?.queryParams?.fromFilter) {
       return;

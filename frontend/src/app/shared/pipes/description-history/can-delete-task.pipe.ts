@@ -3,7 +3,7 @@ import { Employee } from '../../models/employee.model';
 import { TaskModel } from '../../models/tasks.model';
 import moment from 'moment';
 
-/** флаг, разрешающий удалить календарную запись */
+/** Whether the presence entry may be deleted */
 @Pipe({
   name: 'canDeleteTask',
   standalone: false,

@@ -2,7 +2,7 @@ import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Request } from 'express';
 import { TokenService } from '../../work-calendar/services/token.service';
 
-/** Guard для подтверждения полномочий роли Администратор */
+/** Allows the request only for administrators */
 @Injectable()
 export class AdminActionGuard implements CanActivate {
   constructor(private tokenService: TokenService) {}

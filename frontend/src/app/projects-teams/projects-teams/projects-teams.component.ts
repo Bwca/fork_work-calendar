@@ -41,7 +41,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
 
   private subdivisonWithNoOthers: string[];
 
-  /** количество колонок в гриде */
+  /** Number of grid columns */
   public totalColumnsProjectGrid: SafeStyle;
 
   constructor(
@@ -98,8 +98,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
       this.subdivisonWithNoOthers = subdivision.map((item) => item._id);
       this.subdivisionNames = Object.fromEntries(subdivision.map((item) => [item._id, item.name]));
       this.loadInProgress = false;
-      // делаем выборку пользователей для каждого проекта,
-      // и фильтруем проекты вообще без пользователей
+      // Collect each project's users and drop projects without any
       this.projectsData = this.getUsersForProjects(projects, usersAll);
       this.projects = projects.map((item) => ({ value: item.name, name: item.name }));
       this.setSubdivisions();
@@ -120,7 +119,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
     );
   }
 
-  /** количество людей по подразделениям на текущий месяц в проекте */
+  /** The project's head count per department in the current month */
   private getNumberOfUsersBySubdivision(subdivison: string, users: Employee[]): boolean {
     return !!users.reduce((acc, user) => {
       if (user.subdivision?._id === subdivison && user.projectsNew?.length && this.isAnyCurrentProject(user)) {
@@ -130,7 +129,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
     }, 0);
   }
 
-  /** есть ли текущий проект */
+  /** Whether there is a current project */
   private isAnyCurrentProject(user: Employee): boolean {
     const month = +this.filtersForm.get('month').value.format('M');
     const year = +this.filtersForm.get('month').value.format('YYYY');
@@ -159,12 +158,12 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
     return `#/team-presence?date=${date}&name=&project=${id}`;
   }
 
-  /** Для перерисовки контента */
+  /** Redraws the content */
   public trackByFn(index, item) {
     return index;
   }
 
-  /** видимость названия проекта и самого проекта */
+  /** Whether the project and its name are shown */
   public getProjectVisability(project: ProjectDataModel) {
     const filter = this.filtersForm.value;
     return filter.name || filter.project || filter.location

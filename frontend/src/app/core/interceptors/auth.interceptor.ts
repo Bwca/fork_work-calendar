@@ -52,7 +52,7 @@ export class AuthInterceptor implements HttpInterceptor {
             return this.refreshTokenAndRetryRequest(request, next, refreshToken);
           }
           if (isSessionInProgress && this.isRefreshingTokens) {
-            /** Ожидаем получение новых токенов для запросов */
+            /** Wait for the new tokens before sending requests */
             return this.tokensSubject$.pipe(
               filter((tokens) => Boolean(tokens)),
               first(),

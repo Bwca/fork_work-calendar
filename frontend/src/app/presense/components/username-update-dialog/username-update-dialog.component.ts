@@ -4,7 +4,7 @@ import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms
 import { Employee } from 'src/app/shared/models/employee.model';
 import { incline } from 'lvovich';
 
-/** Диалог для корректировки ФИО Сотрудника */
+/** Dialog for correcting an employee's full name */
 @Component({
   selector: 'app-username-update-dialog',
   templateUrl: './username-update-dialog.component.html',

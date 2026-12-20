@@ -5,13 +5,13 @@ export interface TaskEntity extends Document {
   dateEnd: string;
   dateStart: string;
   dtCreated: string;
-  /** логин сотрудника, которому принадлежит задача */
+  /** Login of the employee the entry belongs to */
   employee: string;
   type: string;
   approved: boolean;
-  /** логин сотрудника, создавшего задачу */
+  /** Login of the employee who created the entry */
   employeeCreated: string;
-  /** прикрепленный материал */
+  /** Attached file */
   attachment: AttachmentEntity;
 }
 

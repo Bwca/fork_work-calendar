@@ -2,8 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { FileStorage } from './file-storage.interface';
 
 /**
- * Сервис инжектится во внешние модули.
- * Реализация подменяется внутри file-storage.module.ts
+ * Other modules inject this service.
+ * file-storage.module.ts replaces it with the configured implementation.
  */
 @Injectable()
 export class FileStorageService implements FileStorage {

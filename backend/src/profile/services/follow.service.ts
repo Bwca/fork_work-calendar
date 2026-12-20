@@ -21,9 +21,9 @@ export class FollowService {
     const following = await this.getUserFollowing(userId);
     const followers = await this.getUserFollowers(userId);
     const allForUser = await this.getAllStaticFollowsForUser(userId);
-    /** Исключить сотрудников с датой увольнения. */
+    /** Leave out employees with a termination date. */
     const allEmployedFollowersForUser = allForUser.filter((rec) => {
-      const user = (rec.followingId as unknown) as UserEntity;
+      const user = rec.followingId as unknown as UserEntity;
 
       return user && !user.terminationDate;
     });
@@ -35,12 +35,12 @@ export class FollowService {
     };
   }
 
-  /** Получение одной подписки по ID */
+  /** One subscription by id */
   async getOneFollowsByID(followId: string): Promise<FollowEntity> {
     return await this.followModel.findById(followId).populate('followingId').populate('followerId').exec();
   }
 
-  /** Получение всех ручных подписок пользователя */
+  /** All of the user's manual subscriptions */
   async getAllStaticFollowsForUser(userId: string): Promise<FollowEntity[]> {
     return await this.followModel
       .find({ $or: [{ followerId: userId }, { followingId: userId }] })
@@ -49,7 +49,7 @@ export class FollowService {
       .exec();
   }
 
-  /** Получение людей на которых подписан пользователь */
+  /** The people the user follows */
   async getUserFollowing(userId: string): Promise<UserEntity[]> {
     const allUsers = await this.userService.getUsers();
     const user = await this.userService.getUserById(userId);
@@ -78,7 +78,7 @@ export class FollowService {
     return this.followModel.findByIdAndDelete(id);
   }
 
-  /** Получение людей подписанных на пользователя */
+  /** The people who follow the user */
   async getUserFollowers(userId: string): Promise<UserEntity[]> {
     const allUsers = await this.userService.getUsers();
     const user = await this.userService.getUserById(userId);
@@ -101,9 +101,7 @@ export class FollowService {
       .filter((u) => u && !u.terminationDate);
   }
 
-  // Добавление пользователя в массив
-  // проверяем, если он уже там есть, вернем массив
-  // если его там нет, добавим
+  // Adds the users to the array, unless they are already there
   private addUserToArr(addedUsers: string[], mainArr: UserEntity[], allUsers: UserEntity[]): UserEntity[] {
     if (!addedUsers.length) {
       return mainArr;
