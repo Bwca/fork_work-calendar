@@ -1,0 +1,310 @@
+/**
+ * Fills a development database with sample data.
+ *
+ *   npm run seed:dev            # adds data only if the database has no users yet
+ *   npm run seed:dev -- --reset # drops the app's collections first
+ *
+ * Reads DATABASE_URL from environments/${NODE_ENV}.env, like the app does.
+ * Refuses to run when NODE_ENV is prod or preprod.
+ *
+ * Every seeded user can log in (FEATURE_AUTH_TYPE = PASSWORD) with the
+ * password "password"; "admin" is an administrator.
+ */
+import { createHmac } from 'crypto';
+import * as moment from 'moment';
+import * as mongoose from 'mongoose';
+import { Types } from 'mongoose';
+import { getConfig } from '../src/config/config';
+import { FollowSchema } from '../src/entity/schemas/follow.schemas';
+import { HolidaysSchema } from '../src/entity/schemas/holidays.schemas';
+import { JobPositionSchema } from '../src/entity/schemas/job-position.schemas';
+import { ProjectOfficeSchema } from '../src/entity/schemas/project-office.schemas';
+import { ProjectSchema } from '../src/entity/schemas/project.schemas';
+import { SettingsSchema } from '../src/entity/schemas/settings.schema';
+import { SkillsSchema } from '../src/entity/schemas/skills.schemas';
+import { SubdivisionSchema } from '../src/entity/schemas/subdivision.schemas';
+import { TaskSchema } from '../src/entity/schemas/task.schemas';
+import { UserSchema } from '../src/entity/schemas/user.schemas';
+
+const PASSWORD = 'password';
+const DATE = 'YYYY-MM-DD';
+
+const env = process.env.NODE_ENV || 'dev';
+if (['prod', 'preprod'].includes(env)) {
+  console.error(`Refusing to seed NODE_ENV=${env}.`);
+  process.exit(1);
+}
+const reset = process.argv.includes('--reset');
+
+// Model names must match EntityModule, so the collections are the ones the app reads.
+const Users = mongoose.model('Users', UserSchema);
+const JobPosition = mongoose.model('JobPosition', JobPositionSchema);
+const ProjectOffice = mongoose.model('ProjectOffice', ProjectOfficeSchema);
+const Project = mongoose.model('Project', ProjectSchema);
+const Tasks = mongoose.model('Tasks', TaskSchema);
+const Subdivision = mongoose.model('Subdivision', SubdivisionSchema);
+const Holidays = mongoose.model('Holidays', HolidaysSchema);
+const Follow = mongoose.model('Follow', FollowSchema);
+const Settings = mongoose.model('Settings', SettingsSchema);
+const Skills = mongoose.model('Skills', SkillsSchema);
+const allModels = [Users, JobPosition, ProjectOffice, Project, Tasks, Subdivision, Holidays, Follow, Settings, Skills];
+
+/**
+ * The frontend colours subdivisions by these exact ids
+ * (frontend/src/app/shared/const/subdivision-colors.const.ts), so reuse them.
+ */
+const SUBDIVISIONS = [
+  { _id: new Types.ObjectId('5e454e0ecd5ae500129ed283'), name: 'Аналитика' },
+  { _id: new Types.ObjectId('5e3d7163a1d401001269988f'), name: 'Проектный офис' },
+  { _id: new Types.ObjectId('5de66bd9d96c72001240557b'), name: 'Разработка' },
+  { _id: new Types.ObjectId('5f644d11b12e720013569ad5'), name: 'СТП' },
+];
+
+const JOB_POSITIONS = ['Аналитик', 'Разработчик', 'Тестировщик', 'Руководитель проекта', 'Инженер поддержки'];
+const PROJECT_OFFICES = ['Москва, Тверская', 'Саратов, Центральный'];
+const PROJECTS = ['Портал клиента', 'Мобильный банк', 'CRM', 'Внутренние сервисы'];
+const SKILLS = [
+  { name: 'Angular', hint: 'Frontend' },
+  { name: 'NestJS', hint: 'Backend' },
+  { name: 'MongoDB', hint: 'Database' },
+  { name: 'Docker', hint: 'DevOps' },
+  { name: 'Testing', hint: 'QA' },
+];
+
+/** [login, full name, subdivision index, position index, location, admin?, remote?] */
+const PEOPLE: Array<[string, string, number, number, string, boolean?, boolean?]> = [
+  ['admin', 'Администратов Админ', 1, 3, 'Москва', true],
+  ['ivanov', 'Иванов Иван', 2, 1, 'Москва'],
+  ['petrova', 'Петрова Мария', 0, 0, 'Саратов'],
+  ['sidorov', 'Сидоров Алексей', 2, 1, 'Самара', false, true],
+  ['kuznetsova', 'Кузнецова Анна', 3, 4, 'Краснодар'],
+  ['smirnov', 'Смирнов Дмитрий', 2, 2, 'Москва'],
+  ['popova', 'Попова Елена', 0, 0, 'Тюмень'],
+  ['volkov', 'Волков Сергей', 2, 1, 'Кемерово', false, true],
+  ['sokolova', 'Соколова Ольга', 1, 3, 'Москва'],
+  ['lebedev', 'Лебедев Павел', 3, 4, 'Саратов'],
+  ['novikova', 'Новикова Татьяна', 2, 2, 'Самара'],
+  ['morozov', 'Морозов Никита', 2, 1, 'Москва'],
+];
+
+/** Russian public holidays (month, day); the days before them are shortened ("pre-holiday"). */
+const PUBLIC_HOLIDAYS: Array<[number, number]> = [
+  [1, 1],
+  [1, 2],
+  [1, 3],
+  [1, 4],
+  [1, 5],
+  [1, 6],
+  [1, 7],
+  [1, 8],
+  [2, 23],
+  [3, 8],
+  [5, 1],
+  [5, 9],
+  [6, 12],
+  [11, 4],
+];
+const MONTH_KEYS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
+
+function hash(password: string): string {
+  // Same scheme as AuthService.authLocal.
+  return createHmac('sha256', password).digest('hex');
+}
+
+/** One year in the format the holiday calendar import produces: "1,2,7*,..." per month. */
+function holidayYear(year: number) {
+  const result: Record<string, string> = { year: String(year), fileName: 'seed' };
+  let holidaysTotal = 0;
+  let workTotal = 0;
+
+  MONTH_KEYS.forEach((key, monthIndex) => {
+    const days: string[] = [];
+    const daysInMonth = moment({ year, month: monthIndex }).daysInMonth();
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = moment({ year, month: monthIndex, day });
+      const isWeekend = date.isoWeekday() >= 6;
+      const isPublic = PUBLIC_HOLIDAYS.some(([m, d]) => m === monthIndex + 1 && d === day);
+      const next = date.clone().add(1, 'day');
+      const isPreHoliday =
+        !isWeekend && !isPublic && PUBLIC_HOLIDAYS.some(([m, d]) => m === next.month() + 1 && d === next.date());
+
+      if (isWeekend || isPublic) {
+        days.push(String(day));
+        holidaysTotal++;
+      } else {
+        days.push(...(isPreHoliday ? [`${day}*`] : []));
+        workTotal++;
+      }
+    }
+    result[key] = days.join(',');
+  });
+
+  result.allDays = String(holidaysTotal);
+  result.allWork = String(workTotal);
+  result.hours40 = String(workTotal * 8);
+  result.hours36 = String(Math.round(workTotal * 7.2));
+  result.hours24 = String(Math.round(workTotal * 4.8));
+  return result;
+}
+
+/** Deterministic pseudo-random numbers, so every seed produces the same data. */
+function rng(seed: number) {
+  let s = seed;
+  return () => {
+    s = (s * 1103515245 + 12345) % 2147483648;
+    return s / 2147483648;
+  };
+}
+
+async function main() {
+  const { DATABASE_URL } = getConfig();
+  await mongoose.connect(DATABASE_URL);
+  console.log(`Connected (NODE_ENV=${env}).`);
+
+  if (reset) {
+    for (const model of allModels) {
+      await model.collection.drop().catch(() => undefined);
+    }
+    console.log('Dropped existing collections.');
+  } else if (await Users.exists({})) {
+    console.log('Users already exist; nothing seeded. Re-run with --reset to replace the data.');
+    return;
+  }
+
+  const random = rng(42);
+  const today = moment().startOf('day');
+
+  await Subdivision.insertMany(SUBDIVISIONS);
+  const positions = await JobPosition.insertMany(JOB_POSITIONS.map((name) => ({ name })));
+  const offices = await ProjectOffice.insertMany(PROJECT_OFFICES.map((name) => ({ name })));
+  const projects = await Project.insertMany(PROJECTS.map((name) => ({ name })));
+  const skills = await Skills.insertMany(SKILLS.map((s) => ({ ...s, logoName: null })));
+  await Settings.create({ title: 'Work Calendar (dev)', logoName: null });
+  await Holidays.create({
+    data: [today.year() - 1, today.year(), today.year() + 1].map(holidayYear),
+  });
+
+  // Project participation for the last 6 months, which the project/team pages read.
+  const months = Array.from({ length: 6 }, (_, i) => today.clone().subtract(5 - i, 'months'));
+
+  const users = await Users.insertMany(
+    PEOPLE.map(([login, name, sub, pos, location, isAdmin, remote], i) => {
+      const project = projects[i % projects.length];
+      const secondProject = projects[(i + 1) % projects.length];
+      const birthday = moment({ year: 1980 + (i % 20), month: (i * 5) % 12, day: 1 + ((i * 7) % 27) });
+      return {
+        username: name,
+        patronymic: null,
+        location,
+        position: JOB_POSITIONS[pos],
+        whenCreated: today
+          .clone()
+          .subtract(1 + i, 'years')
+          .toISOString(),
+        email: `${login}@example.com`,
+        telNumber: `+7 900 000-00-${String(10 + i).padStart(2, '0')}`,
+        telegram: `@${login}`,
+        skype: null,
+        mattermost: login,
+        physicalDeliveryOfficeName: null,
+        mailNickname: login,
+        isAdmin: !!isAdmin,
+        hasMailing: false,
+        subdivision: SUBDIVISIONS[sub]._id,
+        jobPosition: positions[pos]._id,
+        projectOffice: offices[i % offices.length]._id,
+        skills: skills.filter((_, k) => (i + k) % 2 === 0).map((s) => s._id),
+        authType: 'hash',
+        hashPassword: hash(PASSWORD),
+        terminationDate: null,
+        birthday: birthday.format(DATE),
+        birthdayHideYear: i % 4 === 0,
+        remoteWork: !!remote,
+        lastTimeOnline: today.clone().subtract(i, 'hours').toISOString(),
+        projectsNew: [
+          {
+            project_id: project._id,
+            project_name: project.name,
+            metadata: months.map((m) => ({ month: m.month() + 1, year: m.year(), percent: i % 3 === 0 ? 50 : 100 })),
+          },
+          ...(i % 3 === 0
+            ? [
+                {
+                  project_id: secondProject._id,
+                  project_name: secondProject.name,
+                  metadata: months.map((m) => ({ month: m.month() + 1, year: m.year(), percent: 50 })),
+                },
+              ]
+            : []),
+        ],
+      };
+    })
+  );
+
+  // One former employee, to exercise the "terminated" filters.
+  await Users.create({
+    username: 'Уволенный Олег',
+    location: 'Москва',
+    mailNickname: 'former',
+    email: 'former@example.com',
+    authType: 'hash',
+    hashPassword: hash(PASSWORD),
+    isAdmin: false,
+    subdivision: SUBDIVISIONS[2]._id,
+    whenCreated: today.clone().subtract(3, 'years').toISOString(),
+    terminationDate: today.clone().subtract(2, 'months').toISOString(),
+    projectsNew: [],
+  });
+
+  // Absences, vacations and sick days around today, created by the person or by admin.
+  const tasks = [];
+  const types = ['CUSTOM', 'LEFT', 'VACATION', 'SICK'];
+  const comments: Record<string, string> = {
+    CUSTOM: 'Работаю из дома',
+    LEFT: 'Отгул',
+    VACATION: 'Ежегодный отпуск',
+    SICK: 'Больничный',
+  };
+  for (const user of users) {
+    for (let n = 0; n < 4; n++) {
+      const type = types[Math.floor(random() * types.length)];
+      const start = today.clone().add(Math.floor(random() * 60) - 30, 'days');
+      const length =
+        type === 'VACATION' ? 5 + Math.floor(random() * 10) : type === 'SICK' ? 2 + Math.floor(random() * 4) : 0;
+      tasks.push({
+        type,
+        employee: user.mailNickname,
+        employeeCreated: random() < 0.8 ? user.mailNickname : 'admin',
+        dateStart: start.format(DATE),
+        dateEnd: start.clone().add(length, 'days').format(DATE),
+        dtCreated: start.clone().subtract(7, 'days').toISOString(),
+        comment: comments[type],
+        approved: type === 'VACATION' ? random() < 0.5 : undefined,
+      });
+    }
+  }
+  await Tasks.insertMany(tasks);
+
+  // A few manual subscriptions and one blacklisted one.
+  const byLogin = (login: string) => users.find((u) => u.mailNickname === login)._id;
+  await Follow.insertMany([
+    { followerId: byLogin('ivanov'), followingId: byLogin('petrova'), followType: 'add' },
+    { followerId: byLogin('ivanov'), followingId: byLogin('kuznetsova'), followType: 'add' },
+    { followerId: byLogin('admin'), followingId: byLogin('ivanov'), followType: 'add' },
+    { followerId: byLogin('sidorov'), followingId: byLogin('volkov'), followType: 'remove' },
+  ]);
+
+  console.log(
+    `Seeded ${users.length + 1} users, ${tasks.length} tasks, ${projects.length} projects, ` +
+      `${SUBDIVISIONS.length} subdivisions, ${skills.length} skills, holidays for 3 years.`
+  );
+  console.log(`Log in as "admin" (administrator) or e.g. "ivanov"; every password is "${PASSWORD}".`);
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
+  .finally(() => mongoose.disconnect());

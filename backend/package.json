@@ -16,6 +16,7 @@
     "migrate:local": "migrate-mongo up",
     "migrate:preprod": "cross-env NODE_ENV=preprod migrate-mongo up",
     "migrate:prod": "cross-env NODE_ENV=prod migrate-mongo up",
+    "seed:dev": "cross-env NODE_ENV=dev ts-node --transpile-only scripts/seed-dev.ts",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "cross-env NODE_ENV=dev nest start --watch",
