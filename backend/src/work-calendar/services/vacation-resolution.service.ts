@@ -9,7 +9,11 @@ import { TaskService } from './task.service';
 export class VacationResolutionService {
   private readonly resolutionsFolderName = 'resolutions/';
 
-  constructor(private taskService: TaskService, private fileStorage: FileStorageService, private config: Config) {}
+  constructor(
+    private taskService: TaskService,
+    private fileStorage: FileStorageService,
+    private config: Config
+  ) {}
 
   async getFileByTaskId(taskId: string): Promise<{ name: string; file: Buffer }> {
     try {
@@ -18,22 +22,22 @@ export class VacationResolutionService {
 
       return {
         name: task.attachment.originalName,
-        file
+        file,
       };
     } catch (e) {
-      throw new NotFoundException('Файл не найден');
+      throw new NotFoundException('File not found');
     }
   }
 
   async updateTaskResolutionById(taskId: string, file): Promise<TaskEntity> {
     if (this.config.FEATURE_FILE_STORAGE === 'YES' && !file) {
-      throw new NotAcceptableException('Необходимо прикрепить файл');
+      throw new NotAcceptableException('A file must be attached');
     }
 
     const task = await this.taskService.getTaskById(taskId);
 
     if (!task) {
-      throw new NotFoundException('Данные не найдены');
+      throw new NotFoundException('Data not found');
     }
 
     const attachment = await this.saveFileAndCreateAttachmentEntity(file);
@@ -51,12 +55,12 @@ export class VacationResolutionService {
     try {
       await this.fileStorage.putObject(`${this.resolutionsFolderName}${fileName}`, file.buffer);
     } catch (e) {
-      throw new NotAcceptableException('Ошибка при загрузке файла');
+      throw new NotAcceptableException('Failed to upload the file');
     }
 
     return {
       fileName,
-      originalName: file.originalname
+      originalName: file.originalname,
     };
   }
 }

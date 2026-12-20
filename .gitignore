@@ -59,3 +59,4 @@ git-info.json
 
 # Angular CLI cache
 .angular/
+*.tsbuildinfo

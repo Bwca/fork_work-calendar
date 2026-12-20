@@ -7,7 +7,10 @@ import { HolidaysService } from './services/holidays.service';
 @ApiTags('Holidays')
 @Controller('holidays')
 export class HolidaysController {
-  constructor(private holidaysService: HolidaysService, private mapper: CustomMapper) {}
+  constructor(
+    private holidaysService: HolidaysService,
+    private mapper: CustomMapper
+  ) {}
 
   @Get()
   async getAllHolidays(): Promise<HolidaysDto[]> {
@@ -21,7 +24,7 @@ export class HolidaysController {
     const result = await this.holidaysService.addHolidays(holidays);
 
     if (!result) {
-      throw new NotFoundException('Не удалось сохранить');
+      throw new NotFoundException('Failed to save');
     }
 
     return this.mapper.map(HolidaysDto, result);
@@ -32,7 +35,7 @@ export class HolidaysController {
     const result = await this.holidaysService.updateHolidays(holidays);
 
     if (!result) {
-      throw new NotFoundException('Не удалось обновить');
+      throw new NotFoundException('Failed to update');
     }
 
     return this.mapper.map(HolidaysDto, result);

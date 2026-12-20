@@ -12,7 +12,10 @@ import { Config } from '../../config/config';
 export class WebPushService {
   private readonly logger = new Logger('WebPushService');
 
-  constructor(@InjectModel('WebPush') private readonly webPushModel: Model<WebPushEntity>, private config: Config) {
+  constructor(
+    @InjectModel('WebPush') private readonly webPushModel: Model<WebPushEntity>,
+    private config: Config
+  ) {
     if (config.FEATURE_WEB_PUSH === 'YES') {
       this.initWebPush();
     }
@@ -53,7 +56,7 @@ export class WebPushService {
 
       await sendNotification(subscriptionData.subscription, JSON.stringify(payload));
     } catch (e) {
-      this.logger.error('Ошибка при отправке пуша', e.stack);
+      this.logger.error('Failed to send a push notification', e.stack);
     }
   }
 }

@@ -12,7 +12,8 @@
     "build:preprod": "npm run preBuild && ng build --configuration=preprod",
     "build:test": "npm run preBuild && ng build --configuration=test --base-href /work-calendar/",
     "test": "ng test",
-    "lint": "ng lint",
+    "lint": "ng lint && npm run lint:i18n",
+    "lint:i18n": "node ../scripts/check-hardcoded-text.mjs src/app",
     "prepare": "cd .. && husky frontend/.husky"
   },
   "private": true,

@@ -3,11 +3,14 @@ import { Config } from '../../config/config';
 import { SendMailRequestModel } from '../models/send-mail.request.model';
 
 import * as nodemailer from 'nodemailer';
-import { DateFormatter } from '../../shared/services/date-formatter.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 @Injectable()
 export class SendMailService {
-  constructor(private config: Config, private dateFormatter: DateFormatter) {}
+  constructor(
+    private config: Config,
+    private i18n: I18nService
+  ) {}
 
   public async sendMail(data: SendMailRequestModel): Promise<string> {
     if (this.config.FEATURE_SEND_MAIL !== 'YES') {
@@ -20,19 +23,19 @@ export class SendMailService {
       host: this.config.MAIL_HOST,
       port: 25,
       secure: false,
-      tls: { rejectUnauthorized: false }
+      tls: { rejectUnauthorized: false },
     });
 
     const users = data.address.join(',');
 
-    const date = this.dateFormatter.parseDateStringToRussianLocale(data.date);
-
-    let message = `Пользователь ${data.author} изменил присутсвие на <b>${date}</b> для ${data.user} на <u>${data.status}</u>`;
-
-    if (data.dateEnd) {
-      const dateEnd = this.dateFormatter.parseDateStringToRussianLocale(data.dateEnd);
-      message = `Пользователь ${data.author} изменил присутсвие c <b>${date}</b> по <b>${dateEnd}</b> для ${data.user} на <u>${data.status}</u>`;
-    }
+    // The markup wraps the values, so translations stay plain text.
+    let message = this.i18n.t(data.dateEnd ? 'presenceChange.period' : 'presenceChange.singleDay', {
+      author: data.author,
+      user: data.user,
+      date: `<b>${this.i18n.formatDate(data.date)}</b>`,
+      dateEnd: data.dateEnd ? `<b>${this.i18n.formatDate(data.dateEnd)}</b>` : '',
+      status: `<u>${data.status}</u>`,
+    });
 
     if (data.comment) {
       message = message + `<br><br>${data.comment}`;
@@ -41,8 +44,8 @@ export class SendMailService {
     const info = await transporter.sendMail({
       from: `${this.config.MAIL_SENDER_NAME}<${this.config.MAIL_SENDER_ADDRESS}>`,
       to: users,
-      subject: 'Изменение присутствия',
-      html: message
+      subject: this.i18n.t('presenceChange.title'),
+      html: message,
     });
 
     return info.messageId;

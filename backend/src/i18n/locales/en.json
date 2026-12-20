@@ -1,0 +1,28 @@
+{
+  "dateFormat": "DD.MM.YYYY",
+  "taskTypes": {
+    "COMMON": "Standard",
+    "CUSTOM": "Special",
+    "LEFT": "Absence",
+    "VACATION": "Vacation",
+    "SICK": "Sick leave",
+    "UNKNOWN": "Unknown status"
+  },
+  "presenceChange": {
+    "title": "Presence changed",
+    "details": "details",
+    "singleDay": "{{author}} changed the presence of {{user}} on {{date}} to {{status}}",
+    "period": "{{author}} changed the presence of {{user}} from {{date}} to {{dateEnd}} to {{status}}"
+  },
+  "testPush": {
+    "title": "Test notification",
+    "body": "User {{user}} sent a test notification"
+  },
+  "birthday": {
+    "greeting": "Good afternoon",
+    "intro": "Celebrating their birthday this week:",
+    "colleagues": "Colleagues!",
+    "congratulations": "Happy birthday!",
+    "city": "{{city}}"
+  }
+}

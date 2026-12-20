@@ -21,6 +21,8 @@ export class Config {
   CONFLUENCE_LOGIN: string;
   CONFLUENCE_PASSWORD: string;
   FEATURE_SEND_MAIL: 'NO' | 'YES';
+  /** Language of e-mails, push notifications, the birthday image and the presence export: ru (default) or en. */
+  LANGUAGE?: 'ru' | 'en';
   JWT_SECRET_KEY: string;
   JWT_EXPIRES: string;
   JWT_REFRESH_EXPIRES: string;

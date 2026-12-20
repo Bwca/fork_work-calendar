@@ -12,7 +12,7 @@ import { WebPushService } from '../../web-push/services/web-push.service';
 import { TaskDto } from '../dto/task.dto';
 import { PresenceModel } from '../models/presence.model';
 import { TaskType } from '../models/task-type.enum';
-import { DateFormatter } from '../../shared/services/date-formatter.service';
+import { I18nService } from '../../i18n/i18n.service';
 import { TaskRepository } from '../repositories/task.repository';
 import { TaskRequestDto } from '../dto/task-request.dto';
 
@@ -28,7 +28,7 @@ export class TaskService {
     private userService: UsersService,
     private followService: FollowService,
     private webPushService: WebPushService,
-    private dateFormatter: DateFormatter
+    private i18n: I18nService
   ) {}
 
   async getTasks(): Promise<TaskEntity[]> {
@@ -73,19 +73,8 @@ export class TaskService {
   }
 
   public getTaskTypeName(type: TaskType): string {
-    const taskTypeMap = Object.freeze({
-      [TaskType.COMMON]: 'Стандартно',
-      [TaskType.CUSTOM]: 'Особое',
-      [TaskType.LEFT]: 'Отсутствие',
-      [TaskType.VACATION]: 'Отпуск',
-      [TaskType.SICK]: 'Болезнь',
-    });
-
-    if (taskTypeMap[type]) {
-      return taskTypeMap[type];
-    }
-
-    return 'Статус не определен';
+    const known = Object.values(TaskType).includes(type);
+    return this.i18n.t(`taskTypes.${known ? type : 'UNKNOWN'}`);
   }
 
   public async getTasksInPeriod(dateStart: string, dateEnd: string): Promise<TaskEntity[]> {
@@ -143,22 +132,18 @@ export class TaskService {
         return;
       }
 
-      const dateStart = this.dateFormatter.parseDateStringToRussianLocale(task.dateStart);
-
-      let body = `Пользователь ${userCreated.username} изменил присутсвие на ${dateStart} для ${
-        userSubject.username
-      } на ${this.getTaskTypeName(task.type as TaskType)}`;
-
-      if (task.dateEnd) {
-        const dateEnd = this.dateFormatter.parseDateStringToRussianLocale(task.dateEnd);
-        body = `Пользователь ${userCreated.username} изменил присутсвие c ${dateStart} по ${dateEnd} для ${
-          userSubject.username
-        } на ${this.getTaskTypeName(task.type as TaskType)}`;
-      }
+      const params = {
+        author: userCreated.username,
+        user: userSubject.username,
+        date: this.i18n.formatDate(task.dateStart),
+        dateEnd: task.dateEnd ? this.i18n.formatDate(task.dateEnd) : '',
+        status: this.getTaskTypeName(task.type as TaskType),
+      };
+      const body = this.i18n.t(task.dateEnd ? 'presenceChange.period' : 'presenceChange.singleDay', params);
 
       const notification = {
         notification: {
-          title: 'Изменение присутствия',
+          title: this.i18n.t('presenceChange.title'),
           body,
           icon: `https://calendar.it2g.ru/backend/avatar?login=${userSubject.mailNickname}`,
           vibrate: [100, 50, 100],
@@ -169,7 +154,7 @@ export class TaskService {
           actions: [
             {
               action: 'explore',
-              title: 'подробности',
+              title: this.i18n.t('presenceChange.details'),
             },
           ],
         },
@@ -181,7 +166,7 @@ export class TaskService {
 
       await Promise.all(notifications);
     } catch (e) {
-      this.logger.error('Ошибка при отправке пуша', e.stack);
+      this.logger.error('Failed to send push notifications', e.stack);
     }
   }
 
@@ -209,7 +194,7 @@ export class TaskService {
 
       await this.sendMailService.sendMail(mailData);
     } catch (e) {
-      this.logger.error('Ошибка при отправке почты', e.stack);
+      this.logger.error('Failed to send e-mail', e.stack);
     }
   }
 }

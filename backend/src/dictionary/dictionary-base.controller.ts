@@ -4,7 +4,10 @@ import { DictionaryDto } from './dto/dictionary.dto';
 import { DictionaryBaseService } from './services/dictionary-base.service';
 
 export class DictionaryBaseController {
-  constructor(private apiService: DictionaryBaseService, private mapper: CustomMapper) {}
+  constructor(
+    private apiService: DictionaryBaseService,
+    private mapper: CustomMapper
+  ) {}
 
   @Get()
   async getAll(): Promise<DictionaryDto[]> {
@@ -18,7 +21,7 @@ export class DictionaryBaseController {
     const result = await this.apiService.getById(id);
 
     if (!result) {
-      throw new NotFoundException('Запись не найдена.');
+      throw new NotFoundException('Record not found');
     }
 
     return this.mapper.map(DictionaryDto, result);
@@ -29,7 +32,7 @@ export class DictionaryBaseController {
     const result = await this.apiService.add(request);
 
     if (!result) {
-      throw new NotFoundException('Не удалось сохранить');
+      throw new NotFoundException('Failed to save');
     }
 
     return this.mapper.map(DictionaryDto, result);
@@ -40,7 +43,7 @@ export class DictionaryBaseController {
     const result = await this.apiService.update(request);
 
     if (!result) {
-      throw new NotFoundException('Не удалось обновить');
+      throw new NotFoundException('Failed to update');
     }
 
     return this.mapper.map(DictionaryDto, result);
