@@ -10,6 +10,6 @@ export class DictionaryInputDto {
   @ApiProperty({ required: false, description: 'For projects; for other dictionaries it counts as the Russian name' })
   name?: string;
 
-  @ApiProperty({ required: false, type: Object, example: { ru: '<Russian name>', en: 'Developer' } })
+  @ApiProperty({ required: false, type: Object, description: 'Text per language code of LANGUAGES' })
   names?: LocalizedText;
 }

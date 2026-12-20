@@ -6,7 +6,7 @@
           <mat-form-field class="form-group">
             <mat-label>
               {{ (field === 'names' ? 'admin.skills.name' : 'admin.skills.hint') | translate }}
-              ({{ 'language.' + language | translate }})
+              ({{ language | languageName: uiLanguage }})
             </mat-label>
             <input
               matInput

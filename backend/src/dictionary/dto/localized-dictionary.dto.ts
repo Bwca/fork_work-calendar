@@ -17,6 +17,6 @@ export class LocalizedDictionaryDto {
 
   @Expose()
   @Transform(({ obj: src }) => toLocalizedText(src.name))
-  @ApiProperty({ type: Object, example: { ru: '<Russian name>', en: 'Developer' } })
+  @ApiProperty({ type: Object, description: 'Text per language code of LANGUAGES' })
   names: LocalizedText;
 }

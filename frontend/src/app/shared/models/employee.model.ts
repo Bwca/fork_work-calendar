@@ -18,6 +18,8 @@ export class Employee {
   mailNickname: string;
   isAdmin: boolean;
   hasMailing: boolean;
+  /** UI language saved on the profile; e-mails and notifications use it too. */
+  language?: string;
   subdivision: DictionaryModel;
   jobPosition: DictionaryModel;
   projectOffice: DictionaryModel;

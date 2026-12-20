@@ -31,9 +31,7 @@
     "titleWithVersion": "{{title}} (version of {{version}})"
   },
   "language": {
-    "label": "Language",
-    "ru": "Русский",
-    "en": "English"
+    "label": "Language"
   },
   "nav": {
     "calendar": "Calendar",

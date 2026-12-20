@@ -1,6 +1,6 @@
 const sendMail = jest.fn().mockResolvedValue({ messageId: 'id-1' });
 jest.mock('nodemailer', () => ({ createTransport: () => ({ sendMail }) }));
-jest.mock('../../config/config', () => ({ Config: class {}, getConfig: () => ({}) }));
+jest.mock('../../config/config', () => ({ Config: class {}, getConfig: () => ({ LANGUAGES: 'ru,en' }) }));
 
 import { Config } from '../../config/config';
 import { I18nService } from '../../i18n/i18n.service';
@@ -22,6 +22,7 @@ describe('SendMailService', () => {
     comment: '',
     date: '2026-12-21',
     dateEnd: '2026-12-27',
+    language: 'ru',
   };
 
   beforeEach(() => sendMail.mockClear());
@@ -47,6 +48,19 @@ describe('SendMailService', () => {
       'Пользователь Иванов Иван изменил присутсвие на <b>21.12.2026</b> для Петрова Мария на <u>Отпуск</u>' +
         '<br><br>Работаю из дома'
     );
+  });
+
+  it("writes in the recipients' language", async () => {
+    await service.sendMail({
+      ...data,
+      author: 'Ivan Ivanov',
+      user: 'Maria Petrova',
+      status: 'Vacation',
+      language: 'en',
+    });
+
+    expect(sendMail.mock.calls[0][0].subject).toBe('Presence changed');
+    expect(sendMail.mock.calls[0][0].html).toContain('from <b>21.12.2026</b>');
   });
 
   it('does nothing when mail is turned off', async () => {

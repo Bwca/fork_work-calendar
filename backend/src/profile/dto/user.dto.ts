@@ -67,6 +67,10 @@ export class UserDto {
   hasMailing: boolean;
 
   @Expose()
+  @ApiProperty({ required: false, description: 'UI language; e-mails and notifications use it too' })
+  language?: string;
+
+  @Expose()
   @Type(() => LocalizedDictionaryDto)
   @ApiProperty()
   subdivision: LocalizedDictionaryDto;

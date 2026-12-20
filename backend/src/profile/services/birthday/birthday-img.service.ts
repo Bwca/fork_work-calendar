@@ -26,11 +26,12 @@ export class BirthdayImgService {
 
     const usersHtml = await this.generateHtmlFromUsers(users);
     const placeholders: Record<string, string> = {
-      lang: this.i18n.language,
-      greeting: this.i18n.t('birthday.greeting'),
-      intro: this.i18n.t('birthday.intro'),
-      colleagues: this.i18n.t('birthday.colleagues'),
-      congratulations: this.i18n.t('birthday.congratulations'),
+      // One image for everyone, so it uses the deployment's default language.
+      lang: this.i18n.defaultLanguage,
+      greeting: this.i18n.t('birthday.greeting', {}, this.i18n.defaultLanguage),
+      intro: this.i18n.t('birthday.intro', {}, this.i18n.defaultLanguage),
+      colleagues: this.i18n.t('birthday.colleagues', {}, this.i18n.defaultLanguage),
+      congratulations: this.i18n.t('birthday.congratulations', {}, this.i18n.defaultLanguage),
       users: usersHtml,
     };
     const htmlWithContent = html.toString().replace(/\{(\w+)\}/g, (match, name: string) => placeholders[name] ?? match);
@@ -118,7 +119,7 @@ export class BirthdayImgService {
             <div class="img-container">${avatar}</div>
             <div>
                 <div class="user-name orange">${ProfileUtils.trimPatronimyc(user.username)}</div>
-                <div class="user-location">${this.i18n.t('birthday.city', { city: user.location })}</div>
+                <div class="user-location">${this.i18n.t('birthday.city', { city: user.location }, this.i18n.defaultLanguage)}</div>
             </div>
         </div>`;
   }

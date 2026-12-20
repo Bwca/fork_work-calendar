@@ -29,13 +29,18 @@ export class SendMailService {
     const users = data.address.join(',');
 
     // The markup wraps the values, so translations stay plain text.
-    let message = this.i18n.t(data.dateEnd ? 'presenceChange.period' : 'presenceChange.singleDay', {
-      author: data.author,
-      user: data.user,
-      date: `<b>${this.i18n.formatDate(data.date)}</b>`,
-      dateEnd: data.dateEnd ? `<b>${this.i18n.formatDate(data.dateEnd)}</b>` : '',
-      status: `<u>${data.status}</u>`,
-    });
+    const { language } = data;
+    let message = this.i18n.t(
+      data.dateEnd ? 'presenceChange.period' : 'presenceChange.singleDay',
+      {
+        author: data.author,
+        user: data.user,
+        date: `<b>${this.i18n.formatDate(data.date, language)}</b>`,
+        dateEnd: data.dateEnd ? `<b>${this.i18n.formatDate(data.dateEnd, language)}</b>` : '',
+        status: `<u>${data.status}</u>`,
+      },
+      language
+    );
 
     if (data.comment) {
       message = message + `<br><br>${data.comment}`;
@@ -44,7 +49,7 @@ export class SendMailService {
     const info = await transporter.sendMail({
       from: `${this.config.MAIL_SENDER_NAME}<${this.config.MAIL_SENDER_ADDRESS}>`,
       to: users,
-      subject: this.i18n.t('presenceChange.title'),
+      subject: this.i18n.t('presenceChange.title', {}, language),
       html: message,
     });
 

@@ -6,7 +6,7 @@ import { SkillsApiService } from 'src/app/core/services/skills-api.service';
 import { SkillsModel } from 'src/app/shared/models/skills.model';
 import { environment } from 'src/environments/environment';
 
-import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '../../../../core/i18n/language';
+import { currentLanguage, languageSettings } from '../../../../core/i18n/language';
 import { InputFile } from '../../../../shared/models/input-file.model';
 import { cleanLocalizedText, localizedTextGroup } from '../../../../shared/utils/localized-text.utils';
 
@@ -18,8 +18,9 @@ import { cleanLocalizedText, localizedTextGroup } from '../../../../shared/utils
   standalone: false,
 })
 export class AddSkillPopupComponent implements OnInit {
-  public readonly languages = SUPPORTED_LANGUAGES;
-  public readonly defaultLanguage = DEFAULT_LANGUAGE;
+  public readonly languages = languageSettings().languages;
+  public readonly defaultLanguage = languageSettings().defaultLanguage;
+  public readonly uiLanguage = currentLanguage();
   public file: InputFile;
   public baseUrl = environment.baseUrl;
   public logoName: string;

@@ -1,7 +1,5 @@
-import { Language } from '../../core/i18n/language';
-
-/** Text per language, e.g. { ru: 'Разработчик', en: 'Developer' }. */
-export type LocalizedText = Partial<Record<Language, string>>;
+/** Text per language code, e.g. { en: 'Developer', fr: 'Développeur' }; the deployment decides the codes. */
+export type LocalizedText = Record<string, string>;
 
 export class DictionaryModel {
   _id?: string;

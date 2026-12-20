@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, Inject, OnInit } from '@angular/cor
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
-import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '../../../../core/i18n/language';
+import { currentLanguage, languageSettings } from '../../../../core/i18n/language';
 import { DictionaryModel } from '../../../../shared/models/dictionary.model';
 import { cleanLocalizedText, localizedTextGroup } from '../../../../shared/utils/localized-text.utils';
 
@@ -15,8 +15,9 @@ import { cleanLocalizedText, localizedTextGroup } from '../../../../shared/utils
   standalone: false,
 })
 export class AddPopupComponent implements OnInit {
-  public readonly languages = SUPPORTED_LANGUAGES;
-  public readonly defaultLanguage = DEFAULT_LANGUAGE;
+  public readonly languages = languageSettings().languages;
+  public readonly defaultLanguage = languageSettings().defaultLanguage;
+  public readonly uiLanguage = currentLanguage();
   public names: UntypedFormGroup;
   public name = new UntypedFormControl('', Validators.required);
 

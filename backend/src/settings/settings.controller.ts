@@ -8,11 +8,12 @@ import {
   Post,
   Res,
   UploadedFile,
-  UseInterceptors
+  UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';
 import { getConfig } from '../config/config';
+import { languageSettings } from '../i18n/language';
 import { SettingsDto } from './dto/settings.dto';
 import { UpdateSettingsDto } from './dto/update-settings.dto';
 import { SettingsService } from './settings.service';
@@ -61,6 +62,7 @@ export class SettingsController {
 
   private mapSettings(asycncSettings: UpdateSettingsDto): SettingsDto {
     const config = getConfig();
+    const { languages, defaultLanguage } = languageSettings();
 
     return {
       FEATURE_AUTH_TYPE: config.FEATURE_AUTH_TYPE,
@@ -73,7 +75,9 @@ export class SettingsController {
       FEATURE_WEB_PUSH: config.FEATURE_WEB_PUSH,
       PUSH_PUBLIC_KEY: config.PUSH_PUBLIC_KEY,
       LOGO_NAME: asycncSettings?.logoName,
-      TITLE: asycncSettings?.title
+      TITLE: asycncSettings?.title,
+      LANGUAGES: languages,
+      DEFAULT_LANGUAGE: defaultLanguage,
     };
   }
 }

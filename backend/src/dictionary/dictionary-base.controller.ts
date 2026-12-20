@@ -1,9 +1,9 @@
-import { BadRequestException, Body, Delete, Get, NotFoundException, Param, Post, Put } from '@nestjs/common';
+import { Body, Delete, Get, NotFoundException, Param, Post, Put } from '@nestjs/common';
 import { ClassConstructor } from 'class-transformer';
 import { Document } from 'mongoose';
 
-import { currentRequestLanguage, DEFAULT_LANGUAGE } from '../i18n/language';
-import { toLocalizedText } from '../i18n/localized-text';
+import { currentRequestLanguage } from '../i18n/language';
+import { localizedInput } from '../i18n/localized-text';
 import { CustomMapper } from '../shared/services/custom-mapper.service';
 import { DictionaryInputDto } from './dto/dictionary-input.dto';
 import { DictionaryDto } from './dto/dictionary.dto';
@@ -13,7 +13,7 @@ import { DictionaryBaseService, DictionaryRecord } from './services/dictionary-b
 type DictionaryOutput = DictionaryDto | LocalizedDictionaryDto;
 
 /**
- * CRUD for a dictionary. Translatable dictionaries (localized = true) store `name` as { ru, en }
+ * CRUD for a dictionary. Translatable dictionaries (localized = true) store `name` per language
  * and answer with the name in the request's language; projects keep a single name.
  */
 export class DictionaryBaseController {
@@ -82,10 +82,6 @@ export class DictionaryBaseController {
     if (!this.localized) {
       return { _id: request._id, name: request.name };
     }
-    const names = toLocalizedText(request.names ?? request.name);
-    if (!names[DEFAULT_LANGUAGE]) {
-      throw new BadRequestException(`names.${DEFAULT_LANGUAGE} is required`);
-    }
-    return { _id: request._id, name: names };
+    return { _id: request._id, name: localizedInput(request.names ?? request.name, 'names') };
   }
 }

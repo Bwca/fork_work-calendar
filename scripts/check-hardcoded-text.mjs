@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Fails when source files contain Cyrillic text outside comments, so UI and message text
-// goes into the translation files instead of being hardcoded.
-// Usage: node scripts/check-hardcoded-text.mjs <dir> [<dir> ...]
+// goes into the translation files instead of being hardcoded. With --languages <dir>, also fails
+// on language codes of the translations in <dir> (e.g. 'ru', "en-US", { fr: ... }): which
+// languages a deployment uses is a setting, so code must not name them.
+// Usage: node scripts/check-hardcoded-text.mjs [--languages <dir>] <dir> [<dir> ...]
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -13,16 +15,31 @@ const ALLOWED = [
 
 const CYRILLIC = /[\u0400-\u04FF]/;
 const roots = process.argv.slice(2);
+const languagesAt = roots.indexOf('--languages');
+const languagesDir = languagesAt >= 0 ? roots.splice(languagesAt, 2)[1] : null;
 if (!roots.length) {
-  console.error('usage: check-hardcoded-text.mjs <dir> [<dir> ...]');
+  console.error('usage: check-hardcoded-text.mjs [--languages <dir>] <dir> [<dir> ...]');
   process.exit(2);
 }
+
+// Language codes as a quoted string (optionally with a region) or as an object key.
+const codes = languagesDir
+  ? readdirSync(languagesDir)
+      .filter((name) => name.endsWith('.json'))
+      .map((name) => name.slice(0, -'.json'.length))
+  : [];
+const LANGUAGE_CODE = codes.length
+  ? new RegExp(`(['"\`])(${codes.join('|')})(-[A-Za-z0-9]{2,8})?\\1|[{,]\\s*(${codes.join('|')})\\s*:`, 'i')
+  : null;
 
 function* sourceFiles(dir) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) {
-      yield* sourceFiles(path);
+      if (name !== 'testing') {
+        // testing/ holds test helpers, like specs
+        yield* sourceFiles(path);
+      }
     } else if (/\.(ts|html)$/.test(name) && !/\.spec\.ts$/.test(name)) {
       yield path;
     }
@@ -50,13 +67,18 @@ for (const root of roots) {
       .forEach((line, i) => {
         if (CYRILLIC.test(line)) {
           problems.push(`${shown}:${i + 1}: ${line.trim()}`);
+        } else if (LANGUAGE_CODE?.test(line)) {
+          problems.push(`${shown}:${i + 1}: language code: ${line.trim()}`);
         }
       });
   }
 }
 
 if (problems.length) {
-  console.error('Hardcoded text found; move it to the translation files:\n' + problems.join('\n'));
+  console.error(
+    'Hardcoded text found; move text to the translation files, and take languages from the settings:\n' +
+      problems.join('\n')
+  );
   process.exit(1);
 }
 console.log(`No hardcoded text in ${roots.join(', ')}`);

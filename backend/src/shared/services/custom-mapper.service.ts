@@ -11,7 +11,7 @@ function toPlain(value: unknown): unknown {
   }
   const doc = value as { toObject?: (options: object) => unknown };
   if (typeof doc?.toObject === 'function') {
-    return doc.toObject({ virtuals: true });
+    return doc.toObject({ virtuals: true, flattenMaps: true });
   }
   if (value && Object.getPrototypeOf(value) === Object.prototype) {
     return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, toPlain(child)]));

@@ -3,7 +3,7 @@
     <div [formGroup]="names">
       @for (language of languages; track language) {
         <mat-form-field class="input">
-          <mat-label>{{ 'language.' + language | translate }}</mat-label>
+          <mat-label>{{ language | languageName: uiLanguage }}</mat-label>
           <input
             matInput
             autocomplete="off"

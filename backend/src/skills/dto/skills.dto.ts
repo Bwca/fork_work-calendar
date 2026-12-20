@@ -39,7 +39,7 @@ export class SkillsInputDto {
   @ApiProperty({ required: false })
   logoName?: string;
 
-  @ApiProperty({ required: false, type: Object, example: { ru: '<Russian name>', en: 'Testing' } })
+  @ApiProperty({ required: false, type: Object, description: 'Text per language code of LANGUAGES' })
   names?: LocalizedText;
 
   @ApiProperty({ required: false, type: Object })

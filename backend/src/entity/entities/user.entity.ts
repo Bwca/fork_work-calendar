@@ -33,4 +33,5 @@ export interface UserEntity extends Document {
   lastTimeOnline: string;
   mattermost: string;
   birthdayHideYear: boolean;
+  language?: string;
 }

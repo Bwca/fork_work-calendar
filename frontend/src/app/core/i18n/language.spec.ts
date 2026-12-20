@@ -1,28 +1,34 @@
-import { getInitialLanguage } from './language';
+import { languageName, matchLanguage, pickLanguage } from './language';
 
-describe('getInitialLanguage', () => {
-  const setBrowserLanguages = (languages: string[]) =>
-    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
+// A Belarusian deployment: Belarusian and Russian, Belarusian by default.
+const settings = { languages: ['be', 'ru'], defaultLanguage: 'be' };
 
-  afterEach(() => {
-    localStorage.clear();
-    vi.restoreAllMocks();
+describe('matchLanguage', () => {
+  it('matches exact codes and base languages, ignoring case', () => {
+    expect(matchLanguage('RU', settings.languages)).toBe('ru');
+    expect(matchLanguage('ru-BY', settings.languages)).toBe('ru');
+    expect(matchLanguage('en-US', settings.languages)).toBeNull();
+    expect(matchLanguage(null, settings.languages)).toBeNull();
   });
+});
 
+describe('pickLanguage', () => {
   it('prefers the saved choice', () => {
-    localStorage.setItem('language', 'en');
-    setBrowserLanguages(['ru-RU']);
-    expect(getInitialLanguage()).toBe('en');
+    expect(pickLanguage(settings, 'ru', ['be-BY'])).toBe('ru');
   });
 
-  it('uses the first supported browser language', () => {
-    setBrowserLanguages(['de-DE', 'en-GB', 'ru']);
-    expect(getInitialLanguage()).toBe('en');
+  it('then the first configured browser language', () => {
+    expect(pickLanguage(settings, null, ['de-DE', 'ru-RU', 'be'])).toBe('ru');
   });
 
-  it('falls back to Russian', () => {
-    localStorage.setItem('language', 'xx');
-    setBrowserLanguages(['de-DE']);
-    expect(getInitialLanguage()).toBe('ru');
+  it('then the default, ignoring saved choices the deployment does not offer', () => {
+    expect(pickLanguage(settings, 'fr', ['de-DE'])).toBe('be');
+  });
+});
+
+describe('languageName', () => {
+  it('names a language in itself or in another language', () => {
+    expect(languageName('fr')).toBe('Français');
+    expect(languageName('fr', 'en')).toBe('French');
   });
 });

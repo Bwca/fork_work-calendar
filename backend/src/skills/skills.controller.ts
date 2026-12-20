@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -14,8 +13,7 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';
-import { DEFAULT_LANGUAGE } from '../i18n/language';
-import { toLocalizedText } from '../i18n/localized-text';
+import { localizedInput } from '../i18n/localized-text';
 import { CustomMapper } from '../shared/services/custom-mapper.service';
 import { SkillsDto, SkillsInputDto } from './dto/skills.dto';
 import { SkillsService } from './skills.service';
@@ -51,19 +49,13 @@ export class SkillsController {
 
   @Post()
   async createSkill(@Body() skill: SkillsInputDto): Promise<SkillsDto> {
-    const input = this.toInput(skill);
-    if (!input.name?.[DEFAULT_LANGUAGE]) {
-      throw new BadRequestException(`names.${DEFAULT_LANGUAGE} is required`);
-    }
+    const input = this.toInput({ names: {}, ...skill });
     return this.mapper.map(SkillsDto, await this.skillsService.createSkill(input));
   }
 
   @Put(':id')
   async updateSkill(@Param('id') id: string, @Body() skill: SkillsInputDto): Promise<SkillsDto> {
     const input = this.toInput(skill);
-    if (input.name && !input.name[DEFAULT_LANGUAGE]) {
-      throw new BadRequestException(`names.${DEFAULT_LANGUAGE} is required`);
-    }
     return this.mapper.map(SkillsDto, await this.skillsService.updateSkill(id, input));
   }
 
@@ -87,8 +79,8 @@ export class SkillsController {
   private toInput(skill: SkillsInputDto) {
     return {
       ...(skill.logoName !== undefined && { logoName: skill.logoName }),
-      ...(skill.names !== undefined && { name: toLocalizedText(skill.names) }),
-      ...(skill.hints !== undefined && { hint: toLocalizedText(skill.hints) }),
+      ...(skill.names !== undefined && { name: localizedInput(skill.names, 'names') }),
+      ...(skill.hints !== undefined && { hint: localizedInput(skill.hints, 'hints', false) }),
     };
   }
 }

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 
-import { Language, SUPPORTED_LANGUAGES, switchLanguage } from '../../../core/i18n/language';
+import { currentLanguage, languageSettings } from '../../../core/i18n/language';
+import { UserLanguageService } from '../../../core/i18n/user-language.service';
 
 @Component({
   selector: 'app-language-switcher',
@@ -11,14 +11,14 @@ import { Language, SUPPORTED_LANGUAGES, switchLanguage } from '../../../core/i18
   standalone: false,
 })
 export class LanguageSwitcherComponent {
-  private readonly translate = inject(TranslateService);
+  private readonly userLanguage = inject(UserLanguageService);
 
-  public readonly languages = SUPPORTED_LANGUAGES;
-  public readonly current = this.translate.getCurrentLang() as Language;
+  public readonly languages = languageSettings().languages;
+  public readonly current = currentLanguage();
 
-  public select(language: Language): void {
+  public select(language: string): void {
     if (language !== this.current) {
-      switchLanguage(language);
+      this.userLanguage.select(language);
     }
   }
 }

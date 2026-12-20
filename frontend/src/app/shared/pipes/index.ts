@@ -13,6 +13,7 @@ import { IsCurrentDayPipe } from './is-current-day.pipe';
 import { IsWeekendDayPipe } from './is-weekend-day.pipe';
 import { SortTasksByDateStartPipe } from './sort-tasks-by-date-start.pipe';
 import { SubdivisionLabelPipe } from './subdivision-label.pipe';
+import { LanguageNamePipe } from './language-name.pipe';
 import { UserForLocationPipe } from './user-for-location.pipe';
 import { UsernameToArrPipe } from './username-to-arr.pipe';
 import { UsernamePipe } from './username.pipe';
@@ -36,4 +37,5 @@ export const pipes = [
   ColorSubdivisionPipe,
   UserForLocationPipe,
   SubdivisionLabelPipe,
+  LanguageNamePipe,
 ];

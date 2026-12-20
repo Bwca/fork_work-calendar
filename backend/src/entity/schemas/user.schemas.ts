@@ -46,4 +46,6 @@ export const UserSchema = new Schema({
   lastTimeOnline: String,
   mattermost: String,
   birthdayHideYear: Boolean,
+  /** UI language; e-mails and push notifications to the user use it too. */
+  language: String,
 });

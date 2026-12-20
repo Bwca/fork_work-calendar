@@ -1,11 +1,10 @@
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { NextFunction, Request, Response } from 'express';
 
-import { I18nService } from './i18n.service';
-import { Language, requestLanguage, resolveLanguage } from './language';
+import { languageSettings, requestLanguage, resolveLanguage } from './language';
 
-/** The first supported language of an Accept-Language header, by quality and order. */
-export function languageFromHeader(header: string | undefined): Language | null {
+/** The first configured language of an Accept-Language header, by quality and order. */
+export function languageFromHeader(header: string | undefined): string | null {
   const tags = (header ?? '')
     .split(',')
     .map((part, index) => {
@@ -28,10 +27,8 @@ export function languageFromHeader(header: string | undefined): Language | null 
 /** Runs the rest of the request with its language available through currentRequestLanguage(). */
 @Injectable()
 export class LanguageMiddleware implements NestMiddleware {
-  constructor(private i18n: I18nService) {}
-
   use(req: Request, res: Response, next: NextFunction): void {
-    const language = languageFromHeader(req.headers['accept-language']) ?? this.i18n.language;
+    const language = languageFromHeader(req.headers['accept-language']) ?? languageSettings().defaultLanguage;
     requestLanguage.run(language, next);
   }
 }
