@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 
-import { InputFile } from 'ngx-input-file';
+import { InputFile } from '../../../shared/models/input-file.model';
 import { BehaviorSubject, from, Observable, Subscription } from 'rxjs';
 import { filter, first, map, switchMap, tap } from 'rxjs/operators';
 import { SkillsApiService } from 'src/app/core/services/skills-api.service';

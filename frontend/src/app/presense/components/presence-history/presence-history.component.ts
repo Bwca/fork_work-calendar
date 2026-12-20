@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { InputFile } from 'ngx-input-file';
+import { InputFile } from '../../../shared/models/input-file.model';
 import { Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { EmployeeApiService } from 'src/app/core/services/employee-api.service';
@@ -18,7 +18,7 @@ import { VacationResolutionComponent } from '../vacation-resolution/vacation-res
 @Component({
   selector: 'app-presence-history',
   templateUrl: './presence-history.component.html',
-  styleUrls: ['./presence-history.component.scss']
+  styleUrls: ['./presence-history.component.scss'],
 })
 export class PresenceHistoryComponent {
   private readonly IS_CONFRMED = 'Вы согласовали отпуск?';
@@ -50,7 +50,7 @@ export class PresenceHistoryComponent {
   ) {}
 
   openApproveDialog(taskId: string) {
-    this.getVacationApproveDialog().subscribe(file => this.approve.emit({ taskId, file }));
+    this.getVacationApproveDialog().subscribe((file) => this.approve.emit({ taskId, file }));
   }
 
   /**
@@ -61,14 +61,14 @@ export class PresenceHistoryComponent {
     const settings = this.contextStoreService.settings$.value;
     if (settings.FEATURE_FILE_STORAGE === 'YES') {
       const dialog = this.dialog.open(VacationResolutionComponent, {
-        width: '400px'
+        width: '400px',
       });
 
-      return dialog.afterClosed().pipe(filter(res => !!res));
+      return dialog.afterClosed().pipe(filter((res) => !!res));
     }
 
     return this.confirm.openDialog(this.IS_CONFRMED).pipe(
-      filter(res => !!res),
+      filter((res) => !!res),
       map(() => null)
     );
   }
@@ -78,14 +78,14 @@ export class PresenceHistoryComponent {
   }
 
   openDeleteDialog(taskId: string) {
-    this.confirm.openDialog(this.IS_DELETE).subscribe(res => res && this.deleteTask.emit(taskId));
+    this.confirm.openDialog(this.IS_DELETE).subscribe((res) => res && this.deleteTask.emit(taskId));
   }
 
   printStatement(task: TaskModel): void {
     this.userNameUpdate(this.user)
-      .pipe(filter(i => !!i))
-      .subscribe(o => {
-        this.employeeApiService.updateUserPatronymic(this.user.mailNickname, o.patronymic).subscribe(i => {
+      .pipe(filter((i) => !!i))
+      .subscribe((o) => {
+        this.employeeApiService.updateUserPatronymic(this.user.mailNickname, o.patronymic).subscribe((i) => {
           this.contextStoreService.setCurrentUser(i);
           this.printService.printStatement(o, task.dateStart, task.dateEnd);
         });
@@ -95,7 +95,7 @@ export class PresenceHistoryComponent {
   private userNameUpdate(user: Employee, width = '400px'): Observable<PrintInfo> {
     const dialogRef = this.dialog.open(UsernameUpdateComponent, {
       width,
-      data: { user }
+      data: { user },
     });
 
     return dialogRef.afterClosed();

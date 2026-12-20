@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { InputFileModule } from 'ngx-input-file';
 import { SharedModule } from '../shared/shared.module';
 import { CalendarComponent } from './components/calendar/calendar.component';
 import { CurrentDayComponent } from './components/current-day/current-day.component';
@@ -17,10 +16,10 @@ const components = [
   PresencePageComponent,
   PresenceHistoryComponent,
   VacationResolutionComponent,
-  UsernameUpdateComponent
+  UsernameUpdateComponent,
 ];
 @NgModule({
   declarations: [...components],
-  imports: [CommonModule, SharedModule, InputFileModule]
+  imports: [CommonModule, SharedModule],
 })
 export class PresenseModule {}

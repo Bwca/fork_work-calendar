@@ -2,7 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
-import { InputFile } from 'ngx-input-file';
+import { InputFile } from '../../../../shared/models/input-file.model';
 import { SkillsApiService } from 'src/app/core/services/skills-api.service';
 import { SkillsModel } from 'src/app/shared/models/skills.model';
 import { environment } from 'src/environments/environment';

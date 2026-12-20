@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { InputFile } from 'ngx-input-file';
+import { InputFile } from '../../../shared/models/input-file.model';
 import { Observable } from 'rxjs';
 import { filter, first, map } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
@@ -10,7 +10,7 @@ import { ContextStoreService } from '../../../core/store/context-store.service';
 @Component({
   selector: 'app-settings',
   templateUrl: './settings.component.html',
-  styleUrls: ['./settings.component.scss']
+  styleUrls: ['./settings.component.scss'],
 })
 export class SettingsComponent implements OnInit {
   files: InputFile[];
@@ -28,15 +28,15 @@ export class SettingsComponent implements OnInit {
   ngOnInit() {
     this.initSettingsForm();
     this.logoName$ = this.context.settings$.pipe(
-      filter(s => !!s),
-      map(s => s.LOGO_NAME)
+      filter((s) => !!s),
+      map((s) => s.LOGO_NAME)
     );
 
-    this.isLogoDisabled$ = this.context.settings$.pipe(map(s => s?.FEATURE_FILE_STORAGE === 'NO'));
+    this.isLogoDisabled$ = this.context.settings$.pipe(map((s) => s?.FEATURE_FILE_STORAGE === 'NO'));
   }
 
   updateSettings() {
-    this.configApi.updateSettings(this.settingsForm.getRawValue()).subscribe(s => this.context.settings$.next(s));
+    this.configApi.updateSettings(this.settingsForm.getRawValue()).subscribe((s) => this.context.settings$.next(s));
   }
 
   deleteLogo() {
@@ -53,21 +53,21 @@ export class SettingsComponent implements OnInit {
 
     this.configApi
       .setLogo(file)
-      .subscribe(res =>
+      .subscribe((res) =>
         this.context.settings$.next({ ...this.context.settings$.value, LOGO_NAME: this.files[0].file.name })
       );
   }
 
   private initSettingsForm(): void {
     this.settingsForm = this.fb.group({
-      title: ''
+      title: '',
     });
 
     this.context.settings$
       .pipe(
-        filter(s => !!s),
+        filter((s) => !!s),
         first()
       )
-      .subscribe(s => this.settingsForm.patchValue({ title: s.TITLE }));
+      .subscribe((s) => this.settingsForm.patchValue({ title: s.TITLE }));
   }
 }

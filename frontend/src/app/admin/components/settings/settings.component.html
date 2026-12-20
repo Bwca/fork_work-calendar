@@ -14,22 +14,19 @@
     <div class="logo-preview" *ngIf="logoName$ | async; else uploadLogo">
       <img class="logo" [src]="baseUrl + '/settings/logo/' + (logoName$ | async)" />
 
-      <button mat-raised-button color="primary" (click)="deleteLogo()">
-        Удалить
-      </button>
+      <button mat-raised-button color="primary" (click)="deleteLogo()">Удалить</button>
     </div>
   </div>
 
   <ng-template #uploadLogo>
     <div class="file-container">
-      <input-file
+      <app-file-input
         [disabled]="isLogoDisabled$ | async"
         fileAccept="image/*"
-        placeholder=""
         [fileLimit]="1"
         [(ngModel)]="files"
         (acceptedFile)="addLogo($event)"
-      ></input-file>
+      ></app-file-input>
       <div class="file-placeholder">Добавьте или перетащите</div>
     </div>
   </ng-template>

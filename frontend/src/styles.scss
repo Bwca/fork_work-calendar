@@ -87,3 +87,12 @@ button.calendar:active {
 .thirdSeptember {
   transform: rotate3d(1, 1, 1, 360deg);
 }
+
+/* Page-level loading spinner (replaces the former spring spinner). */
+.mat-progress-spinner.page-spinner {
+  margin: 40px auto;
+
+  circle {
+    stroke: #90caf9;
+  }
+}

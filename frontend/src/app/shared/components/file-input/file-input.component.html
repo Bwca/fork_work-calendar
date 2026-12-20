@@ -1,0 +1,21 @@
+<div class="file-input" [class.disabled]="disabled">
+  <div class="file-item" *ngFor="let item of files">
+    <img *ngIf="item.preview; else fileName" [src]="item.preview" alt="" />
+    <ng-template #fileName>
+      <span class="file-name">{{ item.file?.name }}</span>
+    </ng-template>
+    <button type="button" class="remove" *ngIf="!disabled" (click)="remove(item)" aria-label="✕">✕</button>
+  </div>
+
+  <label
+    *ngIf="canAdd"
+    class="drop-zone"
+    [class.drag-over]="isDragOver"
+    (dragover)="onDragOver($event)"
+    (dragleave)="isDragOver = false"
+    (drop)="onDrop($event)"
+  >
+    <span class="plus">+</span>
+    <input type="file" [accept]="fileAccept" [multiple]="fileLimit > 1" (change)="onPicked($event)" />
+  </label>
+</div>

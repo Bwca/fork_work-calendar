@@ -9,13 +9,12 @@
 
   <ng-template #uploadLogo>
     <div class="file-container">
-      <input-file
+      <app-file-input
         fileAccept="image/*"
-        placeholder=""
         formControlName="logoName"
         [fileLimit]="1"
         (acceptedFile)="addLogo($event)"
-      ></input-file>
+      ></app-file-input>
       <div class="file-placeholder">Добавьте или перетащите</div>
     </div>
   </ng-template>

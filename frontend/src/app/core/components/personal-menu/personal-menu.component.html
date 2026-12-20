@@ -1,15 +1,15 @@
 <app-dropdown *ngIf="isAuth$ | async" ddPanelPosition="right">
   <div dd-trigger class="avatar-button">
     <div class="avatar">
-      <ngx-avatar
+      <app-avatar
         *ngIf="(settings$ | async)?.FEATURE_AVATAR_SOURCE === 'CONFLUENCE'; else noAvatar"
         [src]="selectedUser$ | async | avatarSource"
         size="28"
         value="{{ (selectedUser$ | async).username | usernamePipe }}"
-      ></ngx-avatar>
+      ></app-avatar>
 
       <ng-template #noAvatar>
-        <ngx-avatar size="28" value="{{ (selectedUser$ | async).username | usernamePipe }}"></ngx-avatar>
+        <app-avatar size="28" value="{{ (selectedUser$ | async).username | usernamePipe }}"></app-avatar>
       </ng-template>
     </div>
     <i class="fa fa-chevron-down"></i>
