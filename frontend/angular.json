@@ -116,18 +116,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "work-calendar:build"
+            "buildTarget": "work-calendar:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "work-calendar:build:production"
+              "buildTarget": "work-calendar:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "work-calendar:build"
+            "buildTarget": "work-calendar:build"
           }
         },
         "test": {
