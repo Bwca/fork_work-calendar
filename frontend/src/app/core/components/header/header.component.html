@@ -1,8 +1,10 @@
-<div *ngIf="logoName$ | async" class="main-logo">
+@if (logoName$ | async) {
+<div class="main-logo">
   <img [src]="baseUrl + '/settings/logo/' + (logoName$ | async)" />
 </div>
-
-<app-user-search *ngIf="currentUser$ | async" class="search"></app-user-search>
+} @if (currentUser$ | async) {
+<app-user-search class="search"></app-user-search>
+}
 
 <app-navigation-menu class="nav-menu" [isMobile]="isMobile" [currentUser]="currentUser$ | async"></app-navigation-menu>
 

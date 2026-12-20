@@ -11,14 +11,12 @@
 
   <div class="logo-container">
     <div class="page-title">Логотип</div>
-    <div class="logo-preview" *ngIf="logoName$ | async; else uploadLogo">
+    @if (logoName$ | async) {
+    <div class="logo-preview">
       <img class="logo" [src]="baseUrl + '/settings/logo/' + (logoName$ | async)" />
-
       <button mat-raised-button color="primary" (click)="deleteLogo()">Удалить</button>
     </div>
-  </div>
-
-  <ng-template #uploadLogo>
+    } @else {
     <div class="file-container">
       <app-file-input
         [disabled]="isLogoDisabled$ | async"
@@ -29,5 +27,6 @@
       ></app-file-input>
       <div class="file-placeholder">Добавьте или перетащите</div>
     </div>
-  </ng-template>
+    }
+  </div>
 </div>

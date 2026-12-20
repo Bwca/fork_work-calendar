@@ -22,8 +22,10 @@
   [loadInProgress]="loadInProgress"
 ></app-team-presence-table>
 
-<div class="loader-container" *ngIf="loadInProgress">
+@if (loadInProgress) {
+<div class="loader-container">
   <mat-spinner class="page-spinner" [diameter]="80"></mat-spinner>
 </div>
+}
 
 <app-agenda [isLineView]="true"></app-agenda>

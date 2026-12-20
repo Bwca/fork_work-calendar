@@ -5,6 +5,9 @@
   [style.font-size.px]="sizePx / 3"
   [style.background-color]="src && !imageFailed ? 'transparent' : background"
 >
-  <img *ngIf="src && !imageFailed; else initials" [src]="src" alt="" (error)="onImageError()" />
-  <ng-template #initials>{{ value }}</ng-template>
+  @if (src && !imageFailed) {
+  <img [src]="src" alt="" (error)="onImageError()" />
+  } @else {
+  {{ value }}
+  }
 </div>

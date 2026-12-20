@@ -1,7 +1,8 @@
 <div class="user-card card-s">
   <div>
     <div class="avatar-area">
-      <div *ngIf="(settings$ | async)?.FEATURE_AVATAR_SOURCE === 'CONFLUENCE'; else noAvatar">
+      @if ((settings$ | async)?.FEATURE_AVATAR_SOURCE === 'CONFLUENCE') {
+      <div>
         <app-avatar
           [src]="user | avatarSource"
           class="avatar-center"
@@ -9,31 +10,32 @@
           value="{{ user.username | usernamePipe }}"
         ></app-avatar>
       </div>
-      <ng-template #noAvatar>
-        <app-avatar size="50" class="avatar-center" value="{{ user.username | usernamePipe }}"></app-avatar>
-      </ng-template>
+      } @else {
+      <app-avatar size="50" class="avatar-center" value="{{ user.username | usernamePipe }}"></app-avatar>
+      }
     </div>
     <div class="label-subdivision" [style]="{ 'background-color': user?.subdivision?._id | colorSubdivision }"></div>
   </div>
 
   <div class="user-name">
     <a [routerLink]="['/profile', user.mailNickname]" class="name">
-      <div *ngFor="let nameItem of user.username | usernameToArr">
+      @for (nameItem of user.username | usernameToArr; track nameItem) {
+      <div>
         {{ nameItem }}
       </div>
+      }
     </a>
     <div class="jobPosition">{{ user?.jobPosition?.name }}</div>
     <div class="user-skills">
-      <img
-        class="skill-logo"
-        *ngFor="let skill of user.skills"
-        [src]="baseUrl + '/skills/logo/' + skill.logoName"
-        [title]="skill.hint"
-      />
+      @for (skill of user.skills; track skill) {
+      <img class="skill-logo" [src]="baseUrl + '/skills/logo/' + skill.logoName" [title]="skill.hint" />
+      }
     </div>
 
-    <div class="location" *ngIf="isMobileVersion">{{ user?.location }}</div>
-
-    <div class="percent" *ngIf="projectId">{{ getPercent() }}</div>
+    @if (isMobileVersion) {
+    <div class="location">{{ user?.location }}</div>
+    } @if (projectId) {
+    <div class="percent">{{ getPercent() }}</div>
+    }
   </div>
 </div>

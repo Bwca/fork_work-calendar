@@ -7,43 +7,44 @@
   ></app-project-teams-filter>
 </div>
 
-<div class="location-grid" *ngIf="!loadInProgress">
-  <div *ngFor="let loc of location | sortLocationBySubdivision: locationUser:filtersForm.value['subdivision']">
-    <div
-      class="location-row"
-      *ngIf="(locationUser[loc] | peopleSudivisionFilter: filtersForm.value['subdivision']).length"
-    >
-      <div
-        class="location"
-        *ngIf="(locationUser[loc] | peopleSudivisionFilter: filtersForm.value['subdivision']).length"
-      >
+@if (!loadInProgress) {
+<div class="location-grid">
+  @for (loc of location | sortLocationBySubdivision: locationUser:filtersForm.value['subdivision']; track loc) {
+  <div>
+    @if ((locationUser[loc] | peopleSudivisionFilter: filtersForm.value['subdivision']).length) {
+    <div class="location-row">
+      @if ((locationUser[loc] | peopleSudivisionFilter: filtersForm.value['subdivision']).length) {
+      <div class="location">
         {{ loc }}
         <div class="location-count">
-          <ng-container *ngFor="let subdivision of allSubdivisions">
-            <span
-              *ngIf="
-                (locationUser[loc] | peopleSudivisionFilter: subdivision).length &&
-                filtersForm.value['subdivision'] === 'all-items'
-              "
-            >
-              {{ subdivision + ': ' + (locationUser[loc] | peopleSudivisionFilter: subdivision).length + ' чел.' }}
-            </span>
-          </ng-container>
+          @for (subdivision of allSubdivisions; track subdivision) { @if ( (locationUser[loc] | peopleSudivisionFilter:
+          subdivision).length && filtersForm.value['subdivision'] === 'all-items' ) {
+          <span>
+            {{ subdivision + ': ' + (locationUser[loc] | peopleSudivisionFilter: subdivision).length + ' чел.' }}
+          </span>
+          } }
           <span>
             Итого: {{ (locationUser[loc] | peopleSudivisionFilter: filtersForm.value['subdivision']).length + ' чел.' }}
           </span>
         </div>
       </div>
-      <div class="user-grid" *ngIf="locationUser">
-        <div *ngFor="let user of locationUser[loc] | peopleSudivisionFilter: filtersForm.value['subdivision']">
+      } @if (locationUser) {
+      <div class="user-grid">
+        @for (user of locationUser[loc] | peopleSudivisionFilter: filtersForm.value['subdivision']; track user) {
+        <div>
           <app-user-card [user]="user" [date]="filtersForm.get('month').value" theme="peoples-page"></app-user-card>
         </div>
+        }
       </div>
+      }
     </div>
+    }
   </div>
+  }
   <span class="total-users">Всего: {{ totalUsers }} чел.</span>
 </div>
-
-<div class="loader-container" *ngIf="loadInProgress">
+} @if (loadInProgress) {
+<div class="loader-container">
   <mat-spinner class="page-spinner" [diameter]="80"></mat-spinner>
 </div>
+}

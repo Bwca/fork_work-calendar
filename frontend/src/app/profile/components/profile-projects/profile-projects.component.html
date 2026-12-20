@@ -1,12 +1,15 @@
 <app-profile-projects-chart [projects]="projects" [projectsMaxPeriod]="projectsMaxPeriod"></app-profile-projects-chart>
 
+@if (projects?.length) {
 <app-profile-projects-table
-  *ngIf="projects?.length"
   [projects]="projects"
   [projectsMaxPeriod]="projectsMaxPeriod"
   [isAdmin]="isAdmin"
   [projectDict]="projectDict"
   (updateValue)="updateValue.emit($event)"
 ></app-profile-projects-table>
-<button mat-raised-button color="primary" (click)="addProjectDialog()" *ngIf="isAdmin">Добавить проект</button>
-<button mat-raised-button color="primary" (click)="addDateDialog()" *ngIf="isAdmin">Добавить месяц</button>
+} @if (isAdmin) {
+<button mat-raised-button color="primary" (click)="addProjectDialog()">Добавить проект</button>
+} @if (isAdmin) {
+<button mat-raised-button color="primary" (click)="addDateDialog()">Добавить месяц</button>
+}

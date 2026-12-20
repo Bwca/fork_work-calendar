@@ -16,25 +16,22 @@
     </div>
   </div>
 
-  <div *ngIf="!isLoading; else wait">
-    <div class="filter" *ngIf="(holidays$ | async)?.data?.length > 0">
+  @if (!isLoading) {
+  <div>
+    @if ((holidays$ | async)?.data?.length > 0) {
+    <div class="filter">
       <div (click)="setFilter('')" [ngClass]="{ active: filterYear === '' }">Все</div>
-      <div
-        *ngFor="let year of (holidays$ | async)?.data"
-        (click)="setFilter(year?.year)"
-        [ngClass]="{ active: filterYear === year?.year }"
-      >
+      @for (year of (holidays$ | async)?.data; track year) {
+      <div (click)="setFilter(year?.year)" [ngClass]="{ active: filterYear === year?.year }">
         {{ year?.year }}
       </div>
+      }
     </div>
-
-    <div *ngIf="(holidays$ | async)?.data?.length > 0; else emptyTable">
-      <div
-        *ngFor="let year of (holidays$ | async)?.data | holidaysYearFilterPipe: filterYear; let i = index"
-        class="holidays-wrapper"
-      >
+    } @if ((holidays$ | async)?.data?.length > 0) {
+    <div>
+      @for (year of (holidays$ | async)?.data | holidaysYearFilterPipe: filterYear; track year; let i = $index) {
+      <div class="holidays-wrapper">
         <div class="holidays-year">{{ year?.year }}</div>
-
         <div class="info">
           <div>Рабочих дней: {{ year?.allWork }}</div>
           <div>Праздничны и выходных дней: {{ year?.allDays }}</div>
@@ -43,7 +40,6 @@
           <div>36 ч/нед: {{ year?.hours36 }}</div>
           <div>40 ч/нед: {{ year?.hours40 }}</div>
         </div>
-
         <div class="year-wrapper">
           <app-calendar-block [days]="year.Jan" [date]="getDate(year.year, 1)"></app-calendar-block>
           <app-calendar-block [days]="year.Feb" [date]="getDate(year.year, 2)"></app-calendar-block>
@@ -59,15 +55,13 @@
           <app-calendar-block [days]="year.Dec" [date]="getDate(year.year, 12)"></app-calendar-block>
         </div>
       </div>
+      }
     </div>
-  </div>
-  <ng-template #wait>Подождите немножко...</ng-template>
-
-  <ng-template #emptyTable>
+    } @else {
     <div class="empty-data">
-      <div>
-        Производственный календарь не загружен.
-      </div>
+      <div>Производственный календарь не загружен.</div>
     </div>
-  </ng-template>
+    }
+  </div>
+  } @else { Подождите немножко... }
 </div>

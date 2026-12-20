@@ -6,16 +6,20 @@
     <td class="type">Вид</td>
     <td class="comment element-hidden">Комментарий</td>
   </tr>
-  <tr *ngFor="let element of taskHistory$ | async | sortTasksByDateStart">
+  @for (element of taskHistory$ | async | sortTasksByDateStart; track element) {
+  <tr>
     <td class="change-date">{{ element.dtCreated | datePipe: 'DD MMMM, HH:mm' }}</td>
     <td class="date">
       {{ element.dateStart | datePipe: 'DD MMMM' }}
-      <span *ngIf="hasDateRange(element)">по {{ element.dateEnd | datePipe: 'DD MMMM' }}</span>
+      @if (hasDateRange(element)) {
+      <span>по {{ element.dateEnd | datePipe: 'DD MMMM' }}</span>
+      }
     </td>
     <td class="employee">{{ element.employee }}</td>
     <td class="type">{{ dayType[element.type] | taskType }}</td>
     <td class="comment">{{ element.comment }}</td>
   </tr>
+  }
 </table>
 
 <ng-template #emptyHistory>

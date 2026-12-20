@@ -1,34 +1,34 @@
-<app-dropdown ddPanelPosition="left" *ngIf="isMobile; else desktopMenu">
+@if (isMobile) {
+<app-dropdown ddPanelPosition="left">
   <div dd-trigger>
     <mat-icon>menu</mat-icon>
   </div>
   <div dd-panel>
-    <a
-      class="nav-item"
-      *ngIf="isAuth$ | async"
-      [routerLink]="['/presence', currentUser.mailNickname]"
-      routerLinkActive="active"
-    >
+    @if (isAuth$ | async) {
+    <a class="nav-item" [routerLink]="['/presence', currentUser.mailNickname]" routerLinkActive="active">
       Моё присутствие
     </a>
-    <a class="nav-item" *ngIf="isAuth$ | async" routerLink="/team-presence" routerLinkActive="active">Календарь</a>
-    <a class="nav-item" *ngIf="isAuth$ | async" routerLink="/projects-teams" routerLinkActive="active">Проекты</a>
-    <a class="nav-item" *ngIf="isAuth$ | async" routerLink="/people" routerLinkActive="active">Люди</a>
+    } @if (isAuth$ | async) {
+    <a class="nav-item" routerLink="/team-presence" routerLinkActive="active">Календарь</a>
+    } @if (isAuth$ | async) {
+    <a class="nav-item" routerLink="/projects-teams" routerLinkActive="active">Проекты</a>
+    } @if (isAuth$ | async) {
+    <a class="nav-item" routerLink="/people" routerLinkActive="active">Люди</a>
+    }
   </div>
 </app-dropdown>
-
-<ng-template #desktopMenu>
-  <nav class="nav">
-    <a
-      class="nav-item"
-      *ngIf="isAuth$ | async"
-      [routerLink]="['/presence', currentUser.mailNickname]"
-      routerLinkActive="active"
-    >
-      Моё присутствие
-    </a>
-    <a class="nav-item" *ngIf="isAuth$ | async" routerLink="/team-presence" routerLinkActive="active">Календарь</a>
-    <a class="nav-item" *ngIf="isAuth$ | async" routerLink="/projects-teams" routerLinkActive="active">Проекты</a>
-    <a class="nav-item" *ngIf="isAuth$ | async" routerLink="/people" routerLinkActive="active">Люди</a>
-  </nav>
-</ng-template>
+} @else {
+<nav class="nav">
+  @if (isAuth$ | async) {
+  <a class="nav-item" [routerLink]="['/presence', currentUser.mailNickname]" routerLinkActive="active">
+    Моё присутствие
+  </a>
+  } @if (isAuth$ | async) {
+  <a class="nav-item" routerLink="/team-presence" routerLinkActive="active">Календарь</a>
+  } @if (isAuth$ | async) {
+  <a class="nav-item" routerLink="/projects-teams" routerLinkActive="active">Проекты</a>
+  } @if (isAuth$ | async) {
+  <a class="nav-item" routerLink="/people" routerLinkActive="active">Люди</a>
+  }
+</nav>
+}

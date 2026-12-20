@@ -1,22 +1,16 @@
-<app-month-selector
-  *ngIf="!hideMonths"
-  [date]="date$ | async"
-  (nextMonth)="nextMonth()"
-  (prevMonth)="prevMonth()"
-></app-month-selector>
-
-<ng-template #desktopSelect>
-  <app-radio-button-group
-    (valueChosen)="changeSubdivision($event)"
-    [data]="subdivision"
-    [groupName]="'jobPositions-filter'"
-    [defaultChoice]="filtersForm.value['subdivision']"
-  ></app-radio-button-group>
-</ng-template>
-
+@if (!hideMonths) {
+<app-month-selector [date]="date$ | async" (nextMonth)="nextMonth()" (prevMonth)="prevMonth()"></app-month-selector>
+} @if (isMobileVersion) {
 <app-single-select
-  *ngIf="isMobileVersion; else desktopSelect"
   [formControl]="filtersForm.get('subdivision')"
   [elements]="subdivision"
   placeholder="Подразделение"
 ></app-single-select>
+} @else {
+<app-radio-button-group
+  (valueChosen)="changeSubdivision($event)"
+  [data]="subdivision"
+  [groupName]="'jobPositions-filter'"
+  [defaultChoice]="filtersForm.value['subdivision']"
+></app-radio-button-group>
+}

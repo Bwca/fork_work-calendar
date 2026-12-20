@@ -6,27 +6,26 @@
   <mat-form-field class="form-group">
     <input matInput placeholder="подсказка" autocomplete="off" formControlName="hint" />
   </mat-form-field>
-
-  <ng-template #uploadLogo>
-    <div class="file-container">
-      <app-file-input
-        fileAccept="image/*"
-        formControlName="logoName"
-        [fileLimit]="1"
-        (acceptedFile)="addLogo($event)"
-      ></app-file-input>
-      <div class="file-placeholder">Добавьте или перетащите</div>
-    </div>
-  </ng-template>
 </div>
 
 <div class="logo-container">
   <div class="page-title">Логотип</div>
-  <div class="logo-preview" *ngIf="logoName; else uploadLogo">
+  @if (logoName) {
+  <div class="logo-preview">
     <img class="logo" [src]="baseUrl + '/skills/logo/' + logoName" />
-
     <button mat-raised-button color="primary" (click)="deleteLogo()">Удалить лого</button>
   </div>
+  } @else {
+  <div class="file-container">
+    <app-file-input
+      fileAccept="image/*"
+      formControlName="logoName"
+      [fileLimit]="1"
+      (acceptedFile)="addLogo($event)"
+    ></app-file-input>
+    <div class="file-placeholder">Добавьте или перетащите</div>
+  </div>
+  }
 </div>
 <div class="buttons">
   <button mat-button (click)="onEnter()" [disabled]="!addSkillFormGroup.valid">Добавить</button>

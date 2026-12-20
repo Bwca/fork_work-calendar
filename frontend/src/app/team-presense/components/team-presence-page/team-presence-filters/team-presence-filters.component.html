@@ -1,16 +1,11 @@
 <form class="form" [formGroup]="filtersForm">
   <mat-form-field [ngClass]="{ 'active-field': filtersForm.controls['name'].value }">
     <input matInput formControlName="name" placeholder="Ф.И.О." />
-    <button
-      mat-button
-      *ngIf="filtersForm.controls['name'].value"
-      matSuffix
-      mat-icon-button
-      aria-label="Clear"
-      (click)="filtersForm.controls['name'].reset()"
-    >
+    @if (filtersForm.controls['name'].value) {
+    <button mat-button matSuffix mat-icon-button aria-label="Clear" (click)="filtersForm.controls['name'].reset()">
       <i class="fa fa-times icon-btn active-clear-button"></i>
     </button>
+    }
   </mat-form-field>
 
   <app-single-select formControlName="project" [elements]="projects" placeholder="Проект"></app-single-select>
