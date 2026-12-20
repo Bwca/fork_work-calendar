@@ -12,7 +12,7 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiBearerAuth, ApiUseTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Response } from 'express';
 import { CustomMapper } from '../../shared/services/custom-mapper.service';
 import { PresenceDto } from '../dto/presence.dto';
@@ -25,7 +25,7 @@ import { VacationResolutionService } from '../services/vacation-resolution.servi
 const encodeUrl = require('encodeurl');
 
 @ApiBearerAuth()
-@ApiUseTags('Tasks')
+@ApiTags('Tasks')
 @Controller('tasks')
 export class TasksController {
   constructor(

@@ -71,11 +71,11 @@ const materialModules = [
   MatToolbarModule,
   MatTooltipModule,
   MatTreeModule,
-  MatDialogModule
+  MatDialogModule,
 ];
 
 @NgModule({
   imports: [CommonModule, ...materialModules],
-  exports: [...materialModules]
+  exports: [...materialModules],
 })
 export class MaterialModule {}

@@ -1,9 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { SkillsEntity } from 'src/entity/entities/skills.entity.model';
-import { FileStorageService } from 'src/file-storage/services/file-storage.service';
+import { SkillsEntity } from '../entity/entities/skills.entity.model';
+import { FileStorageService } from '../file-storage/services/file-storage.service';
 import { SkillsDto } from './dto/skills.dto';
+
+type SkillsInput = Partial<Pick<SkillsEntity, 'logoName' | 'name' | 'hint'>>;
 
 @Injectable()
 export class SkillsService {
@@ -22,12 +24,12 @@ export class SkillsService {
     return await this.skillsModel.find();
   }
 
-  async createSkill(newSkill: Partial<SkillsEntity>): Promise<SkillsEntity> {
+  async createSkill(newSkill: SkillsInput): Promise<SkillsEntity> {
     const createdSkill = await this.skillsModel.create(newSkill);
-    return await this.getOneSkill(createdSkill._id);
+    return await this.getOneSkill(createdSkill.id);
   }
 
-  async updateSkill(id: string, newSkill: Partial<SkillsEntity>): Promise<SkillsEntity> {
+  async updateSkill(id: string, newSkill: SkillsInput): Promise<SkillsEntity> {
     const skill = await this.getOneSkill(id);
     if (!skill) {
       await this.skillsModel.create(skill);

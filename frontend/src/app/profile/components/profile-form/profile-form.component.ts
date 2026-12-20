@@ -1,6 +1,15 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import * as moment from 'moment';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnDestroy,
+  Output,
+  SimpleChanges,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import moment from 'moment';
 import { forkJoin, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { CommunicationTypesEnum } from 'src/app/shared/enums/communication-types.enum';
@@ -12,6 +21,8 @@ import { Employee } from '../../../shared/models/employee.model';
   selector: 'app-profile-form',
   templateUrl: './profile-form.component.html',
   styleUrls: ['./profile-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class ProfileFormComponent implements OnChanges, OnDestroy {
   @Input()
@@ -30,15 +41,15 @@ export class ProfileFormComponent implements OnChanges, OnDestroy {
 
   public birthdayWithHideYear: string;
 
-  public profileForm: FormGroup;
+  public profileForm: UntypedFormGroup;
   public jobPositions: DictionaryModel[];
   public subdivisions: DictionaryModel[];
   public projectOffices: DictionaryModel[];
   public isEdit = false;
 
-  private unsubscriber$ = new Subject();
+  private unsubscriber$ = new Subject<void>();
 
-  constructor(private fb: FormBuilder, private dictionaryApi: DictionaryApiService) {}
+  constructor(private fb: UntypedFormBuilder, private dictionaryApi: DictionaryApiService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.selectedUser && changes.selectedUser.currentValue) {

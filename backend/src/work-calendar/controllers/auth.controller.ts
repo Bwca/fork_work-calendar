@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Logger, NotAcceptableException, Post, Req } from '@nestjs/common';
-import { ApiBearerAuth, ApiUseTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Request } from 'express';
 import { UserDto } from '../../profile/dto/user.dto';
 import { UsersService } from '../../profile/services/users.service';
@@ -10,7 +10,7 @@ import { AuthService } from '../services/auth.service';
 import { LdapService } from '../services/ldap.service';
 import { TokenService } from '../services/token.service';
 @ApiBearerAuth()
-@ApiUseTags('Auth')
+@ApiTags('Auth')
 @Controller('auth')
 export class AuthController {
   private readonly logger = new Logger();

@@ -1,10 +1,10 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class LoginModel {
-  @ApiModelProperty()
+  @ApiProperty()
   username: string;
-  @ApiModelProperty()
+  @ApiProperty()
   password: string;
-  @ApiModelProperty()
+  @ApiProperty()
   name?: string;
 }

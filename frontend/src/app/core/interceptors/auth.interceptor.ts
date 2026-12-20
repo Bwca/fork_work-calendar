@@ -4,7 +4,7 @@ import {
   HttpHandler,
   HttpInterceptor,
   HttpRequest,
-  HTTP_INTERCEPTORS
+  HTTP_INTERCEPTORS,
 } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { UNAUTHORIZED } from 'http-status-codes';
@@ -15,7 +15,7 @@ import { TokensPayload } from 'src/app/shared/models/tokens-payload.model';
 import { AuthApiService } from '../services/auth-api.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthInterceptor implements HttpInterceptor {
   private isRefreshingTokens = false;
@@ -33,8 +33,8 @@ export class AuthInterceptor implements HttpInterceptor {
       request = request.clone({
         setHeaders: {
           Authorization: jwt,
-          RefreshToken: refreshToken
-        }
+          RefreshToken: refreshToken,
+        },
       });
     }
 
@@ -51,14 +51,14 @@ export class AuthInterceptor implements HttpInterceptor {
           if (isSessionInProgress && this.isRefreshingTokens) {
             /** Ожидаем получение новых токенов для запросов */
             return this.tokensSubject$.pipe(
-              filter(tokens => Boolean(tokens)),
+              filter((tokens) => Boolean(tokens)),
               first(),
-              switchMap(tokens => {
+              switchMap((tokens) => {
                 request = request.clone({
                   setHeaders: {
                     Authorization: tokens.accessToken,
-                    RefreshToken: tokens.refreshToken
-                  }
+                    RefreshToken: tokens.refreshToken,
+                  },
                 });
                 return next.handle(request);
               })
@@ -76,17 +76,17 @@ export class AuthInterceptor implements HttpInterceptor {
 
   private refreshTokenAndRetryRequest(request: HttpRequest<any>, next: HttpHandler, refreshToken: string) {
     return this.authService.refreshTokens(refreshToken).pipe(
-      tap(tokens => {
+      tap((tokens) => {
         this.loginService.onTokenRefresh(tokens);
         this.tokensSubject$.next(tokens);
         this.isRefreshingTokens = false;
       }),
-      switchMap(tokens => {
+      switchMap((tokens) => {
         request = request.clone({
           setHeaders: {
             Authorization: tokens.accessToken,
-            RefreshToken: tokens.refreshToken
-          }
+            RefreshToken: tokens.refreshToken,
+          },
         });
         return next.handle(request);
       }),
@@ -102,5 +102,5 @@ export class AuthInterceptor implements HttpInterceptor {
 export const AuthInterceptorProvider = {
   provide: HTTP_INTERCEPTORS,
   useClass: AuthInterceptor,
-  multi: true
+  multi: true,
 };

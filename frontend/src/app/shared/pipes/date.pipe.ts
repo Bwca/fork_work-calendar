@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 @Pipe({
-  name: 'datePipe'
+  name: 'datePipe',
+  standalone: false,
 })
 export class DatePipe implements PipeTransform {
   /**Функция форматирования строки */
@@ -9,8 +10,6 @@ export class DatePipe implements PipeTransform {
     if (!value) {
       return '';
     }
-    return moment(value)
-      .locale('ru')
-      .format(args);
+    return moment(value).locale('ru').format(args);
   }
 }

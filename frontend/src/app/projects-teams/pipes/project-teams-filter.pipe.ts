@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-import * as moment from 'moment';
+import moment from 'moment';
 
 import { NewProjectUtils } from '../../shared/utils/new-project.utils';
 import { ProjectDataModel } from '../models/project-data.model';
@@ -9,6 +9,7 @@ import { TeamsFilterModel } from '../projects-teams/teams-filters/teams-filters.
 @Pipe({
   name: 'projectTeamsFilter',
   pure: true,
+  standalone: false,
 })
 export class ProjectTeamsFilterPipe implements PipeTransform {
   transform(projectsData: ProjectDataModel[], filter: TeamsFilterModel): ProjectDataModel[] {

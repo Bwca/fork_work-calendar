@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { Config, getConfig } from '../config/config';
 import { SendMailService } from './services/send-mail.service';
-import { SharedModule } from 'src/shared/shared.module';
+import { SharedModule } from '../shared/shared.module';
 
 @Module({
   imports: [SharedModule],

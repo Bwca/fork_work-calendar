@@ -127,7 +127,7 @@ export class TaskRepository {
     return [locationFilter, subdivisionFilter, jobPositionFilter, projectsFilter, nameFilter].filter((val) => !!val);
   }
 
-  private getTasksInPeriodQuery(dateStart: string, dateEnd: string): Object {
+  private getTasksInPeriodQuery(dateStart: string, dateEnd: string): object {
     // a >= start <= b  || a >= end <= b || start < a && end > b
     return {
       $or: [

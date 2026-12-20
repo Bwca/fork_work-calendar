@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Param, Post, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiUseTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CustomMapper } from '../../shared/services/custom-mapper.service';
 import { FollowDto } from '../dto/follow.dto';
 import { UserFollowDto } from '../dto/user-follow.dto';
@@ -8,7 +8,7 @@ import { FollowEditGuard } from '../guards/follow-edit.guard';
 import { FollowService } from '../services/follow.service';
 
 @ApiBearerAuth()
-@ApiUseTags('Follow')
+@ApiTags('Follow')
 @Controller('follow')
 export class FollowController {
   constructor(private followService: FollowService, private mapper: CustomMapper) {}

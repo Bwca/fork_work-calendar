@@ -1,32 +1,32 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Exclude, Expose, Transform } from 'class-transformer';
 import * as moment from 'moment';
 import { DictionaryDto } from '../../dictionary/dto/dictionary.dto';
 
 export class UserBirthdayDto {
   @Exclude()
-  @ApiModelProperty()
+  @ApiProperty()
   _id: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   username: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   mailNickname: string;
 
   @Expose()
-  @Transform((val) => moment(val).format('DD.MM'))
-  @ApiModelProperty()
+  @Transform(({ value: val }) => moment(val).format('DD.MM'))
+  @ApiProperty()
   birthday: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   email: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   location: string;
 
   @Exclude()
@@ -36,17 +36,17 @@ export class UserBirthdayDto {
   month: number;
 
   @Expose()
-  @Transform((val) => val?.name)
-  @ApiModelProperty()
+  @Transform(({ value: val }) => val?.name)
+  @ApiProperty()
   subdivision: DictionaryDto;
 
   @Expose()
-  @Transform((val) => val?.name)
-  @ApiModelProperty()
+  @Transform(({ value: val }) => val?.name)
+  @ApiProperty()
   jobPosition: DictionaryDto;
 
   @Expose()
-  @Transform((val) => val?.name)
-  @ApiModelProperty()
+  @Transform(({ value: val }) => val?.name)
+  @ApiProperty()
   projectOffice: DictionaryDto;
 }

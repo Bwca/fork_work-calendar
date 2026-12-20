@@ -1,6 +1,6 @@
 import { Compiler, Injectable, Injector } from '@angular/core';
 
-import * as moment from 'moment';
+import moment from 'moment';
 
 import { SnowService } from 'src/app/winter-snow/snow/snow.service';
 import { ContextStoreService } from '../../core/store/context-store.service';

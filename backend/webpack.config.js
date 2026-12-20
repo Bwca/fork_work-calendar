@@ -21,8 +21,12 @@ module.exports = {
           '@nestjs/swagger',
           '@nestjs/microservices',
           '@nestjs/microservices/microservices-module',
+          '@nestjs/microservices/microservices-module.js',
           '@nestjs/platform-express',
           '@nestjs/websockets/socket-module',
+          '@nestjs/websockets/socket-module.js',
+          '@fastify/static',
+          'class-transformer/storage',
           'cache-manager',
           'class-validator',
           'class-transformer',
@@ -42,7 +46,7 @@ module.exports = {
     new webpack.DefinePlugin({
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV)
     }),
-    new CopyPlugin(['environments/**/*.*'])
+    new CopyPlugin({ patterns: ['environments/**/*.*'] })
   ],
   output: {
     path: path.resolve(__dirname, 'dist'),
@@ -55,17 +59,8 @@ module.exports = {
   module: {
     rules: [{ test: /\.ts$/, loader: 'ts-loader' }]
   },
-  stats: {
-    // This is optional, but it hides noisey warnings
-    warningsFilter: [
-      'node_modules/express/lib/view.js',
-      'node_modules/@nestjs/common/utils/load-package.util.js',
-      'node_modules/@nestjs/core/helpers/load-adapter.js',
-      'node_modules/optional/optional.js',
-      'node_modules/@nestjs/core/helpers/optional-require.js',
-      'node_modules/mongoose/lib/index.js',
-      'node_modules/dtrace-provider/dtrace-provider.js',
-      warning => false
-    ]
-  }
+  ignoreWarnings: [
+    // Nest, Express and Mongoose load optional modules lazily; webpack cannot resolve them statically.
+    { module: /node_modules[\\/](express|@nestjs|mongoose|optional|dtrace-provider)/ },
+  ],
 };

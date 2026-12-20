@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
-import { InputFile } from 'ngx-input-file';
+import { InputFile } from '../../shared/models/input-file.model';
 import { Observable } from 'rxjs';
 import { SkillsModel } from 'src/app/shared/models/skills.model';
 

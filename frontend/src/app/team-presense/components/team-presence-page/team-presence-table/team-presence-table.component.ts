@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, HostBinding, Input, OnChanges, SimpleChanges } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 import { HolidaysModel } from '../../../../shared/models/holidays.model';
 import { PresenceModel } from '../../../../shared/models/presence.page.model';
 
@@ -7,7 +7,8 @@ import { PresenceModel } from '../../../../shared/models/presence.page.model';
   selector: 'app-team-presence-table',
   templateUrl: './team-presence-table.component.html',
   styleUrls: ['./team-presence-table.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class TeamPresenceTableComponent implements OnChanges {
   @Input()
@@ -33,7 +34,7 @@ export class TeamPresenceTableComponent implements OnChanges {
   ngOnChanges(simpleChanges: SimpleChanges) {
     if (simpleChanges.monthData && !simpleChanges.monthDays) {
       this.daysInMonth = this.monthDays.length;
-      this.daysHeader = this.monthDays.map(d => d.format());
+      this.daysHeader = this.monthDays.map((d) => d.format());
       this.yearAndMonth = this.date.format('YYYY-MM-');
     }
   }

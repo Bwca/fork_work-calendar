@@ -1,9 +1,9 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser';
 
-import * as moment from 'moment';
+import moment from 'moment';
 import { forkJoin, Subscription } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { SelectInputDataModel } from 'src/app/shared/components/single-select/single-select.component';
@@ -19,14 +19,15 @@ import { ProjectDataModel } from '../models/project-data.model';
   selector: 'app-projects-teams',
   templateUrl: './projects-teams.component.html',
   styleUrls: ['./projects-teams.component.scss'],
-  // changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class ProjectsTeamsComponent implements OnInit, OnDestroy {
   public isMobileVersion: boolean;
   public locations: SelectInputDataModel[];
   public projects: SelectInputDataModel[];
 
-  public filtersForm: FormGroup;
+  public filtersForm: UntypedFormGroup;
 
   public projectsData: ProjectDataModel[];
   public subdivisionData: string[];
@@ -42,7 +43,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
   public totalColumnsProjectGrid: SafeStyle;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private dictionaryApi: DictionaryApiService,
     private employeeApiService: EmployeeApiService,
     private breakpointObserver: BreakpointObserver,
@@ -122,7 +123,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
   private getNumberOfUsersBySubdivision(subdivison: string, users: Employee[]): boolean {
     return !!users.reduce((acc, user) => {
       if (user.subdivision?.name === subdivison && user.projectsNew?.length && this.isAnyCurrentProject(user)) {
-        return (acc = acc + 1);
+        return acc + 1;
       }
       return acc;
     }, 0);

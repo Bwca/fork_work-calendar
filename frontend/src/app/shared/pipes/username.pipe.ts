@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'usernamePipe'
+  name: 'usernamePipe',
+  standalone: false,
 })
 export class UsernamePipe implements PipeTransform {
   /**Функция получения первых букв фамилии, имени */

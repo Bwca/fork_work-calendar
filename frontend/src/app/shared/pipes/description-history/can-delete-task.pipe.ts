@@ -1,11 +1,12 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Employee } from '../../models/employee.model';
 import { TaskModel } from '../../models/tasks.model';
-import * as moment from 'moment';
+import moment from 'moment';
 
 /** флаг, разрешающий удалить календарную запись */
 @Pipe({
-  name: 'canDeleteTask'
+  name: 'canDeleteTask',
+  standalone: false,
 })
 export class CanDeleteTaskPipe implements PipeTransform {
   transform(task: TaskModel, taskOwner: Employee, currentUser: Employee): boolean {

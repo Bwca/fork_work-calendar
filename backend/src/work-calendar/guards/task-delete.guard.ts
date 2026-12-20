@@ -16,7 +16,7 @@ export class TaskDeleteGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request: Request = context.switchToHttp().getRequest();
-    const taskId: string = request.params.id;
+    const taskId: string = request.params.id as string;
 
     if (!taskId) {
       return false;

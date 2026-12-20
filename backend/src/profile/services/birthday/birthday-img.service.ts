@@ -3,7 +3,6 @@ import { BirthdayService } from './birthday.service';
 import * as puppeteer from 'puppeteer';
 import * as fs from 'fs';
 import * as moment from 'moment';
-import * as fileType from 'file-type';
 import { UserBirthdayDto } from '../../dto/user-birthday.dto';
 import { ProfileUtils } from '../../utils/profile.utils';
 import { AvatarsService } from '../avatars/avatars.service';
@@ -35,13 +34,14 @@ export class BirthdayImgService {
       });
       await page.setContent(htmlWithContent);
 
-      const result = (await page.screenshot({ encoding: 'binary', fullPage: true })) as Buffer;
+      // Puppeteer returns a Uint8Array; Express needs a Buffer to send it as binary.
+      const result = Buffer.from(await page.screenshot({ fullPage: true }));
       await browser.close();
 
       return result;
     } catch (e) {
       this.logger.error(e);
-      throw new Error(e);
+      throw new Error(String(e), { cause: e });
     }
   }
 
@@ -89,8 +89,9 @@ export class BirthdayImgService {
 
     try {
       const avatarResponse = await this.avatarService.getAvatarByLogin(user.mailNickname);
-      const ft = await fileType.fromBuffer(avatarResponse.data);
-      const ftResult = ft.ext === 'xml' ? 'image/svg+xml' : ft.mime;
+      // Confluence may label SVG avatars as XML; browsers render them only as image/svg+xml.
+      const contentType = String(avatarResponse.headers['content-type'] || 'image/png').split(';')[0];
+      const ftResult = contentType.endsWith('xml') ? 'image/svg+xml' : contentType;
       avatar = avatarResponse
         ? `<img src="data:${ftResult};base64, ${(avatarResponse.data as Buffer).toString('base64')}" />`
         : '';

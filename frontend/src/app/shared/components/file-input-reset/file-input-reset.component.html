@@ -2,9 +2,9 @@
   <input #customFileInput class="native-file-input" type="file" id="file-input" accept="{{ fileType }}" />
 
   <div class="custom-upload-file-input">
+    @if (!file) {
     <button
       mat-raised-button
-      *ngIf="!file"
       class="custom-upload-file-input-label"
       type="button"
       (click)="customFileInput.click()"
@@ -13,14 +13,15 @@
     >
       {{ buttonText }}
     </button>
-
-    <div *ngIf="!!file" class="selected-file-name">
+    } @if (!!file) {
+    <div class="selected-file-name">
       {{ file.name }}
     </div>
-
-    <button *ngIf="!!file" mat-icon-button (click)="onFileReset()" class="close-button">
+    } @if (!!file) {
+    <button mat-icon-button (click)="onFileReset()" class="close-button">
       <i class="fa fa-times delete-btn" aria-hidden="true"></i>
     </button>
+    }
     <div class="error-message">
       <ng-content></ng-content>
     </div>

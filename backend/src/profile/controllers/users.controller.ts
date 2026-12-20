@@ -1,11 +1,11 @@
 import { Body, Controller, Delete, Get, NotFoundException, Param, Post } from '@nestjs/common';
-import { ApiBearerAuth, ApiUseTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CustomMapper } from '../../shared/services/custom-mapper.service';
 import { UserDto } from '../dto/user.dto';
 import { UsersService } from '../services/users.service';
 
 @ApiBearerAuth()
-@ApiUseTags('Users')
+@ApiTags('Users')
 @Controller('users')
 export class UsersController {
   constructor(private userService: UsersService, private mapper: CustomMapper) {}

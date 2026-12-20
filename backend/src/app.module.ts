@@ -23,11 +23,7 @@ const url = `${config.DATABASE_URL}`;
     DictionaryModule,
     SettingsModule,
     WebPushModule,
-    MongooseModule.forRoot(url, {
-      useNewUrlParser: true,
-      useCreateIndex: true,
-      useFindAndModify: false
-    }),
+    MongooseModule.forRoot(url),
     SkillsModule
   ],
   providers: [{ provide: Config, useValue: config }]

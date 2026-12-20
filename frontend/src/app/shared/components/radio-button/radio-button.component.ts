@@ -5,7 +5,8 @@ import { ToggleButtonDataModel } from '../radio-button-group/radio-button-group.
   selector: 'app-radio-button',
   templateUrl: './radio-button.component.html',
   styleUrls: ['./radio-button.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class RadioButtonComponent {
   @Input()

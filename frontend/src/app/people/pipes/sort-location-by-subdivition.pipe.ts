@@ -5,6 +5,7 @@ import { LocationUserModel } from '../models/location-user.model';
 
 @Pipe({
   name: 'sortLocationBySubdivision',
+  standalone: false,
 })
 export class SortLocationBySubdivisionPipe implements PipeTransform {
   transform(location: Set<string>, locationUser: LocationUserModel[], currentSubdivision: string): Set<string> {

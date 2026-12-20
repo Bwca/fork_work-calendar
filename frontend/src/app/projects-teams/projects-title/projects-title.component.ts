@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
-import * as moment from 'moment';
+import moment from 'moment';
 
 import { ToggleButtonDataModel } from '../../shared/components/radio-button-group/radio-button-group.model';
 import { ProjectDataModel } from '../models/project-data.model';
@@ -10,6 +10,7 @@ import { ProjectDataModel } from '../models/project-data.model';
   templateUrl: './projects-title.component.html',
   styleUrls: ['./projects-title.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ProjectsTitleComponent {
   @Input()

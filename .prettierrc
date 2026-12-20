@@ -9,5 +9,6 @@
   "insertPragma": false,
   "proseWrap": "preserve",
   "htmlWhitespaceSensitivity": "ignore",
-  "endOfLine": "lf"
+  "endOfLine": "lf",
+  "trailingComma": "es5"
 }

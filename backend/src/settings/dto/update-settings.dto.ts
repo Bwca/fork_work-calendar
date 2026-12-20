@@ -1,12 +1,12 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose } from 'class-transformer';
 
 export class UpdateSettingsDto {
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   logoName: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   title: string;
 }

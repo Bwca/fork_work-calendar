@@ -1,18 +1,18 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class SendMailRequestModel {
-  @ApiModelProperty()
+  @ApiProperty()
   address: string[];
-  @ApiModelProperty()
+  @ApiProperty()
   author: string;
-  @ApiModelProperty()
+  @ApiProperty()
   date: string;
-  @ApiModelProperty()
+  @ApiProperty()
   user: string;
-  @ApiModelProperty()
+  @ApiProperty()
   status: string;
-  @ApiModelProperty()
+  @ApiProperty()
   comment: string;
-  @ApiModelProperty()
+  @ApiProperty()
   dateEnd: string;
 }

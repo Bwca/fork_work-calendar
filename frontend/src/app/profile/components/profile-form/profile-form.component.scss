@@ -1,4 +1,4 @@
-@import 'src/app/shared/styles/scroll';
+@use 'src/app/shared/styles/scroll';
 
 button {
   margin-right: 10px;
@@ -24,7 +24,7 @@ button {
   margin-bottom: 15px;
 }
 
-.mat-form-field {
+.mat-mdc-form-field {
   width: 100%;
 }
 
@@ -50,7 +50,7 @@ button {
     cursor: pointer;
   }
 
-  .mat-input-element:disabled {
+  .mat-mdc-input-element:disabled {
     color: #011842 !important;
   }
 }
@@ -58,7 +58,7 @@ button {
   color: rgb(148, 148, 148);
 }
 
-::ng-deep .mat-tab-body {
+::ng-deep .mat-mdc-tab-body {
   padding: 20px 10px;
 }
 

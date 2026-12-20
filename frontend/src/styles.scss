@@ -1,5 +1,4 @@
-@import '~@angular/material/prebuilt-themes/indigo-pink.css';
-@import 'app/shared/styles/snackbar';
+@use 'app/shared/styles/snackbar';
 
 :root {
   --colorActiveField: rgb(48, 155, 230);
@@ -44,17 +43,12 @@ button.calendar:active {
 // с проверкой пример: [ngClass]="{'active-field': filtersForm.controls['name'].value}"
 .active-field {
   color: var(--colorActiveField);
-
-  .mat-select-value-text {
+  .mat-mdc-select-value-text {
     color: var(--colorActiveField);
   }
-
-  .mat-form-field-underline {
-    background-color: var(--colorActiveField);
-  }
-
-  &.mat-focused .mat-form-field-ripple {
-    background-color: var(--colorActiveField);
+  .mdc-line-ripple::before,
+  .mdc-line-ripple::after {
+    border-bottom-color: var(--colorActiveField);
   }
 }
 //если нужно подкрасить и кнопку очистки поля, добавьте иконке класс ниже:
@@ -86,4 +80,24 @@ button.calendar:active {
 
 .thirdSeptember {
   transform: rotate3d(1, 1, 1, 360deg);
+}
+
+/* Page-level loading spinner (replaces the former spring spinner). */
+.mat-mdc-progress-spinner.page-spinner {
+  margin: 40px auto;
+
+  circle {
+    stroke: #90caf9;
+  }
+}
+
+/* Bootstrap 5 dropped .form-group; keep the spacing the templates rely on. */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+/* Dialogs written for the pre-MDC container relied on its 24px padding.
+   Restore it for dialogs that don't use mat-dialog-content/actions. */
+.mat-mdc-dialog-surface:not(:has(.mat-mdc-dialog-content, .mat-mdc-dialog-actions)) {
+  padding: 24px;
 }

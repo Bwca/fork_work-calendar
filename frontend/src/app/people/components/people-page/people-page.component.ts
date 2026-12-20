@@ -1,8 +1,8 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import * as moment from 'moment';
+import moment from 'moment';
 import { forkJoin, Subject } from 'rxjs';
 import { map, takeUntil, tap } from 'rxjs/operators';
 import { DictionaryApiService } from '../../../core/services/dictionary-api.service';
@@ -22,6 +22,8 @@ import { LocationUserModel } from '../../models/location-user.model';
   selector: 'app-people-page',
   templateUrl: './people-page.component.html',
   styleUrls: ['./people-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PeoplePageComponent implements OnInit, OnDestroy {
   public isMobileVersion: boolean;
@@ -31,14 +33,14 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
   /** уникальные города пользователей */
   public location: Set<string> = new Set();
 
-  public filtersForm: FormGroup;
+  public filtersForm: UntypedFormGroup;
 
   public locationUser: LocationUserModel[];
   public projectsData: ProjectDataModel[];
   public subdivisionData: ToggleButtonDataModel[];
   public loadInProgress: boolean;
 
-  private unsubscriber$ = new Subject();
+  private unsubscriber$ = new Subject<void>();
 
   /** всего человек */
   public totalUsers: number;
@@ -47,7 +49,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
   public allSubdivisions: string[];
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private dictionaryApi: DictionaryApiService,
     private employeeApiService: EmployeeApiService,
     private breakpointObserver: BreakpointObserver,

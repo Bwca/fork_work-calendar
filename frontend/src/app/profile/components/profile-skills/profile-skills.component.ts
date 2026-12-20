@@ -1,8 +1,8 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 
-import { InputFile } from 'ngx-input-file';
+import { InputFile } from '../../../shared/models/input-file.model';
 import { BehaviorSubject, from, Observable, Subscription } from 'rxjs';
 import { filter, first, map, switchMap, tap } from 'rxjs/operators';
 import { EmployeeApiService } from 'src/app/core/services/employee-api.service';
@@ -19,6 +19,8 @@ import { SnackbarService } from '../../../shared/services/snackbar.service';
   selector: 'app-profile-skills',
   templateUrl: './profile-skills.component.html',
   styleUrls: ['./profile-skills.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class ProfileSkillsComponent implements OnInit {
   public profileSkillsDisplayedColumns: string[] = ['icon', 'name', 'delete'];

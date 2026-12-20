@@ -1,18 +1,26 @@
 <table>
   <tr class="table-header">
     <th class="name">Название проекта</th>
-    <th *ngFor="let date of projectsMaxPeriod" class="date">
-      <i class="fa fa-minus fa-icon" (click)="deleteMonth(date)" *ngIf="isAdmin"></i>
+    @for (date of projectsMaxPeriod; track date) {
+    <th class="date">
+      @if (isAdmin) {
+      <i class="fa fa-minus fa-icon" (click)="deleteMonth(date)"></i>
+      }
       {{ date.format('MM YYYY') }}
     </th>
+    }
   </tr>
 
-  <tr *ngFor="let project of projects">
+  @for (project of projects; track project) {
+  <tr>
     <td class="name">
       {{ project.project_name }}
-      <i class="fa fa-minus-square fa-icon" (click)="deleteProject(project)" *ngIf="isAdmin"></i>
+      @if (isAdmin) {
+      <i class="fa fa-minus-square fa-icon" (click)="deleteProject(project)"></i>
+      }
     </td>
-    <td *ngFor="let date of projectsMaxPeriod">
+    @for (date of projectsMaxPeriod; track date) {
+    <td>
       <input
         #el
         type="text"
@@ -21,5 +29,7 @@
         (blur)="onUpdateValue(project, date, el.value)"
       />
     </td>
+    }
   </tr>
+  }
 </table>

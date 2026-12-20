@@ -2,16 +2,15 @@
 
 <div class="user-link">
   <div class="avatar">
-    <ngx-avatar
-      *ngIf="(settings$ | async)?.FEATURE_AVATAR_SOURCE === 'CONFLUENCE'; else noAvatar"
+    @if ((settings$ | async)?.FEATURE_AVATAR_SOURCE === 'CONFLUENCE') {
+    <app-avatar
       [src]="selectedUser | avatarSource"
       size="28"
       value="{{ selectedUser.username | usernamePipe }}"
-    ></ngx-avatar>
-
-    <ng-template #noAvatar>
-      <ngx-avatar size="28" value="{{ selectedUser.username | usernamePipe }}"></ngx-avatar>
-    </ng-template>
+    ></app-avatar>
+    } @else {
+    <app-avatar size="28" value="{{ selectedUser.username | usernamePipe }}"></app-avatar>
+    }
   </div>
 
   <a [routerLink]="['/profile', selectedUser.mailNickname]">

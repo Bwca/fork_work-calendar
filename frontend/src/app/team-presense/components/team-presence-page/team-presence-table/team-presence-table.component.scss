@@ -1,5 +1,5 @@
-@import 'src/app/shared/styles/color';
-@import 'src/app/shared/styles/scroll';
+@use 'src/app/shared/styles/color';
+@use 'src/app/shared/styles/scroll';
 
 @function getGridColumnsByDaysInMonth($days) {
   @return 250px repeat($days, minmax(25px, 1fr));

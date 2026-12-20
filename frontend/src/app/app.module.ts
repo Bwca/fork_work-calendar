@@ -1,6 +1,6 @@
 import { LayoutModule } from '@angular/cdk/layout';
 import { CommonModule, registerLocaleData } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import localeRu from '@angular/common/locales/ru';
 import { APP_INITIALIZER, LOCALE_ID, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -9,8 +9,9 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
 import { ServiceWorkerModule } from '@angular/service-worker';
-import * as moment from 'moment';
-import { InputFileModule } from 'ngx-input-file';
+import moment from 'moment';
+// esbuild bundles only imported locales; webpack used to include all of them.
+import 'moment/locale/ru';
 import { environment } from '../environments/environment';
 import { AppComponent } from './app.component';
 import { CoreModule } from './core/core.module';
@@ -36,9 +37,10 @@ export function onInit(appLoadService: AppLoadService) {
 
 @NgModule({
   declarations: [AppComponent],
+  exports: [],
+  bootstrap: [AppComponent],
   imports: [
     BrowserModule,
-    HttpClientModule,
     LoginModule,
     CoreModule,
     PresenseModule,
@@ -52,15 +54,13 @@ export function onInit(appLoadService: AppLoadService) {
     LayoutModule,
     ReactiveFormsModule,
     SharedModule,
-    InputFileModule.forRoot({}),
     RouterModule,
     ServiceWorkerModule.register('ngsw-worker.js', {
       enabled: environment.production,
-      registrationStrategy: 'registerImmediately'
+      registrationStrategy: 'registerImmediately',
     }),
-    PeopleModule
+    PeopleModule,
   ],
-  exports: [],
   providers: [
     { provide: MAT_DATE_LOCALE, useValue: 'ru-RU' },
     { provide: LOCALE_ID, useValue: 'ru-RU' },
@@ -68,8 +68,8 @@ export function onInit(appLoadService: AppLoadService) {
     AppLoadService,
     AuthInterceptorProvider,
     { provide: APP_INITIALIZER, useFactory: onInit, deps: [AppLoadService], multi: true },
-    { provide: DateAdapter, useClass: CustomDateAdapter }
+    { provide: DateAdapter, useClass: CustomDateAdapter },
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
   ],
-  bootstrap: [AppComponent]
 })
 export class AppModule {}

@@ -1,0 +1,13 @@
+<div
+  class="avatar-circle"
+  [style.width.px]="sizePx"
+  [style.height.px]="sizePx"
+  [style.font-size.px]="sizePx / 3"
+  [style.background-color]="src && !imageFailed ? 'transparent' : background"
+>
+  @if (src && !imageFailed) {
+  <img [src]="src" alt="" (error)="onImageError()" />
+  } @else {
+  {{ value }}
+  }
+</div>

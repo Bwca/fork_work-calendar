@@ -1,8 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Params } from '@angular/router';
 
-import * as moment from 'moment';
+import moment from 'moment';
 import { BehaviorSubject } from 'rxjs';
 
 import { radioButtonGroupCommonColor } from '../../const/subdivision-colors.const';
@@ -18,13 +18,15 @@ export interface ProjectTeamsFilterModel {
   selector: 'app-project-teams-filter',
   templateUrl: './project-teams-filter.component.html',
   styleUrls: ['./project-teams-filter.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class ProjectTeamsFilterComponent {
   @Input()
   isMobileVersion: boolean;
 
   @Input()
-  filtersForm: FormGroup;
+  filtersForm: UntypedFormGroup;
 
   @Input()
   subdivision: ToggleButtonDataModel[];

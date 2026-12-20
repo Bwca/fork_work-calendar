@@ -10,8 +10,9 @@ export class AuthMiddleware implements NestMiddleware {
   async use(req: Request, res: Response, next: () => void) {
     const urls: string[] = JSON.parse(this.config.UNAUTH_URLS);
 
+    const path = req.originalUrl.split('?')[0];
     const isUnauthUrl =
-      urls.includes(req.baseUrl) || urls.some(u => u.includes('/**') && req.baseUrl.includes(u.replace('/**', '')));
+      urls.includes(path) || urls.some((u) => u.includes('/**') && path.includes(u.replace('/**', '')));
 
     if (isUnauthUrl) {
       next();

@@ -4,7 +4,7 @@ import { FollowEntity } from '../../entity/entities/follow.entity.model';
 import { TokenService } from '../../work-calendar/services/token.service';
 import { FollowService } from '../services/follow.service';
 import { AdminActionGuard } from './admin-action.guard';
-import { UserEntity } from 'src/entity/entities/user.entity';
+import { UserEntity } from '../../entity/entities/user.entity';
 
 /** Guard для контроля запроса удаления Задачи */
 @Injectable()
@@ -17,7 +17,7 @@ export class FollowDeleteGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request: Request = context.switchToHttp().getRequest();
-    const followId: string = request.params.id;
+    const followId: string = request.params.id as string;
 
     if (!followId) {
       return false;

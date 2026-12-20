@@ -3,19 +3,16 @@
     <input matInput placeholder="фамилия, имя" autocomplete="off" formControlName="username" />
   </mat-form-field>
 
+  @if (profileForm.value.email || isEdit) {
   <mat-form-field
     class="form-group"
     [class.other-disabled-color]="!isEdit"
     (click)="linkToCommunication(communicationTypesEnum.mail)"
-    *ngIf="profileForm.value.email || isEdit"
   >
     <input placeholder="email" [class.clickable-field]="!isEdit" matInput autocomplete="off" formControlName="email" />
   </mat-form-field>
-
-  <mat-form-field
-    class="form-group control control-date"
-    *ngIf="isAdmin || !birthdayWithHideYear; else birthdayWithHideYearBlock"
-  >
+  } @if (isAdmin || !birthdayWithHideYear) {
+  <mat-form-field class="form-group control control-date">
     <input
       placeholder="день рождения"
       matInput
@@ -26,36 +23,37 @@
     <mat-datepicker-toggle matSuffix [for]="birthday"></mat-datepicker-toggle>
     <mat-datepicker #birthday></mat-datepicker>
   </mat-form-field>
-
-  <ng-template #birthdayWithHideYearBlock>
-    <mat-form-field class="form-group">
-      <input
-        placeholder="день рождения"
-        [class.clickable-field]="!isEdit"
-        matInput
-        autocomplete="off"
-        [value]="birthdayWithHideYear"
-        [disabled]="true"
-      />
-    </mat-form-field>
-  </ng-template>
-
-  <mat-checkbox class="form-group checkbox" color="primary" formControlName="birthdayHideYear" *ngIf="isEdit">
+  } @else {
+  <mat-form-field class="form-group">
+    <input
+      placeholder="день рождения"
+      [class.clickable-field]="!isEdit"
+      matInput
+      autocomplete="off"
+      [value]="birthdayWithHideYear"
+      [disabled]="true"
+    />
+  </mat-form-field>
+  } @if (isEdit) {
+  <mat-checkbox class="form-group checkbox" color="primary" formControlName="birthdayHideYear">
     скрыть год рождения
   </mat-checkbox>
+  }
 
   <mat-form-field class="form-group">
     <mat-select placeholder="позиция" formControlName="jobPosition">
-      <mat-option *ngFor="let jobPosition of jobPositions" [value]="jobPosition">
+      @for (jobPosition of jobPositions; track jobPosition) {
+      <mat-option [value]="jobPosition">
         {{ jobPosition?.name }}
       </mat-option>
+      }
     </mat-select>
   </mat-form-field>
 
+  @if (profileForm.value.telNumber || isEdit) {
   <mat-form-field
     class="form-group other-disabled-color"
     (click)="linkToCommunication(communicationTypesEnum.telephone)"
-    *ngIf="profileForm.value.telNumber || isEdit"
   >
     <input
       placeholder="телефон"
@@ -65,11 +63,10 @@
       formControlName="telNumber"
     />
   </mat-form-field>
-
+  } @if (profileForm.value.mattermost || isEdit) {
   <mat-form-field
     class="form-group other-disabled-color"
     (click)="linkToCommunication(communicationTypesEnum.mattermost)"
-    *ngIf="profileForm.value.mattermost || isEdit"
   >
     <input
       placeholder="mattermost"
@@ -79,40 +76,43 @@
       formControlName="mattermost"
     />
   </mat-form-field>
+  }
 
   <mat-form-field class="form-group">
     <input placeholder="город" matInput autocomplete="off" formControlName="location" />
   </mat-form-field>
 
-  <mat-form-field
-    class="form-group other-disabled-color"
-    (click)="linkToCommunication(communicationTypesEnum.skype)"
-    *ngIf="profileForm.value.skype || isEdit"
-  >
+  @if (profileForm.value.skype || isEdit) {
+  <mat-form-field class="form-group other-disabled-color" (click)="linkToCommunication(communicationTypesEnum.skype)">
     <input placeholder="skype" matInput [class.clickable-field]="!isEdit" autocomplete="off" formControlName="skype" />
   </mat-form-field>
+  }
 
   <mat-form-field class="form-group">
     <mat-select placeholder="подразделение" formControlName="subdivision">
-      <mat-option *ngFor="let subdivision of subdivisions" [value]="subdivision">
+      @for (subdivision of subdivisions; track subdivision) {
+      <mat-option [value]="subdivision">
         {{ subdivision?.name }}
       </mat-option>
+      }
     </mat-select>
   </mat-form-field>
 
   <mat-form-field class="form-group">
     <mat-select placeholder="прикреплён к офису" formControlName="projectOffice">
-      <mat-option *ngFor="let projectOffice of projectOffices" [value]="projectOffice">
+      @for (projectOffice of projectOffices; track projectOffice) {
+      <mat-option [value]="projectOffice">
         {{ projectOffice?.name }}
       </mat-option>
+      }
     </mat-select>
   </mat-form-field>
 
+  @if (profileForm.value.telegram || isEdit) {
   <mat-form-field
     class="form-group"
     [class.other-disabled-color]="!isEdit"
     (click)="linkToCommunication(communicationTypesEnum.telegram)"
-    *ngIf="profileForm.value.telegram || isEdit"
   >
     <input
       placeholder="telegram"
@@ -122,6 +122,7 @@
       formControlName="telegram"
     />
   </mat-form-field>
+  }
 
   <mat-form-field class="form-group control control-date">
     <input
@@ -135,7 +136,8 @@
     <mat-datepicker #pickerCreate></mat-datepicker>
   </mat-form-field>
 
-  <mat-form-field *ngIf="isAdmin || profileForm.get('terminationDate').value" class="form-group control control-date">
+  @if (isAdmin || profileForm.get('terminationDate').value) {
+  <mat-form-field class="form-group control control-date">
     <input
       placeholder="дата увольнения"
       matInput
@@ -146,35 +148,27 @@
     <mat-datepicker-toggle matSuffix [for]="pickerTerminate"></mat-datepicker-toggle>
     <mat-datepicker #pickerTerminate></mat-datepicker>
   </mat-form-field>
-
-  <mat-checkbox *ngIf="isAdmin" class="form-group checkbox" color="primary" formControlName="isAdmin">
-    админ
-  </mat-checkbox>
-
-  <mat-checkbox
-    class="form-group checkbox"
-    color="primary"
-    formControlName="remoteWork"
-    *ngIf="profileForm.value.remoteWork || (isAdmin && isEdit)"
-  >
-    удаленная работа
-  </mat-checkbox>
+  } @if (isAdmin) {
+  <mat-checkbox class="form-group checkbox" color="primary" formControlName="isAdmin">админ</mat-checkbox>
+  } @if (profileForm.value.remoteWork || (isAdmin && isEdit)) {
+  <mat-checkbox class="form-group checkbox" color="primary" formControlName="remoteWork">удаленная работа</mat-checkbox>
+  }
 
   <div class="form-footer">
-    <button type="submit" mat-raised-button color="primary" *ngIf="!isEdit && canEdit" (click)="editStart()">
-      Редактировать
-    </button>
-
+    @if (!isEdit && canEdit) {
+    <button type="submit" mat-raised-button color="primary" (click)="editStart()">Редактировать</button>
+    } @if (isEdit) {
     <button
       type="submit"
       mat-raised-button
       color="primary"
-      *ngIf="isEdit"
       [disabled]="profileForm.invalid"
       (click)="onUpdateProfile()"
     >
       Сохранить
     </button>
-    <button mat-raised-button *ngIf="isEdit" (click)="cancelEdit()">Отмена</button>
+    } @if (isEdit) {
+    <button mat-raised-button (click)="cancelEdit()">Отмена</button>
+    }
   </div>
 </div>

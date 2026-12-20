@@ -13,10 +13,11 @@
   />
 </mat-form-field>
 
-<div class="dropdown" *ngIf="showDropdown && filteredEmployees?.length">
+@if (showDropdown && filteredEmployees?.length) {
+<div class="dropdown">
+  @for (employee of filteredEmployees; track employee; let id = $index) {
   <a
     class="employee-item"
-    *ngFor="let employee of filteredEmployees; let id = index"
     activeIndex="id"
     [routerLink]="['presence', employee.mailNickname]"
     [ngClass]="{ focus: activeIndex === id }"
@@ -24,4 +25,6 @@
   >
     {{ employee.username }}
   </a>
+  }
 </div>
+}

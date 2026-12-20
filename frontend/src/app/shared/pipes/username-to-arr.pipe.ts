@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'usernameToArr',
+  standalone: false,
 })
 export class UsernameToArrPipe implements PipeTransform {
   transform(value: string, withPatronymic = false): string[] {

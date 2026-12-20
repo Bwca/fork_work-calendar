@@ -1,48 +1,48 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose } from 'class-transformer';
 
 export class SettingsDto {
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   FEATURE_AUTH_TYPE: 'PASSWORD' | 'LDAP';
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   FEATURE_AVATAR_SOURCE: 'NO' | 'CONFLUENCE';
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   FEATURE_FILE_STORAGE: 'NO' | 'YES';
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   MAIL_POSTFIX: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   PRINT_COMPANY_NAME: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   PRINT_HEAD_MANAGER_NAME: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   PRINT_HEAD_MANAGER_POSITION: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   FEATURE_WEB_PUSH: 'NO' | 'YES';
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   PUSH_PUBLIC_KEY: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   LOGO_NAME: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   TITLE: string;
 }

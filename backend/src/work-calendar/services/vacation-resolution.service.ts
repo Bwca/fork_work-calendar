@@ -1,5 +1,5 @@
 import { Injectable, NotAcceptableException, NotFoundException } from '@nestjs/common';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 import { Config } from '../../config/config';
 import { AttachmentEntity, TaskEntity } from '../../entity/entities/task.entity';
 import { FileStorageService } from '../../file-storage/services/file-storage.service';
@@ -46,7 +46,7 @@ export class VacationResolutionService {
       return null;
     }
 
-    const fileName = uuidv4();
+    const fileName = randomUUID();
 
     try {
       await this.fileStorage.putObject(`${this.resolutionsFolderName}${fileName}`, file.buffer);

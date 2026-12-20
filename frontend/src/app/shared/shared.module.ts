@@ -4,13 +4,13 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { SpringSpinnerModule } from 'angular-epic-spinners';
-import { AvatarModule } from 'ngx-avatar';
 
 import { MaterialModule } from '../material.module';
+import { AvatarComponent } from './components/avatar/avatar.component';
 import { AgendaComponent } from './components/agenda/agenda.component';
 import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dialog.component';
 import { DropdownComponent } from './components/dropdown/dropdown.component';
+import { FileInputComponent } from './components/file-input/file-input.component';
 import { FileInputResetComponent } from './components/file-input-reset/file-input-reset.component';
 import { MonthSelectorComponent } from './components/month-selector/month-selector.component';
 import { ProjectTeamsFilterComponent } from './components/project-teams-filter/project-teams-filter.component';
@@ -22,19 +22,12 @@ import { ClickOutsideDirective } from './directives/click-outside.directive';
 import { pipes } from './pipes';
 import { DeleteConfrimPopupComponent } from './pop-up/delete-confirm-pop-up/delete-confrim-popup.component';
 
-const modules = [
-  CommonModule,
-  MaterialModule,
-  FormsModule,
-  ReactiveFormsModule,
-  AvatarModule,
-  NgbModule,
-  RouterModule,
-  SpringSpinnerModule,
-];
+const modules = [CommonModule, MaterialModule, FormsModule, ReactiveFormsModule, NgbModule, RouterModule];
 
 const components = [
   AgendaComponent,
+  AvatarComponent,
+  FileInputComponent,
   FileInputResetComponent,
   MonthSelectorComponent,
   RadioButtonComponent,
@@ -54,7 +47,6 @@ const privateComponents = [ConfirmDialogComponent];
 @NgModule({
   declarations: [...pipes, ...components, ...privateComponents, ...directives],
   imports: [...modules],
-  entryComponents: [...privateComponents],
   exports: [...pipes, ...modules, ...components],
 })
 export class SharedModule {}

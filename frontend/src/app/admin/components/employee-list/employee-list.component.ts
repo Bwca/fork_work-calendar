@@ -1,9 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute } from '@angular/router';
-import * as moment from 'moment';
+import moment from 'moment';
 import { Observable, Subscription } from 'rxjs';
 import { filter, first, switchMap } from 'rxjs/operators';
 import { EmployeeApiService } from 'src/app/core/services/employee-api.service';
@@ -19,11 +19,13 @@ import { EmployeeAddComponent } from './employee-add/employee-add.component';
   selector: 'app-employee-list',
   templateUrl: './employee-list.component.html',
   styleUrls: ['./employee-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class EmployeeListComponent implements OnInit, OnDestroy {
   public employees: Employee[];
   public projects$: Observable<DictionaryModel[]>;
-  public filter: FormControl;
+  public filter: UntypedFormControl;
   public displayedColumns: string[];
   public login: string;
 
@@ -63,7 +65,7 @@ export class EmployeeListComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.filter = new FormControl();
+    this.filter = new UntypedFormControl();
     this.ar.queryParams.subscribe((res) => this.filter.setValue(res.project));
     this.projects$ = this.dictionaryApi.getAll('project');
     this.employeeApi.loadAllEmployees().subscribe((res) => (this.employees = res));

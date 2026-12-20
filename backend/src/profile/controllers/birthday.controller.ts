@@ -1,12 +1,12 @@
 import { Controller, Get, Header, Logger, NotFoundException, Param, Res } from '@nestjs/common';
-import { ApiBearerAuth, ApiUseTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CustomMapper } from '../../shared/services/custom-mapper.service';
 import { UserBirthdayDto } from '../dto/user-birthday.dto';
 import { BirthdayImgService } from '../services/birthday/birthday-img.service';
 import { BirthdayService } from '../services/birthday/birthday.service';
 
 @ApiBearerAuth()
-@ApiUseTags('Birthday')
+@ApiTags('Birthday')
 @Controller('birthday')
 export class BirthdayController {
   private readonly logger = new Logger('BirthdayController');

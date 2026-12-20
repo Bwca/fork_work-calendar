@@ -13,7 +13,7 @@ export class CustomDateAdapter extends NativeDateAdapter {
     }
   }
 
-  format(date: Date, displayFormat: Object) {
+  format(date: Date, displayFormat: object) {
     return ('0' + date.getDate()).slice(-2) + '.' + ('0' + (date.getMonth() + 1)).slice(-2) + '.' + date.getFullYear();
   }
 }

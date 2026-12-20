@@ -1,5 +1,7 @@
-import { HttpService, Injectable } from '@nestjs/common';
+import { HttpService } from '@nestjs/axios';
+import { Injectable } from '@nestjs/common';
 import { AxiosResponse } from 'axios';
+import { firstValueFrom } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { Config } from '../../../config/config';
 import { AvatarsService } from './avatars.service';
@@ -16,8 +18,9 @@ export class ConfluenceAvatarService extends AvatarsService {
       password: this.config.CONFLUENCE_PASSWORD
     };
 
-    return this.http
-      .get(`${this.config.CONFLUENCE_BASE_URL}/rest/api/user?username=${login}`, {
+    return firstValueFrom(
+      this.http
+      .get<{ profilePicture: { path: string } }>(`${this.config.CONFLUENCE_BASE_URL}/rest/api/user?username=${login}`, {
         auth: authData
       })
       .pipe(
@@ -29,6 +32,6 @@ export class ConfluenceAvatarService extends AvatarsService {
           });
         })
       )
-      .toPromise();
+    );
   }
 }

@@ -26,17 +26,19 @@
 
   <mat-form-field class="control">
     <mat-select placeholder="вид" formControlName="type">
-      <mat-option *ngFor="let item of options" [value]="item">
+      @for (item of options; track item) {
+      <mat-option [value]="item">
         {{ item?.title }}
       </mat-option>
+      }
     </mat-select>
   </mat-form-field>
 
   <mat-form-field class="control comment">
     <textarea class="comment-textarea" matInput formControlName="comment" placeholder="Комментарий"></textarea>
+    @if (form.controls['comment'].value) {
     <button
       mat-button
-      *ngIf="form.controls['comment'].value"
       mat-icon-button
       class="clear-button"
       aria-label="Clear"
@@ -44,6 +46,7 @@
     >
       <i class="fa fa-times icon-btn"></i>
     </button>
+    }
   </mat-form-field>
 
   <button mat-raised-button class="control submit-button" color="primary" [disabled]="form.invalid" (click)="addTask()">

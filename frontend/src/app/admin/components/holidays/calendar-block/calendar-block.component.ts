@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 interface DateCalendar {
   year: string;
@@ -17,13 +17,15 @@ export enum NamesOfMonth {
   'Сентябрь',
   'Октябрь',
   'Ноябрь',
-  'Декабрь'
+  'Декабрь',
 }
 
 @Component({
   selector: 'app-calendar-block',
   templateUrl: './calendar-block.component.html',
-  styleUrls: ['./calendar-block.component.scss']
+  styleUrls: ['./calendar-block.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class CalendarBlockComponent implements OnInit {
   @Input()

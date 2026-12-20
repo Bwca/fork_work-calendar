@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Moment } from 'moment';
 import { Observable } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -9,7 +9,9 @@ import { SettingsModel } from '../../../shared/models/settings.model';
 @Component({
   selector: 'app-current-day',
   templateUrl: './current-day.component.html',
-  styleUrls: ['./current-day.component.scss']
+  styleUrls: ['./current-day.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class CurrentDayComponent implements OnInit {
   currentDate$: Observable<Moment>;
@@ -22,6 +24,6 @@ export class CurrentDayComponent implements OnInit {
 
   ngOnInit() {
     this.currentDate$ = this.contextStoreService.getCurrentDate$();
-    this.settings$ = this.contextStoreService.settings$.pipe(filter(s => !!s));
+    this.settings$ = this.contextStoreService.settings$.pipe(filter((s) => !!s));
   }
 }

@@ -5,10 +5,13 @@
       <div class="counter">{{ following?.length }}</div>
     </div>
 
-    <div *ngIf="following?.length; else emptyFollow">
-      <div *ngFor="let user of following" class="follow-item">
+    @if (following?.length) {
+    <div>
+      @for (user of following; track user) {
+      <div class="follow-item">
         <a [routerLink]="['/profile', user.mailNickname]" [queryParams]="{ tab: 0 }">{{ user?.username }}</a>
-        <div *ngIf="userCanEdit()">
+        @if (userCanEdit()) {
+        <div>
           <i
             class="fa fa-eye icon-btn"
             [ngClass]="{ 'active-eye': isAddedUser(user) }"
@@ -25,39 +28,44 @@
             aria-hidden="true"
           ></i>
         </div>
+        }
       </div>
+      }
     </div>
-
-    <div class="add-subscriptions" *ngIf="userCanEdit()">
+    } @else { Нет подписок. } @if (userCanEdit()) {
+    <div class="add-subscriptions">
       <mat-form-field class="form-inline">
         <mat-select [formControl]="followingForm" [placeholder]="'Добавить подписку'">
           <mat-option>Сбросить</mat-option>
-          <mat-option
-            *ngFor="let user of users$ | async | followUsersFilter: following:removedFromMe"
-            [value]="user._id"
-          >
+          @for (user of users$ | async | followUsersFilter: following:removedFromMe; track user) {
+          <mat-option [value]="user._id">
             {{ user?.username }}
           </mat-option>
+          }
         </mat-select>
       </mat-form-field>
       <button [disabled]="!followingForm.value" mat-mini-fab color="primary" (click)="addFollowingByForm()">
         <i class="fa fa-plus" aria-hidden="true"></i>
       </button>
     </div>
+    }
 
     <div class="title">
       Никогда не получать уведомления от:
       <div class="counter">{{ removedFromMe?.length }}</div>
     </div>
 
-    <div *ngIf="removedFromMe?.length; else emptyBlackList">
-      <div *ngFor="let user of removedFromMe" class="follow-item">
+    @if (removedFromMe?.length) {
+    <div>
+      @for (user of removedFromMe; track user) {
+      <div class="follow-item">
         {{ user?.followingId?.username }}
-        <div *ngIf="userCanEdit()">
+        @if (userCanEdit()) {
+        <div>
           <i
             class="fa fa-eye icon-btn"
             title="Получать уведомления постоянно"
-            (click)="toggleFollow(user?.followingId)"
+            (click)="toggleFollow($safeNavigationMigration(user?.followingId))"
             aria-hidden="true"
           ></i>
           <i
@@ -67,8 +75,11 @@
             aria-hidden="true"
           ></i>
         </div>
+        }
       </div>
+      }
     </div>
+    } @else { Нет заблокированных подписок. }
   </div>
 
   <div class="subscription">
@@ -76,23 +87,28 @@
       Подписаны на меня:
       <div class="counter">{{ followers?.length }}</div>
     </div>
-    <div *ngIf="followers?.length; else emptyFollow">
-      <div *ngFor="let user of followers" class="follow-item">
+    @if (followers?.length) {
+    <div>
+      @for (user of followers; track user) {
+      <div class="follow-item">
         <a [routerLink]="['/profile', user.mailNickname]" [queryParams]="{ tab: 0 }">{{ user?.username }}</a>
       </div>
+      }
     </div>
+    } @else { Нет подписок. }
 
     <div class="title">
       От вас не приходят уведомления к:
       <div class="counter">{{ IRemovedFrom?.length }}</div>
     </div>
-    <div *ngIf="IRemovedFrom?.length; else emptyBlackList">
-      <div *ngFor="let user of IRemovedFrom" class="follow-item">
+    @if (IRemovedFrom?.length) {
+    <div>
+      @for (user of IRemovedFrom; track user) {
+      <div class="follow-item">
         {{ user?.followerId?.username }}
       </div>
+      }
     </div>
+    } @else { Нет заблокированных подписок. }
   </div>
-
-  <ng-template #emptyFollow>Нет подписок.</ng-template>
-  <ng-template #emptyBlackList>Нет заблокированных подписок.</ng-template>
 </div>

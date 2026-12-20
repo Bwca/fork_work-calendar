@@ -1,17 +1,17 @@
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose } from 'class-transformer';
 import { UserDto } from '../../profile/dto/user.dto';
 
 export class LoginDto {
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   refreshToken: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   accessToken: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   user: UserDto;
 }

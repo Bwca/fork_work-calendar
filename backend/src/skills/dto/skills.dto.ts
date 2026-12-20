@@ -1,23 +1,23 @@
 import { UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiModelProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Transform } from 'class-transformer';
 
 export class SkillsDto {
   @Expose()
-  @Transform((val, src) => src.id)
-  @ApiModelProperty()
+  @Transform(({ obj: src }) => src.id)
+  @ApiProperty()
   _id: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   logoName: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   name: string;
 
   @Expose()
-  @ApiModelProperty()
+  @ApiProperty()
   hint: string;
 }

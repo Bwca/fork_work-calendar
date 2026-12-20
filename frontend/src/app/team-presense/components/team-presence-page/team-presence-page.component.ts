@@ -1,7 +1,7 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import * as moment from 'moment';
+import moment from 'moment';
 import { BehaviorSubject, combineLatest, forkJoin, Observable, Subscription } from 'rxjs';
 import { distinctUntilChanged, filter, first, map, share, switchMap, tap } from 'rxjs/operators';
 import { EmployeeApiService } from 'src/app/core/services/employee-api.service';
@@ -18,6 +18,8 @@ import { PresenceModel } from '../../../shared/models/presence.page.model';
   selector: 'app-team-presence',
   templateUrl: './team-presence-page.component.html',
   styleUrls: ['./team-presence-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class TeamPresencePageComponent implements OnInit, OnDestroy {
   private qParamsSnapshotMonth = this.route.snapshot.queryParams.date;
@@ -28,7 +30,7 @@ export class TeamPresencePageComponent implements OnInit, OnDestroy {
   public monthData$: Observable<PresenceModel[]>;
   public monthDays$: Observable<moment.Moment[]>;
 
-  public filtersForm: FormGroup;
+  public filtersForm: UntypedFormGroup;
   public holidays: HolidaysModel[];
   public projects: SelectInputDataModel[];
   public jobPositions: SelectInputDataModel[];
@@ -43,7 +45,7 @@ export class TeamPresencePageComponent implements OnInit, OnDestroy {
     private tasksApi: TaskApiService,
     private route: ActivatedRoute,
     private router: Router,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private dictionaryApi: DictionaryApiService,
     private holidaysApi: HolidaysApiService,
     private contextStoreService: ContextStoreService,

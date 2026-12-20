@@ -1,4 +1,4 @@
-@import 'src/app/shared/styles/color';
+@use 'src/app/shared/styles/color';
 
 :host {
   margin-bottom: 30px;
@@ -62,7 +62,7 @@
   align-items: center;
 }
 
-::ng-deep.mat-tooltip {
+::ng-deep.mat-mdc-tooltip {
   font-size: 14px;
 }
 

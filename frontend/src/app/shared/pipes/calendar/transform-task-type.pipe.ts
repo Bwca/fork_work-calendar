@@ -7,7 +7,8 @@ import { DayTypeGetterService } from '../../services/day-type-getter.service';
 import { TaskApprovedGetterService } from '../../services/task-approved-getter.service';
 
 @Pipe({
-  name: 'transformTaskType'
+  name: 'transformTaskType',
+  standalone: false,
 })
 export class TransformTaskTypePipe implements PipeTransform {
   constructor(
