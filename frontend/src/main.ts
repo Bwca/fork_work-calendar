@@ -1,6 +1,5 @@
 import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import 'hammerjs'; // Hammerjs must be imported for gestures
 import { AppModule } from './app/app.module';
 import { environment } from './environments/environment';
 
@@ -10,7 +9,7 @@ if (environment.production) {
 
 platformBrowserDynamic()
   .bootstrapModule(AppModule)
-  .then(ref => {
+  .then((ref) => {
     // Ensure Angular destroys itself on hot reloads.
     if (window['ngRef']) {
       window['ngRef'].destroy();
@@ -19,4 +18,4 @@ platformBrowserDynamic()
 
     // Otherwise, log the boot error
   })
-  .catch(err => console.error(err));
+  .catch((err) => console.error(err));

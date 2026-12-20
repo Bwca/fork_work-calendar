@@ -30,7 +30,9 @@ const routes: Routes = [
 
 @NgModule({
   /** Для тестового стенда используем хэши в роуте. Для остальных нет */
-  imports: [RouterModule.forRoot(routes, { useHash: environment.envName === 'test' })],
+  imports: [
+    RouterModule.forRoot(routes, { useHash: environment.envName === 'test', relativeLinkResolution: 'legacy' }),
+  ],
   exports: [RouterModule],
 })
 export class AppRoutingModule {
