@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 
 import moment from 'moment';
@@ -21,6 +22,8 @@ import { SnackbarService } from '../../../shared/services/snackbar.service';
   standalone: false,
 })
 export class DescriptionComponent implements OnInit {
+  private readonly translate = inject(TranslateService);
+
   @Input() selectedUser: Employee;
   @Input() tasks: TaskModel[];
 
@@ -60,7 +63,7 @@ export class DescriptionComponent implements OnInit {
 
   public addTask(): void {
     if (this.form.invalid) {
-      alert('Заполните форму');
+      alert(this.translate.instant('presence.fillForm'));
       return;
     }
     const val = this.form.getRawValue();
@@ -78,7 +81,7 @@ export class DescriptionComponent implements OnInit {
     };
 
     this.taskApiService.addTask(taskFormVal).subscribe((res) => {
-      this.snackbar.showSuccessSnackBar('Событие добавлено');
+      this.snackbar.showSuccessSnackBar(this.translate.instant('presence.eventAdded'));
       this.onAddTask.emit(res);
     });
 

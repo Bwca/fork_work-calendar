@@ -1,27 +1,38 @@
 <div class="login-form" [formGroup]="registrationForm" (keydown.enter)="registry()">
   <mat-form-field>
-    <input matInput placeholder="Имя" autocomplete="off" formControlName="firstName" />
+    <input
+      matInput
+      [placeholder]="'registration.firstName' | translate"
+      autocomplete="off"
+      formControlName="firstName"
+    />
   </mat-form-field>
 
   <mat-form-field>
-    <input matInput placeholder="Фамилия" autocomplete="off" formControlName="lastName" />
+    <input matInput [placeholder]="'registration.lastName' | translate" autocomplete="off" formControlName="lastName" />
   </mat-form-field>
 
   <mat-form-field>
-    <input matInput placeholder="E-Mail" autocomplete="off" formControlName="username" />
+    <input matInput [placeholder]="'registration.email' | translate" autocomplete="off" formControlName="username" />
   </mat-form-field>
 
   <mat-form-field class="example-full-width">
-    <input matInput placeholder="Пароль" type="password" autocomplete="off" formControlName="password" />
+    <input
+      matInput
+      [placeholder]="'registration.password' | translate"
+      type="password"
+      autocomplete="off"
+      formControlName="password"
+    />
   </mat-form-field>
 
   <div class="form-footer">
     <button mat-raised-button color="primary" (click)="registry()" [disabled]="registrationForm.invalid">
-      Зарегистрироваться
+      {{ 'registration.submit' | translate }}
     </button>
 
     <button mat-raised-button color="primary" routerLink="/login">
-      Авторизация
+      {{ 'registration.backToLogin' | translate }}
     </button>
   </div>
 </div>

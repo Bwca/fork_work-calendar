@@ -9,7 +9,10 @@ import { PrintInfo } from './print-info';
   providedIn: 'root',
 })
 export class PrintHelperService {
-  constructor(private contextStoreService: ContextStoreService, private http: HttpClient) {}
+  constructor(
+    private contextStoreService: ContextStoreService,
+    private http: HttpClient
+  ) {}
 
   public printStatement(printInfo: PrintInfo, dateStart: string, dateEnd: string) {
     this.http.get('assets/html/print-vacation.html', { responseType: 'text' }).subscribe((html: string) => {

@@ -1,4 +1,5 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -23,13 +24,19 @@ import { AddSkillPopupComponent } from '../popups/add-skill-popup/add-skill-popu
   standalone: false,
 })
 export class SkillsAdminComponent implements OnInit {
+  private readonly translate = inject(TranslateService);
+
   public skills$: Observable<SkillsModel[]>;
 
   public displayedColumns: string[] = ['icon', 'name', 'edit', 'delete'];
 
   public baseUrl = environment.baseUrl;
 
-  constructor(private skillsApi: SkillsApiService, private snackbar: SnackbarService, public dialog: MatDialog) {}
+  constructor(
+    private skillsApi: SkillsApiService,
+    private snackbar: SnackbarService,
+    public dialog: MatDialog
+  ) {}
 
   ngOnInit() {
     this.initSkills();
@@ -51,7 +58,7 @@ export class SkillsAdminComponent implements OnInit {
         tap(() => (this.skills$ = this.skillsApi.getAll()))
       )
       .subscribe(() => {
-        this.snackbar.showSuccessSnackBar('Позиция успешно удалена');
+        this.snackbar.showSuccessSnackBar(this.translate.instant('common.positionDeleted'));
       });
   }
 
@@ -77,7 +84,7 @@ export class SkillsAdminComponent implements OnInit {
         })
       )
       .subscribe(() => {
-        this.snackbar.showSuccessSnackBar('Операция выполнена успешно');
+        this.snackbar.showSuccessSnackBar(this.translate.instant('common.operationSucceeded'));
       });
   }
 }

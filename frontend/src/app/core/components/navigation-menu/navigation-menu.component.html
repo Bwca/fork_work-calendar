@@ -1,34 +1,40 @@
 @if (isMobile) {
-<app-dropdown ddPanelPosition="left">
-  <div dd-trigger>
-    <mat-icon>menu</mat-icon>
-  </div>
-  <div dd-panel>
-    @if (isAuth$ | async) {
-    <a class="nav-item" [routerLink]="['/presence', currentUser.mailNickname]" routerLinkActive="active">
-      Моё присутствие
-    </a>
-    } @if (isAuth$ | async) {
-    <a class="nav-item" routerLink="/team-presence" routerLinkActive="active">Календарь</a>
-    } @if (isAuth$ | async) {
-    <a class="nav-item" routerLink="/projects-teams" routerLinkActive="active">Проекты</a>
-    } @if (isAuth$ | async) {
-    <a class="nav-item" routerLink="/people" routerLinkActive="active">Люди</a>
-    }
-  </div>
-</app-dropdown>
+  <app-dropdown ddPanelPosition="left">
+    <div dd-trigger>
+      <mat-icon>menu</mat-icon>
+    </div>
+    <div dd-panel>
+      @if (isAuth$ | async) {
+        <a class="nav-item" [routerLink]="['/presence', currentUser.mailNickname]" routerLinkActive="active">
+          {{ 'nav.myPresence' | translate }}
+        </a>
+      }
+      @if (isAuth$ | async) {
+        <a class="nav-item" routerLink="/team-presence" routerLinkActive="active">{{ 'nav.calendar' | translate }}</a>
+      }
+      @if (isAuth$ | async) {
+        <a class="nav-item" routerLink="/projects-teams" routerLinkActive="active">{{ 'nav.projects' | translate }}</a>
+      }
+      @if (isAuth$ | async) {
+        <a class="nav-item" routerLink="/people" routerLinkActive="active">{{ 'nav.people' | translate }}</a>
+      }
+    </div>
+  </app-dropdown>
 } @else {
-<nav class="nav">
-  @if (isAuth$ | async) {
-  <a class="nav-item" [routerLink]="['/presence', currentUser.mailNickname]" routerLinkActive="active">
-    Моё присутствие
-  </a>
-  } @if (isAuth$ | async) {
-  <a class="nav-item" routerLink="/team-presence" routerLinkActive="active">Календарь</a>
-  } @if (isAuth$ | async) {
-  <a class="nav-item" routerLink="/projects-teams" routerLinkActive="active">Проекты</a>
-  } @if (isAuth$ | async) {
-  <a class="nav-item" routerLink="/people" routerLinkActive="active">Люди</a>
-  }
-</nav>
+  <nav class="nav">
+    @if (isAuth$ | async) {
+      <a class="nav-item" [routerLink]="['/presence', currentUser.mailNickname]" routerLinkActive="active">
+        {{ 'nav.myPresence' | translate }}
+      </a>
+    }
+    @if (isAuth$ | async) {
+      <a class="nav-item" routerLink="/team-presence" routerLinkActive="active">{{ 'nav.calendar' | translate }}</a>
+    }
+    @if (isAuth$ | async) {
+      <a class="nav-item" routerLink="/projects-teams" routerLinkActive="active">{{ 'nav.projects' | translate }}</a>
+    }
+    @if (isAuth$ | async) {
+      <a class="nav-item" routerLink="/people" routerLinkActive="active">{{ 'nav.people' | translate }}</a>
+    }
+  </nav>
 }

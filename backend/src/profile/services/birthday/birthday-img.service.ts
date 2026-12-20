@@ -8,18 +8,33 @@ import { ProfileUtils } from '../../utils/profile.utils';
 import { AvatarsService } from '../avatars/avatars.service';
 import * as path from 'path';
 import { getConfig } from '../../../config/config';
+import { I18nService } from '../../../i18n/i18n.service';
 
 @Injectable()
 export class BirthdayImgService {
   private readonly logger = new Logger('BirthdayImgService');
 
-  constructor(private birthdayService: BirthdayService, private avatarService: AvatarsService) {}
+  constructor(
+    private birthdayService: BirthdayService,
+    private avatarService: AvatarsService,
+    private i18n: I18nService
+  ) {}
 
   async getCurrentMonthImg(): Promise<Buffer> {
     const users = await this.birthdayService.findUsersByWeek();
     const html = await fs.promises.readFile('./resources/birthday/birthday.html');
 
-    const htmlWithContent = html.toString().replace('{users}', await this.generateHtmlFromUsers(users));
+    const usersHtml = await this.generateHtmlFromUsers(users);
+    const placeholders: Record<string, string> = {
+      // One image for everyone, so it uses the deployment's default language.
+      lang: this.i18n.defaultLanguage,
+      greeting: this.i18n.t('birthday.greeting', {}, this.i18n.defaultLanguage),
+      intro: this.i18n.t('birthday.intro', {}, this.i18n.defaultLanguage),
+      colleagues: this.i18n.t('birthday.colleagues', {}, this.i18n.defaultLanguage),
+      congratulations: this.i18n.t('birthday.congratulations', {}, this.i18n.defaultLanguage),
+      users: usersHtml,
+    };
+    const htmlWithContent = html.toString().replace(/\{(\w+)\}/g, (match, name: string) => placeholders[name] ?? match);
 
     try {
       const pConfig = this.getPuppeteerConfig();
@@ -104,7 +119,7 @@ export class BirthdayImgService {
             <div class="img-container">${avatar}</div>
             <div>
                 <div class="user-name orange">${ProfileUtils.trimPatronimyc(user.username)}</div>
-                <div class="user-location">г. ${user.location}</div>
+                <div class="user-location">${this.i18n.t('birthday.city', { city: user.location }, this.i18n.defaultLanguage)}</div>
             </div>
         </div>`;
   }

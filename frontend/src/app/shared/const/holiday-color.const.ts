@@ -1,10 +1,10 @@
 export const HolidayColors = [
   {
-    title: 'Выходной/Праздничный день',
+    title: 'dayTypes.holiday',
     color: '#efecec',
   },
   {
-    title: 'Предпраздничный день',
+    title: 'dayTypes.preHoliday',
     color: '#EFECCA',
   },
 ];

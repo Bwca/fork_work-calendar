@@ -1,4 +1,6 @@
-import { Component, HostBinding, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, HostBinding, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { UserLanguageService } from './core/i18n/user-language.service';
 import { Title } from '@angular/platform-browser';
 import { NavigationStart, Router } from '@angular/router';
 import { SwPush } from '@angular/service-worker';
@@ -21,6 +23,9 @@ import { Employee } from './shared/models/employee.model';
   standalone: false,
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private readonly translate = inject(TranslateService);
+  private readonly userLanguage = inject(UserLanguageService);
+
   public userSession: string;
   public subscription = new Subscription();
 
@@ -38,6 +43,7 @@ export class AppComponent implements OnInit, OnDestroy {
   @HostBinding('class.thirdSeptember') isThirdSeptember = false;
 
   ngOnInit() {
+    this.userLanguage.syncWithProfile();
     this.getSettings();
     this.initWebPush();
     this.thirdSeptemberAnimations();
@@ -92,7 +98,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const currentTitle = title || this.title.getTitle();
 
     this.gitInfo.getVersionAsString().subscribe((version) => {
-      this.title.setTitle(`${currentTitle} (версия от ${version})`);
+      this.title.setTitle(this.translate.instant('app.titleWithVersion', { title: currentTitle, version }));
     });
   }
 }

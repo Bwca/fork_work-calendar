@@ -13,24 +13,28 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';
-import { SkillsEntity } from '../entity/entities/skills.entity.model';
-import { SkillsDto } from './dto/skills.dto';
+import { localizedInput } from '../i18n/localized-text';
+import { CustomMapper } from '../shared/services/custom-mapper.service';
+import { SkillsDto, SkillsInputDto } from './dto/skills.dto';
 import { SkillsService } from './skills.service';
 
 const encodeUrl = require('encodeurl');
 
 @Controller('skills')
 export class SkillsController {
-  constructor(private skillsService: SkillsService) {}
+  constructor(
+    private skillsService: SkillsService,
+    private mapper: CustomMapper
+  ) {}
 
   @Get(':id')
-  getSkillById(@Param('id') id: string): Promise<SkillsEntity> {
-    return this.skillsService.getOneSkill(id);
+  async getSkillById(@Param('id') id: string): Promise<SkillsDto> {
+    return this.mapper.map(SkillsDto, await this.skillsService.getOneSkill(id));
   }
 
   @Get()
-  getSkills(): Promise<SkillsEntity[]> {
-    return this.skillsService.getSkills();
+  async getSkills(): Promise<SkillsDto[]> {
+    return this.mapper.mapArray(SkillsDto, await this.skillsService.getSkills());
   }
 
   @Get('/logo/:name')
@@ -44,13 +48,15 @@ export class SkillsController {
   }
 
   @Post()
-  createSkill(@Body() skill: Partial<SkillsDto>): Promise<SkillsEntity> {
-    return this.skillsService.createSkill(skill);
+  async createSkill(@Body() skill: SkillsInputDto): Promise<SkillsDto> {
+    const input = this.toInput({ names: {}, ...skill });
+    return this.mapper.map(SkillsDto, await this.skillsService.createSkill(input));
   }
 
   @Put(':id')
-  updateSkill(@Param('id') id: string, @Body() skill: Partial<SkillsDto>): Promise<SkillsEntity> {
-    return this.skillsService.updateSkill(id, skill);
+  async updateSkill(@Param('id') id: string, @Body() skill: SkillsInputDto): Promise<SkillsDto> {
+    const input = this.toInput(skill);
+    return this.mapper.map(SkillsDto, await this.skillsService.updateSkill(id, input));
   }
 
   @Post('/logo')
@@ -67,5 +73,14 @@ export class SkillsController {
   @Delete(':id')
   deleteSkill(@Param('id') id: string): Promise<void> {
     return this.skillsService.deleteSkill(id);
+  }
+
+  /** Keeps only the fields sent, so a logo-only update doesn't clear the texts. */
+  private toInput(skill: SkillsInputDto) {
+    return {
+      ...(skill.logoName !== undefined && { logoName: skill.logoName }),
+      ...(skill.names !== undefined && { name: localizedInput(skill.names, 'names') }),
+      ...(skill.hints !== undefined && { hint: localizedInput(skill.hints, 'hints', false) }),
+    };
   }
 }

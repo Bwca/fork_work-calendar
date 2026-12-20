@@ -1,35 +1,35 @@
 <table>
   <tr class="table-header">
-    <th class="name">Название проекта</th>
+    <th class="name">{{ 'profile.projects.projectName' | translate }}</th>
     @for (date of projectsMaxPeriod; track date) {
-    <th class="date">
-      @if (isAdmin) {
-      <i class="fa fa-minus fa-icon" (click)="deleteMonth(date)"></i>
-      }
-      {{ date.format('MM YYYY') }}
-    </th>
+      <th class="date">
+        @if (isAdmin) {
+          <i class="fa fa-minus fa-icon" (click)="deleteMonth(date)"></i>
+        }
+        {{ date.format('MM YYYY') }}
+      </th>
     }
   </tr>
 
   @for (project of projects; track project) {
-  <tr>
-    <td class="name">
-      {{ project.project_name }}
-      @if (isAdmin) {
-      <i class="fa fa-minus-square fa-icon" (click)="deleteProject(project)"></i>
+    <tr>
+      <td class="name">
+        {{ project.project_name }}
+        @if (isAdmin) {
+          <i class="fa fa-minus-square fa-icon" (click)="deleteProject(project)"></i>
+        }
+      </td>
+      @for (date of projectsMaxPeriod; track date) {
+        <td>
+          <input
+            #el
+            type="text"
+            [disabled]="!isAdmin"
+            [value]="getProjectPercentByDate(project, date)"
+            (blur)="onUpdateValue(project, date, el.value)"
+          />
+        </td>
       }
-    </td>
-    @for (date of projectsMaxPeriod; track date) {
-    <td>
-      <input
-        #el
-        type="text"
-        [disabled]="!isAdmin"
-        [value]="getProjectPercentByDate(project, date)"
-        (blur)="onUpdateValue(project, date, el.value)"
-      />
-    </td>
-    }
-  </tr>
+    </tr>
   }
 </table>

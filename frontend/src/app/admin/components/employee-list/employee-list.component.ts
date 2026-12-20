@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute } from '@angular/router';
@@ -23,6 +24,8 @@ import { EmployeeAddComponent } from './employee-add/employee-add.component';
   standalone: false,
 })
 export class EmployeeListComponent implements OnInit, OnDestroy {
+  private readonly translate = inject(TranslateService);
+
   public employees: Employee[];
   public projects$: Observable<DictionaryModel[]>;
   public filter: UntypedFormControl;
@@ -93,7 +96,7 @@ export class EmployeeListComponent implements OnInit, OnDestroy {
         .subscribe(
           (res) => {
             this.employees = res;
-            this.snackbar.showSuccessSnackBar('Пользователь успешно добавлен');
+            this.snackbar.showSuccessSnackBar(this.translate.instant('admin.employees.added'));
           },
           (error) => this.showErrorMessage(error)
         );
@@ -115,7 +118,7 @@ export class EmployeeListComponent implements OnInit, OnDestroy {
       )
       .subscribe((res) => {
         this.employees = res;
-        this.snackbar.showSuccessSnackBar('Пользователь успешно удален');
+        this.snackbar.showSuccessSnackBar(this.translate.instant('admin.employees.deleted'));
       });
   }
 
@@ -141,12 +144,12 @@ export class EmployeeListComponent implements OnInit, OnDestroy {
     const error = res.error;
 
     if (error === 'USER NOT FOUND') {
-      this.snackbar.showErrorSnackBar('Пользователь не найден');
+      this.snackbar.showErrorSnackBar(this.translate.instant('admin.employees.notFound'));
       return;
     }
 
     if (error === 'USER ALREADY EXIST') {
-      this.snackbar.showErrorSnackBar('Пользователь уже существует');
+      this.snackbar.showErrorSnackBar(this.translate.instant('admin.employees.alreadyExists'));
       return;
     }
   }

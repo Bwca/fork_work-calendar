@@ -1,5 +1,5 @@
 <div class="container">
-  <div class="page-title">Производственный календарь</div>
+  <div class="page-title">{{ 'admin.holidays.title' | translate }}</div>
 
   <div class="infoblock">
     <app-file-input-reset
@@ -10,59 +10,68 @@
 
     <div>
       <a target="_blank" href="https://data.gov.ru/opendata/resource/8ba5011a-233e-4e01-a1d2-ff5598d0f34f#2/0.0/0.0">
-        Здесь можно скачать актуальную версию:
+        {{ 'admin.holidays.downloadHint' | translate }}
       </a>
-      <div>При скачивании выбрать: Последний набор (UFR-8)</div>
+      <div>{{ 'admin.holidays.downloadOption' | translate }}</div>
     </div>
   </div>
 
   @if (!isLoading) {
-  <div>
-    @if ((holidays$ | async)?.data?.length > 0) {
-    <div class="filter">
-      <div (click)="setFilter('')" [ngClass]="{ active: filterYear === '' }">Все</div>
-      @for (year of (holidays$ | async)?.data; track year) {
-      <div (click)="setFilter($safeNavigationMigration(year?.year))" [ngClass]="{ active: filterYear === year?.year }">
-        {{ year?.year }}
-      </div>
-      }
-    </div>
-    } @if ((holidays$ | async)?.data?.length > 0) {
     <div>
-      @for (year of $safeNavigationMigration((holidays$ | async)?.data) | holidaysYearFilterPipe: filterYear; track
-      year; let i = $index) {
-      <div class="holidays-wrapper">
-        <div class="holidays-year">{{ year?.year }}</div>
-        <div class="info">
-          <div>Рабочих дней: {{ year?.allWork }}</div>
-          <div>Праздничны и выходных дней: {{ year?.allDays }}</div>
-          <div>Рабочих часов</div>
-          <div>24 ч/нед: {{ year?.hours24 }}</div>
-          <div>36 ч/нед: {{ year?.hours36 }}</div>
-          <div>40 ч/нед: {{ year?.hours40 }}</div>
+      @if ((holidays$ | async)?.data?.length > 0) {
+        <div class="filter">
+          <div (click)="setFilter('')" [ngClass]="{ active: filterYear === '' }">{{ 'common.all' | translate }}</div>
+          @for (year of (holidays$ | async)?.data; track year) {
+            <div
+              (click)="setFilter($safeNavigationMigration(year?.year))"
+              [ngClass]="{ active: filterYear === year?.year }"
+            >
+              {{ year?.year }}
+            </div>
+          }
         </div>
-        <div class="year-wrapper">
-          <app-calendar-block [days]="year.Jan" [date]="getDate(year.year, 1)"></app-calendar-block>
-          <app-calendar-block [days]="year.Feb" [date]="getDate(year.year, 2)"></app-calendar-block>
-          <app-calendar-block [days]="year.Mar" [date]="getDate(year.year, 3)"></app-calendar-block>
-          <app-calendar-block [days]="year.Apr" [date]="getDate(year.year, 4)"></app-calendar-block>
-          <app-calendar-block [days]="year.May" [date]="getDate(year.year, 5)"></app-calendar-block>
-          <app-calendar-block [days]="year.June" [date]="getDate(year.year, 6)"></app-calendar-block>
-          <app-calendar-block [days]="year.July" [date]="getDate(year.year, 7)"></app-calendar-block>
-          <app-calendar-block [days]="year.Aug" [date]="getDate(year.year, 8)"></app-calendar-block>
-          <app-calendar-block [days]="year.Sept" [date]="getDate(year.year, 9)"></app-calendar-block>
-          <app-calendar-block [days]="year.Oct" [date]="getDate(year.year, 10)"></app-calendar-block>
-          <app-calendar-block [days]="year.Nov" [date]="getDate(year.year, 11)"></app-calendar-block>
-          <app-calendar-block [days]="year.Dec" [date]="getDate(year.year, 12)"></app-calendar-block>
+      }
+      @if ((holidays$ | async)?.data?.length > 0) {
+        <div>
+          @for (
+            year of $safeNavigationMigration((holidays$ | async)?.data) | holidaysYearFilterPipe: filterYear;
+            track year;
+            let i = $index
+          ) {
+            <div class="holidays-wrapper">
+              <div class="holidays-year">{{ year?.year }}</div>
+              <div class="info">
+                <div>{{ 'admin.holidays.allWork' | translate: { count: year?.allWork } }}</div>
+                <div>{{ 'admin.holidays.allDays' | translate: { count: year?.allDays } }}</div>
+                <div>{{ 'admin.holidays.workHours' | translate }}</div>
+                <div>{{ 'admin.holidays.hoursPerWeek' | translate: { hours: 24, count: year?.hours24 } }}</div>
+                <div>{{ 'admin.holidays.hoursPerWeek' | translate: { hours: 36, count: year?.hours36 } }}</div>
+                <div>{{ 'admin.holidays.hoursPerWeek' | translate: { hours: 40, count: year?.hours40 } }}</div>
+              </div>
+              <div class="year-wrapper">
+                <app-calendar-block [days]="year.Jan" [date]="getDate(year.year, 1)"></app-calendar-block>
+                <app-calendar-block [days]="year.Feb" [date]="getDate(year.year, 2)"></app-calendar-block>
+                <app-calendar-block [days]="year.Mar" [date]="getDate(year.year, 3)"></app-calendar-block>
+                <app-calendar-block [days]="year.Apr" [date]="getDate(year.year, 4)"></app-calendar-block>
+                <app-calendar-block [days]="year.May" [date]="getDate(year.year, 5)"></app-calendar-block>
+                <app-calendar-block [days]="year.June" [date]="getDate(year.year, 6)"></app-calendar-block>
+                <app-calendar-block [days]="year.July" [date]="getDate(year.year, 7)"></app-calendar-block>
+                <app-calendar-block [days]="year.Aug" [date]="getDate(year.year, 8)"></app-calendar-block>
+                <app-calendar-block [days]="year.Sept" [date]="getDate(year.year, 9)"></app-calendar-block>
+                <app-calendar-block [days]="year.Oct" [date]="getDate(year.year, 10)"></app-calendar-block>
+                <app-calendar-block [days]="year.Nov" [date]="getDate(year.year, 11)"></app-calendar-block>
+                <app-calendar-block [days]="year.Dec" [date]="getDate(year.year, 12)"></app-calendar-block>
+              </div>
+            </div>
+          }
         </div>
-      </div>
+      } @else {
+        <div class="empty-data">
+          <div>{{ 'admin.holidays.notLoaded' | translate }}</div>
+        </div>
       }
     </div>
-    } @else {
-    <div class="empty-data">
-      <div>Производственный календарь не загружен.</div>
-    </div>
-    }
-  </div>
-  } @else { Подождите немножко... }
+  } @else {
+    {{ 'admin.holidays.loading' | translate }}
+  }
 </div>

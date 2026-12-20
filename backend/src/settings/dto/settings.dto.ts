@@ -45,4 +45,12 @@ export class SettingsDto {
   @Expose()
   @ApiProperty()
   TITLE: string;
+
+  @Expose()
+  @ApiProperty({ description: 'Language codes of this deployment (LANGUAGES)' })
+  LANGUAGES: string[];
+
+  @Expose()
+  @ApiProperty({ description: 'Fallback language, one of LANGUAGES (DEFAULT_LANGUAGE)' })
+  DEFAULT_LANGUAGE: string;
 }

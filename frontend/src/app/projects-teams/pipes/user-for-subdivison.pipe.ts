@@ -1,5 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
+import { matchesSubdivision } from '../../shared/utils/subdivision-filter.utils';
 import { Employee } from '../../shared/models/employee.model';
 
 @Pipe({
@@ -12,11 +13,6 @@ export class UserForSubdivisionPipe implements PipeTransform {
       return [];
     }
 
-    return users.filter((user) => {
-      if (subdivision === 'Не указано / Другое') {
-        return !user.subdivision;
-      }
-      return user.subdivision?.name === subdivision;
-    });
+    return users.filter((user) => matchesSubdivision(user, subdivision));
   }
 }

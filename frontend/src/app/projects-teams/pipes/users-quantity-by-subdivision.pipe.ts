@@ -1,6 +1,8 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Pipe, PipeTransform, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 
 import { Moment } from 'moment';
+import { matchesSubdivision } from 'src/app/shared/utils/subdivision-filter.utils';
 import { Employee } from 'src/app/shared/models/employee.model';
 
 import { NewProjectUtils } from '../../shared/utils/new-project.utils';
@@ -10,17 +12,14 @@ import { NewProjectUtils } from '../../shared/utils/new-project.utils';
   standalone: false,
 })
 export class UsersQuantityBySubdivisionPipe implements PipeTransform {
-  transform(users: Employee[], subdivisionName: string, projectId: string, date: Moment): string {
+  private readonly translate = inject(TranslateService);
+
+  transform(users: Employee[], subdivisionId: string, projectId: string, date: Moment): string {
     if (!users?.length) {
       return '';
     }
 
-    const usersForCurrentSubdivision = users.filter((u) => {
-      if (!u.subdivision && subdivisionName === 'Не указано / Другое') {
-        return true;
-      }
-      return u?.subdivision?.name === subdivisionName;
-    });
+    const usersForCurrentSubdivision = users.filter((u) => matchesSubdivision(u, subdivisionId));
 
     if (!usersForCurrentSubdivision.length) {
       return '';
@@ -34,6 +33,6 @@ export class UsersQuantityBySubdivisionPipe implements PipeTransform {
       .map((u) => NewProjectUtils.getProjectMetadataByDate(u, date, projectId))
       .reduce((acc, val) => acc + val.percent, 0);
 
-    return `${summary / 100} ч/м `;
+    return this.translate.instant('projectsTeams.fte', { value: summary / 100 });
   }
 }

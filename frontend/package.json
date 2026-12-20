@@ -12,7 +12,8 @@
     "build:preprod": "npm run preBuild && ng build --configuration=preprod",
     "build:test": "npm run preBuild && ng build --configuration=test --base-href /work-calendar/",
     "test": "ng test",
-    "lint": "ng lint",
+    "lint": "ng lint && npm run lint:i18n",
+    "lint:i18n": "node ../scripts/check-hardcoded-text.mjs --languages src/assets/i18n src/app && node ../scripts/check-translations.mjs src/assets/i18n --modules src/app/core/i18n/locales --same-languages-as ../backend/resources/i18n",
     "prepare": "cd .. && husky frontend/.husky"
   },
   "private": true,
@@ -30,6 +31,8 @@
     "@angular/router": "22.3.4",
     "@angular/service-worker": "22.3.4",
     "@ng-bootstrap/ng-bootstrap": "^21.0.0",
+    "@ngx-translate/core": "^18.2.0",
+    "@ngx-translate/http-loader": "^18.2.0",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.9",
     "chart.js": "^4.6.3",

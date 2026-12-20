@@ -1,11 +1,31 @@
 <div mat-dialog-content>
-  <mat-form-field class="input">
-    <input matInput autocomplete="off" [(ngModel)]="value" (keydown.enter)="onEnter()" />
-  </mat-form-field>
+  @if (data.localized) {
+    <div [formGroup]="names">
+      @for (language of languages; track language) {
+        <mat-form-field class="input">
+          <mat-label>{{ language | languageName: uiLanguage }}</mat-label>
+          <input
+            matInput
+            autocomplete="off"
+            [formControlName]="language"
+            [attr.lang]="language"
+            [required]="language === defaultLanguage"
+            (keydown.enter)="onEnter()"
+          />
+        </mat-form-field>
+      }
+    </div>
+  } @else {
+    <mat-form-field class="input">
+      <input matInput autocomplete="off" [formControl]="name" (keydown.enter)="onEnter()" />
+    </mat-form-field>
+  }
 </div>
 
 <div class="buttons">
-  <button mat-button (click)="onEnter()">Добавить</button>
+  <button mat-button (click)="onEnter()" [disabled]="!valid">
+    {{ (data.value ? 'common.save' : 'common.add') | translate }}
+  </button>
 
-  <button mat-button (click)="onNoClick()">Закрыть</button>
+  <button mat-button (click)="onNoClick()">{{ 'common.close' | translate }}</button>
 </div>

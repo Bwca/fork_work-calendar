@@ -1,5 +1,6 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import moment from 'moment';
@@ -11,10 +12,13 @@ import { ProjectDataModel } from '../../../projects-teams/models/project-data.mo
 import { ToggleButtonDataModel } from '../../../shared/components/radio-button-group/radio-button-group.model';
 import {
   notFindColor,
+  ALL_ITEMS,
+  NOT_SPECIFIED,
   radioButtonGroupCommonColor,
   subdivisionColors,
 } from '../../../shared/const/subdivision-colors.const';
 import { DictionaryModel } from '../../../shared/models/dictionary.model';
+import { matchesSubdivision } from '../../../shared/utils/subdivision-filter.utils';
 import { Employee } from '../../../shared/models/employee.model';
 import { LocationUserModel } from '../../models/location-user.model';
 
@@ -26,6 +30,9 @@ import { LocationUserModel } from '../../models/location-user.model';
   standalone: false,
 })
 export class PeoplePageComponent implements OnInit, OnDestroy {
+  private readonly translate = inject(TranslateService);
+  public readonly ALL_ITEMS = ALL_ITEMS;
+
   public isMobileVersion: boolean;
 
   public users: Employee[];
@@ -46,7 +53,8 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
   public totalUsers: number;
 
   /** все подразделения */
-  public allSubdivisions: string[];
+  /** Subdivisions to count per city: id (or NOT_SPECIFIED) and display name. */
+  public allSubdivisions: { value: string; title: string }[];
 
   constructor(
     private fb: UntypedFormBuilder,
@@ -110,10 +118,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
     this.totalUsers = this.users
       ?.filter((user) => !!user.location)
       .filter((user) => {
-        if (this.filtersForm.value['subdivision'] === 'all-items') {
-          return true;
-        }
-        return user?.subdivision?.name === this.filtersForm.value['subdivision'];
+        return matchesSubdivision(user, this.filtersForm.value['subdivision']);
       }).length;
   }
 
@@ -151,10 +156,8 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
       this.locationUser = this.getUsersByLocation(usersAll);
 
       this.allSubdivisions = subdivision
-        .map((sub) => {
-          return sub.name;
-        })
-        .concat('Не указано');
+        .map((sub) => ({ value: sub._id, title: sub.name }))
+        .concat({ value: NOT_SPECIFIED, title: this.translate.instant('common.notSpecified') });
 
       this.subdivisionData = this.getColorForSubdivisions(subdivision);
       this.location.forEach((location) => this.locationUser[location]);
@@ -231,7 +234,7 @@ export class PeoplePageComponent implements OnInit, OnDestroy {
       return {
         title: item.name,
         color: subdivisionConstInfo ? subdivisionConstInfo.color : notFindColor,
-        value: item.name,
+        value: item._id,
       };
     });
   }

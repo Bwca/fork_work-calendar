@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
 import { InputFile } from '../../../shared/models/input-file.model';
 import { Observable } from 'rxjs';
@@ -23,8 +24,10 @@ import { VacationResolutionComponent } from '../vacation-resolution/vacation-res
   standalone: false,
 })
 export class PresenceHistoryComponent {
-  private readonly IS_CONFRMED = 'Вы согласовали отпуск?';
-  private readonly IS_DELETE = 'Вы уверены, что хотите удалить запись?';
+  private readonly translate = inject(TranslateService);
+
+  private readonly IS_CONFRMED = this.translate.instant('presence.confirmVacation');
+  private readonly IS_DELETE = this.translate.instant('presence.confirmDelete');
 
   @Input()
   tasks: TaskModel[];

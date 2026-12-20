@@ -62,7 +62,7 @@ export class BirthdayController {
   @Get(':id')
   async getBirthdaysByMonth(@Param('id') id): Promise<UserBirthdayDto[]> {
     if (id < 1 || id > 12) {
-      throw new NotFoundException('Месяц должен быть от 1 до 12');
+      throw new NotFoundException('Month must be between 1 and 12');
     }
 
     const users = await this.birthdayService.getBirthdaysByMonth(id);

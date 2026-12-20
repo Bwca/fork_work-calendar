@@ -16,7 +16,6 @@ import { AddPopupComponent } from './components/popups/add-popup/add-popup.compo
 import { AddSkillPopupComponent } from './components/popups/add-skill-popup/add-skill-popup.component';
 import { SettingsComponent } from './components/settings/settings.component';
 import { SkillsAdminComponent } from './components/skills-admin/skills-admin.component';
-import { SubdivisionAdmComponent } from './components/subdivision-adm/subdivision-adm.component';
 
 const routes: Routes = [
   { path: 'settings', component: SettingsComponent },
@@ -34,7 +33,6 @@ const components = [
   DictionaryAdminComponent,
   HolidaysComponent,
   CalendarBlockComponent,
-  SubdivisionAdmComponent,
   SettingsComponent,
   SkillsAdminComponent,
   AddSkillPopupComponent,

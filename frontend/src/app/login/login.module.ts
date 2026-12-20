@@ -8,6 +8,6 @@ const components = [LoginPageComponent, RegistrationComponent];
 
 @NgModule({
   declarations: [...components],
-  imports: [CommonModule, SharedModule]
+  imports: [CommonModule, SharedModule],
 })
 export class LoginModule {}

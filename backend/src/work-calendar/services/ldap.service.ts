@@ -44,7 +44,7 @@ export class LdapService {
       return this.mapToSendOnClient(entry);
     } catch (e) {
       if (e instanceof Error) {
-        this.logger.error('Ошибка авторизации', e.stack);
+        this.logger.error('Authorization failed', e.stack);
       }
       throw e;
     } finally {

@@ -6,13 +6,13 @@
   [defaultChoice]="defaultChoice"
 ></app-radio-button>
 @for (item of data; track item; let i = $index) {
-<app-radio-button
-  [idForLabel]="i + '_' + groupName"
-  [data]="item"
-  (valueChosen)="onButtonEmit($event)"
-  [groupName]="groupName"
-  [defaultChoice]="defaultChoice"
-></app-radio-button>
+  <app-radio-button
+    [idForLabel]="i + '_' + groupName"
+    [data]="item"
+    (valueChosen)="onButtonEmit($event)"
+    [groupName]="groupName"
+    [defaultChoice]="defaultChoice"
+  ></app-radio-button>
 }
 <app-radio-button
   [idForLabel]="'last' + '_' + groupName"

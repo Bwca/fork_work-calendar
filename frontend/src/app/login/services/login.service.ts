@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 
 import { TokensPayload } from 'src/app/shared/models/tokens-payload.model';
@@ -10,6 +11,8 @@ import { SnackbarService } from '../../shared/services/snackbar.service';
   providedIn: 'root',
 })
 export class LoginService {
+  private readonly translate = inject(TranslateService);
+
   constructor(
     private contextStoreService: ContextStoreService,
     private router: Router,
@@ -23,7 +26,7 @@ export class LoginService {
     this.router.navigate(['presence', res?.user?.mailNickname]);
   }
 
-  onError(errText = 'Произошла ошибка') {
+  onError(errText = this.translate.instant('common.error')) {
     this.snackbar.showErrorSnackBar(errText);
   }
 

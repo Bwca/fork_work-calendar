@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Transform, Type } from 'class-transformer';
 import * as moment from 'moment';
 import { SkillsDto } from '../../skills/dto/skills.dto';
-import { DictionaryDto } from '../../dictionary/dto/dictionary.dto';
+import { LocalizedDictionaryDto } from '../../dictionary/dto/localized-dictionary.dto';
 import { ProjectNewMetadataEntity } from '../../entity/entities/project-new-metadata.entity';
 import { UserEntity } from '../../entity/entities/user.entity';
 import { LastProjectDto } from './last-project.dto';
@@ -67,19 +67,23 @@ export class UserDto {
   hasMailing: boolean;
 
   @Expose()
-  @Type(() => DictionaryDto)
-  @ApiProperty()
-  subdivision: DictionaryDto;
+  @ApiProperty({ required: false, description: 'UI language; e-mails and notifications use it too' })
+  language?: string;
 
   @Expose()
-  @Type(() => DictionaryDto)
+  @Type(() => LocalizedDictionaryDto)
   @ApiProperty()
-  jobPosition: DictionaryDto;
+  subdivision: LocalizedDictionaryDto;
 
   @Expose()
-  @Type(() => DictionaryDto)
+  @Type(() => LocalizedDictionaryDto)
   @ApiProperty()
-  projectOffice: DictionaryDto;
+  jobPosition: LocalizedDictionaryDto;
+
+  @Expose()
+  @Type(() => LocalizedDictionaryDto)
+  @ApiProperty()
+  projectOffice: LocalizedDictionaryDto;
 
   @Expose()
   @Type(() => ProjectNewDto)

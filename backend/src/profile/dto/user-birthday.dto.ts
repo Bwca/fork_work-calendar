@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude, Expose, Transform } from 'class-transformer';
 import * as moment from 'moment';
-import { DictionaryDto } from '../../dictionary/dto/dictionary.dto';
+import { localize } from '../../i18n/localized-text';
 
 export class UserBirthdayDto {
   @Exclude()
@@ -36,17 +36,17 @@ export class UserBirthdayDto {
   month: number;
 
   @Expose()
-  @Transform(({ value: val }) => val?.name)
+  @Transform(({ value: val }) => localize(val?.name))
   @ApiProperty()
-  subdivision: DictionaryDto;
+  subdivision: string;
 
   @Expose()
-  @Transform(({ value: val }) => val?.name)
+  @Transform(({ value: val }) => localize(val?.name))
   @ApiProperty()
-  jobPosition: DictionaryDto;
+  jobPosition: string;
 
   @Expose()
-  @Transform(({ value: val }) => val?.name)
+  @Transform(({ value: val }) => localize(val?.name))
   @ApiProperty()
-  projectOffice: DictionaryDto;
+  projectOffice: string;
 }

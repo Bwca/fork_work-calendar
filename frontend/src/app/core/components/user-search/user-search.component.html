@@ -4,7 +4,7 @@
     matInput
     name="filter"
     autocomplete="off"
-    placeholder="Быстрый поиск по Ф.И.О."
+    [placeholder]="'nav.quickSearch' | translate"
     (keyup)="getFilteredEmployees(); showDropdown = true"
     (focus)="showDropdown = true"
     (blur)="onFilterBlur()"
@@ -14,17 +14,17 @@
 </mat-form-field>
 
 @if (showDropdown && filteredEmployees?.length) {
-<div class="dropdown">
-  @for (employee of filteredEmployees; track employee; let id = $index) {
-  <a
-    class="employee-item"
-    activeIndex="id"
-    [routerLink]="['presence', employee.mailNickname]"
-    [ngClass]="{ focus: activeIndex === id }"
-    id="list{{ id }}"
-  >
-    {{ employee.username }}
-  </a>
-  }
-</div>
+  <div class="dropdown">
+    @for (employee of filteredEmployees; track employee; let id = $index) {
+      <a
+        class="employee-item"
+        activeIndex="id"
+        [routerLink]="['presence', employee.mailNickname]"
+        [ngClass]="{ focus: activeIndex === id }"
+        id="list{{ id }}"
+      >
+        {{ employee.username }}
+      </a>
+    }
+  </div>
 }

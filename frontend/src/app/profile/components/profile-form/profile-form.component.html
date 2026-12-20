@@ -1,132 +1,147 @@
 <div class="profile-form" [formGroup]="profileForm" (keydown.enter)="onUpdateProfile()">
   <mat-form-field class="form-group">
-    <input matInput placeholder="фамилия, имя" autocomplete="off" formControlName="username" />
+    <input matInput [placeholder]="'profile.form.fullName' | translate" autocomplete="off" formControlName="username" />
   </mat-form-field>
 
   @if (profileForm.value.email || isEdit) {
-  <mat-form-field
-    class="form-group"
-    [class.other-disabled-color]="!isEdit"
-    (click)="linkToCommunication(communicationTypesEnum.mail)"
-  >
-    <input placeholder="email" [class.clickable-field]="!isEdit" matInput autocomplete="off" formControlName="email" />
-  </mat-form-field>
-  } @if (isAdmin || !birthdayWithHideYear) {
-  <mat-form-field class="form-group control control-date">
-    <input
-      placeholder="день рождения"
-      matInput
-      autocomplete="off"
-      formControlName="birthday"
-      [matDatepicker]="birthday"
-    />
-    <mat-datepicker-toggle matSuffix [for]="birthday"></mat-datepicker-toggle>
-    <mat-datepicker #birthday></mat-datepicker>
-  </mat-form-field>
+    <mat-form-field
+      class="form-group"
+      [class.other-disabled-color]="!isEdit"
+      (click)="linkToCommunication(communicationTypesEnum.mail)"
+    >
+      <input
+        placeholder="email"
+        [class.clickable-field]="!isEdit"
+        matInput
+        autocomplete="off"
+        formControlName="email"
+      />
+    </mat-form-field>
+  }
+  @if (isAdmin || !birthdayWithHideYear) {
+    <mat-form-field class="form-group control control-date">
+      <input
+        [placeholder]="'profile.form.birthday' | translate"
+        matInput
+        autocomplete="off"
+        formControlName="birthday"
+        [matDatepicker]="birthday"
+      />
+      <mat-datepicker-toggle matSuffix [for]="birthday"></mat-datepicker-toggle>
+      <mat-datepicker #birthday></mat-datepicker>
+    </mat-form-field>
   } @else {
-  <mat-form-field class="form-group">
-    <input
-      placeholder="день рождения"
-      [class.clickable-field]="!isEdit"
-      matInput
-      autocomplete="off"
-      [value]="birthdayWithHideYear"
-      [disabled]="true"
-    />
-  </mat-form-field>
-  } @if (isEdit) {
-  <mat-checkbox class="form-group checkbox" color="primary" formControlName="birthdayHideYear">
-    скрыть год рождения
-  </mat-checkbox>
+    <mat-form-field class="form-group">
+      <input
+        [placeholder]="'profile.form.birthday' | translate"
+        [class.clickable-field]="!isEdit"
+        matInput
+        autocomplete="off"
+        [value]="birthdayWithHideYear"
+        [disabled]="true"
+      />
+    </mat-form-field>
+  }
+  @if (isEdit) {
+    <mat-checkbox class="form-group checkbox" color="primary" formControlName="birthdayHideYear">
+      {{ 'profile.form.hideBirthYear' | translate }}
+    </mat-checkbox>
   }
 
   <mat-form-field class="form-group">
-    <mat-select placeholder="позиция" formControlName="jobPosition">
+    <mat-select [placeholder]="'profile.form.position' | translate" formControlName="jobPosition">
       @for (jobPosition of jobPositions; track jobPosition) {
-      <mat-option [value]="jobPosition">
-        {{ jobPosition?.name }}
-      </mat-option>
+        <mat-option [value]="jobPosition">
+          {{ jobPosition?.name }}
+        </mat-option>
       }
     </mat-select>
   </mat-form-field>
 
   @if (profileForm.value.telNumber || isEdit) {
-  <mat-form-field
-    class="form-group other-disabled-color"
-    (click)="linkToCommunication(communicationTypesEnum.telephone)"
-  >
-    <input
-      placeholder="телефон"
-      [class.clickable-field]="!isEdit"
-      matInput
-      autocomplete="off"
-      formControlName="telNumber"
-    />
-  </mat-form-field>
-  } @if (profileForm.value.mattermost || isEdit) {
-  <mat-form-field
-    class="form-group other-disabled-color"
-    (click)="linkToCommunication(communicationTypesEnum.mattermost)"
-  >
-    <input
-      placeholder="mattermost"
-      [class.clickable-field]="!isEdit"
-      matInput
-      autocomplete="off"
-      formControlName="mattermost"
-    />
-  </mat-form-field>
+    <mat-form-field
+      class="form-group other-disabled-color"
+      (click)="linkToCommunication(communicationTypesEnum.telephone)"
+    >
+      <input
+        [placeholder]="'profile.form.phone' | translate"
+        [class.clickable-field]="!isEdit"
+        matInput
+        autocomplete="off"
+        formControlName="telNumber"
+      />
+    </mat-form-field>
+  }
+  @if (profileForm.value.mattermost || isEdit) {
+    <mat-form-field
+      class="form-group other-disabled-color"
+      (click)="linkToCommunication(communicationTypesEnum.mattermost)"
+    >
+      <input
+        placeholder="mattermost"
+        [class.clickable-field]="!isEdit"
+        matInput
+        autocomplete="off"
+        formControlName="mattermost"
+      />
+    </mat-form-field>
   }
 
   <mat-form-field class="form-group">
-    <input placeholder="город" matInput autocomplete="off" formControlName="location" />
+    <input [placeholder]="'profile.form.city' | translate" matInput autocomplete="off" formControlName="location" />
   </mat-form-field>
 
   @if (profileForm.value.skype || isEdit) {
-  <mat-form-field class="form-group other-disabled-color" (click)="linkToCommunication(communicationTypesEnum.skype)">
-    <input placeholder="skype" matInput [class.clickable-field]="!isEdit" autocomplete="off" formControlName="skype" />
-  </mat-form-field>
+    <mat-form-field class="form-group other-disabled-color" (click)="linkToCommunication(communicationTypesEnum.skype)">
+      <input
+        placeholder="skype"
+        matInput
+        [class.clickable-field]="!isEdit"
+        autocomplete="off"
+        formControlName="skype"
+      />
+    </mat-form-field>
   }
 
   <mat-form-field class="form-group">
-    <mat-select placeholder="подразделение" formControlName="subdivision">
+    <mat-select [placeholder]="'profile.form.subdivision' | translate" formControlName="subdivision">
       @for (subdivision of subdivisions; track subdivision) {
-      <mat-option [value]="subdivision">
-        {{ subdivision?.name }}
-      </mat-option>
+        <mat-option [value]="subdivision">
+          {{ subdivision?.name }}
+        </mat-option>
       }
     </mat-select>
   </mat-form-field>
 
   <mat-form-field class="form-group">
-    <mat-select placeholder="прикреплён к офису" formControlName="projectOffice">
+    <mat-select [placeholder]="'profile.form.office' | translate" formControlName="projectOffice">
       @for (projectOffice of projectOffices; track projectOffice) {
-      <mat-option [value]="projectOffice">
-        {{ projectOffice?.name }}
-      </mat-option>
+        <mat-option [value]="projectOffice">
+          {{ projectOffice?.name }}
+        </mat-option>
       }
     </mat-select>
   </mat-form-field>
 
   @if (profileForm.value.telegram || isEdit) {
-  <mat-form-field
-    class="form-group"
-    [class.other-disabled-color]="!isEdit"
-    (click)="linkToCommunication(communicationTypesEnum.telegram)"
-  >
-    <input
-      placeholder="telegram"
-      [class.clickable-field]="!isEdit"
-      matInput
-      autocomplete="off"
-      formControlName="telegram"
-    />
-  </mat-form-field>
+    <mat-form-field
+      class="form-group"
+      [class.other-disabled-color]="!isEdit"
+      (click)="linkToCommunication(communicationTypesEnum.telegram)"
+    >
+      <input
+        placeholder="telegram"
+        [class.clickable-field]="!isEdit"
+        matInput
+        autocomplete="off"
+        formControlName="telegram"
+      />
+    </mat-form-field>
   }
 
   <mat-form-field class="form-group control control-date">
     <input
-      placeholder="дата выхода"
+      [placeholder]="'profile.form.startDate' | translate"
       matInput
       autocomplete="off"
       formControlName="whenCreated"
@@ -137,38 +152,48 @@
   </mat-form-field>
 
   @if (isAdmin || profileForm.get('terminationDate').value) {
-  <mat-form-field class="form-group control control-date">
-    <input
-      placeholder="дата увольнения"
-      matInput
-      autocomplete="off"
-      formControlName="terminationDate"
-      [matDatepicker]="pickerTerminate"
-    />
-    <mat-datepicker-toggle matSuffix [for]="pickerTerminate"></mat-datepicker-toggle>
-    <mat-datepicker #pickerTerminate></mat-datepicker>
-  </mat-form-field>
-  } @if (isAdmin) {
-  <mat-checkbox class="form-group checkbox" color="primary" formControlName="isAdmin">админ</mat-checkbox>
-  } @if (profileForm.value.remoteWork || (isAdmin && isEdit)) {
-  <mat-checkbox class="form-group checkbox" color="primary" formControlName="remoteWork">удаленная работа</mat-checkbox>
+    <mat-form-field class="form-group control control-date">
+      <input
+        [placeholder]="'profile.form.terminationDate' | translate"
+        matInput
+        autocomplete="off"
+        formControlName="terminationDate"
+        [matDatepicker]="pickerTerminate"
+      />
+      <mat-datepicker-toggle matSuffix [for]="pickerTerminate"></mat-datepicker-toggle>
+      <mat-datepicker #pickerTerminate></mat-datepicker>
+    </mat-form-field>
+  }
+  @if (isAdmin) {
+    <mat-checkbox class="form-group checkbox" color="primary" formControlName="isAdmin">
+      {{ 'profile.form.admin' | translate }}
+    </mat-checkbox>
+  }
+  @if (profileForm.value.remoteWork || (isAdmin && isEdit)) {
+    <mat-checkbox class="form-group checkbox" color="primary" formControlName="remoteWork">
+      {{ 'profile.form.remoteWork' | translate }}
+    </mat-checkbox>
   }
 
   <div class="form-footer">
     @if (!isEdit && canEdit) {
-    <button type="submit" mat-raised-button color="primary" (click)="editStart()">Редактировать</button>
-    } @if (isEdit) {
-    <button
-      type="submit"
-      mat-raised-button
-      color="primary"
-      [disabled]="profileForm.invalid"
-      (click)="onUpdateProfile()"
-    >
-      Сохранить
-    </button>
-    } @if (isEdit) {
-    <button mat-raised-button (click)="cancelEdit()">Отмена</button>
+      <button type="submit" mat-raised-button color="primary" (click)="editStart()">
+        {{ 'common.edit' | translate }}
+      </button>
+    }
+    @if (isEdit) {
+      <button
+        type="submit"
+        mat-raised-button
+        color="primary"
+        [disabled]="profileForm.invalid"
+        (click)="onUpdateProfile()"
+      >
+        {{ 'common.save' | translate }}
+      </button>
+    }
+    @if (isEdit) {
+      <button mat-raised-button (click)="cancelEdit()">{{ 'common.cancel' | translate }}</button>
     }
   </div>
 </div>

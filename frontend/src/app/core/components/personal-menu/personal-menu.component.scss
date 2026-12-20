@@ -27,6 +27,14 @@
   font-weight: 600;
 }
 
+.language {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 25px;
+}
+
 .item-logout {
   --colorize: var(--color);
   padding: 10px 25px;

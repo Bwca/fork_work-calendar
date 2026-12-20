@@ -92,7 +92,7 @@ export class FileInputComponent implements ControlValueAccessor {
     const accepted = Array.from(list)
       .filter((file) => this.isAccepted(file))
       .slice(0, this.fileLimit - this.files.length)
-      .map((file) => ({ id: this.nextId++, file } as InputFile));
+      .map((file) => ({ id: this.nextId++, file }) as InputFile);
 
     if (!accepted.length) {
       return;

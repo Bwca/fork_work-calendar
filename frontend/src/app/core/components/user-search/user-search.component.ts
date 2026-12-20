@@ -20,7 +20,10 @@ export class UserSearchComponent implements OnInit {
 
   @ViewChild('quickSearch') quickSearch: ElementRef;
 
-  constructor(private employeeApi: EmployeeApiService, private router: Router) {}
+  constructor(
+    private employeeApi: EmployeeApiService,
+    private router: Router
+  ) {}
 
   ngOnInit() {
     this.employeeApi.loadAllEmployees().subscribe((e) => {

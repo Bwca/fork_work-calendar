@@ -21,7 +21,10 @@ export class AuthInterceptor implements HttpInterceptor {
   private isRefreshingTokens = false;
   private tokensSubject$ = new BehaviorSubject<TokensPayload>(null);
 
-  constructor(private authService: AuthApiService, private loginService: LoginService) {}
+  constructor(
+    private authService: AuthApiService,
+    private loginService: LoginService
+  ) {}
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const jwt = localStorage.getItem('Authorization');

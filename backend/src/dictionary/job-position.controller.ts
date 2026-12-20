@@ -9,6 +9,6 @@ import { JobPositionService } from './services/job-position.service';
 @Controller('jobPosition')
 export class JobPositionController extends DictionaryBaseController {
   constructor(jobPositionService: JobPositionService, mapper: CustomMapper) {
-    super(jobPositionService, mapper);
+    super(jobPositionService, mapper, true);
   }
 }

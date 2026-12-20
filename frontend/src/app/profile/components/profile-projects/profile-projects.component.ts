@@ -7,7 +7,9 @@ import {
   OnInit,
   Output,
   SimpleChanges,
+  inject,
 } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
 
 import moment from 'moment';
@@ -36,6 +38,8 @@ export interface DateInterface {
   standalone: false,
 })
 export class ProfileProjectsComponent implements OnInit, OnChanges {
+  private readonly translate = inject(TranslateService);
+
   @Input()
   projects: ProjectNewModel[] = [];
 
@@ -81,7 +85,7 @@ export class ProfileProjectsComponent implements OnInit, OnChanges {
       )
       .subscribe((res: DictionaryModel) => {
         this.addProject(res);
-        this.snackbar.showSuccessSnackBar('Проект добавлен успешно');
+        this.snackbar.showSuccessSnackBar(this.translate.instant('profile.projects.projectAdded'));
       });
   }
 
@@ -100,7 +104,7 @@ export class ProfileProjectsComponent implements OnInit, OnChanges {
       .subscribe((res: DateInterface) => {
         const newDate = moment(`${res.projectMonth}-${res.projectYear}`, 'M-YYYY');
         this.updateValue.emit({ project: this.projects[0], date: newDate, value: 0 });
-        this.snackbar.showSuccessSnackBar('Месяц добавлен успешно');
+        this.snackbar.showSuccessSnackBar(this.translate.instant('profile.projects.monthAdded'));
       });
   }
 

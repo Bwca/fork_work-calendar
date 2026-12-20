@@ -1,28 +1,33 @@
-<div class="title">Проверьте данные</div>
-<div style="display: flex;">
-  <div class="subtitle">Кто (именительный)</div>
-  <div class="subtitle">От кого (родительный)</div>
+<div class="title">{{ 'usernameUpdate.title' | translate }}</div>
+<div style="display: flex">
+  <div class="subtitle">{{ 'usernameUpdate.nominative' | translate }}</div>
+  <div class="subtitle">{{ 'usernameUpdate.genitive' | translate }}</div>
 </div>
 
 <div class="profile-form" [formGroup]="profileForm" (keydown.enter)="onUpdateProfile()">
   <mat-form-field class="form-group">
-    <input matInput placeholder="фамилия" autocomplete="off" formControlName="surname" />
+    <input matInput [placeholder]="'usernameUpdate.surname' | translate" autocomplete="off" formControlName="surname" />
   </mat-form-field>
   →
   <mat-form-field class="form-group">
-    <input matInput placeholder="фамилия" autocomplete="off" formControlName="surnameFrom" />
+    <input
+      matInput
+      [placeholder]="'usernameUpdate.surname' | translate"
+      autocomplete="off"
+      formControlName="surnameFrom"
+    />
   </mat-form-field>
   <mat-form-field class="form-group">
-    <input matInput placeholder="имя" autocomplete="off" formControlName="name" />
+    <input matInput [placeholder]="'usernameUpdate.name' | translate" autocomplete="off" formControlName="name" />
   </mat-form-field>
   →
   <mat-form-field class="form-group">
-    <input matInput placeholder="имя" autocomplete="off" formControlName="nameFrom" />
+    <input matInput [placeholder]="'usernameUpdate.name' | translate" autocomplete="off" formControlName="nameFrom" />
   </mat-form-field>
   <mat-form-field class="form-group">
     <input
       matInput
-      placeholder="отчество"
+      [placeholder]="'usernameUpdate.patronymic' | translate"
       autocomplete="off"
       formControlName="patronymic"
       (keyup)="patronymicChange()"
@@ -30,13 +35,20 @@
   </mat-form-field>
   →
   <mat-form-field class="form-group">
-    <input matInput placeholder="отчество" autocomplete="off" formControlName="patronymicFrom" />
+    <input
+      matInput
+      [placeholder]="'usernameUpdate.patronymic' | translate"
+      autocomplete="off"
+      formControlName="patronymicFrom"
+    />
   </mat-form-field>
 </div>
 
 <div class="buttons">
-  <button mat-raised-button (click)="onUpdateProfile()" color="primary">Сформировать заявление</button>
+  <button mat-raised-button (click)="onUpdateProfile()" color="primary">
+    {{ 'usernameUpdate.submit' | translate }}
+  </button>
   <button mat-raised-button (click)="dialogRef.close(false)">
-    Отмена
+    {{ 'common.cancel' | translate }}
   </button>
 </div>

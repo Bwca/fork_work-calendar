@@ -1,30 +1,71 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { SendMailService } from './send-mail.service';
-import { SendMailRequestModel } from '../models/send-mail.request.model';
-import { Config } from '../../config/config';
-import * as dotenv from 'dotenv';
-import * as fs from 'fs';
+const sendMail = jest.fn().mockResolvedValue({ messageId: 'id-1' });
+jest.mock('nodemailer', () => ({ createTransport: () => ({ sendMail }) }));
+jest.mock('../../config/config', () => ({ Config: class {}, getConfig: () => ({ LANGUAGES: 'ru,en' }) }));
 
-describe('Mail Service', () => {
-  // let sendMailService: SendMailService;
-  // beforeEach(async () => {
-  //   const configPath = `./environments/prod.env`;
-  //   const configRaw = ({ ...dotenv.parse(fs.readFileSync(configPath)) } as unknown) as Config;
-  //   sendMailService = new SendMailService(configRaw);
-  // });
-  // xit('Can Send', async () => {
-  //   // TODO: change address to ur SMTP domain name before run
-  //   const mailData: SendMailRequestModel = {
-  //     address: ['test@test.ru'],
-  //     author: 'Авторка',
-  //     date: '2020-01-01',
-  //     user: 'Тестовый пользюк',
-  //     status: 'Стандартно',
-  //     comment: 'Без комментариев',
-  //     dateEnd: '2020-02-02'
-  //   };
-  //   console.log(mailData);
-  //   const res = await sendMailService.sendMail(mailData);
-  //   console.log('res', res);
-  // });
+import { Config } from '../../config/config';
+import { I18nService } from '../../i18n/i18n.service';
+import { SendMailRequestModel } from '../models/send-mail.request.model';
+import { SendMailService } from './send-mail.service';
+
+describe('SendMailService', () => {
+  const config = {
+    FEATURE_SEND_MAIL: 'YES',
+    MAIL_SENDER_NAME: 'Calendar',
+    MAIL_SENDER_ADDRESS: 'calendar@example.com',
+  };
+  const service = new SendMailService(config as Config, new I18nService());
+  const data: SendMailRequestModel = {
+    address: ['a@example.com', 'b@example.com'],
+    author: 'Иванов Иван',
+    user: 'Петрова Мария',
+    status: 'Отпуск',
+    comment: '',
+    date: '2026-12-21',
+    dateEnd: '2026-12-27',
+    language: 'ru',
+  };
+
+  beforeEach(() => sendMail.mockClear());
+
+  it('sends a translated message for a period', async () => {
+    await expect(service.sendMail(data)).resolves.toBe('id-1');
+
+    expect(sendMail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        to: 'a@example.com,b@example.com',
+        subject: 'Изменение присутствия',
+        html:
+          'Пользователь Иванов Иван изменил присутсвие c <b>21.12.2026</b> по <b>27.12.2026</b> ' +
+          'для Петрова Мария на <u>Отпуск</u>',
+      })
+    );
+  });
+
+  it('appends the comment to a single-day message', async () => {
+    await service.sendMail({ ...data, dateEnd: undefined, comment: 'Работаю из дома' });
+
+    expect(sendMail.mock.calls[0][0].html).toBe(
+      'Пользователь Иванов Иван изменил присутсвие на <b>21.12.2026</b> для Петрова Мария на <u>Отпуск</u>' +
+        '<br><br>Работаю из дома'
+    );
+  });
+
+  it("writes in the recipients' language", async () => {
+    await service.sendMail({
+      ...data,
+      author: 'Ivan Ivanov',
+      user: 'Maria Petrova',
+      status: 'Vacation',
+      language: 'en',
+    });
+
+    expect(sendMail.mock.calls[0][0].subject).toBe('Presence changed');
+    expect(sendMail.mock.calls[0][0].html).toContain('from <b>21.12.2026</b>');
+  });
+
+  it('does nothing when mail is turned off', async () => {
+    const off = new SendMailService({ ...config, FEATURE_SEND_MAIL: 'NO' } as Config, new I18nService());
+    await off.sendMail(data);
+    expect(sendMail).not.toHaveBeenCalled();
+  });
 });

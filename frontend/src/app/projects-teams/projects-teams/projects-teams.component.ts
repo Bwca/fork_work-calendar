@@ -1,3 +1,4 @@
+import { NOT_SPECIFIED_OTHER } from 'src/app/shared/const/subdivision-colors.const';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
@@ -7,7 +8,6 @@ import moment from 'moment';
 import { forkJoin, Subscription } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { SelectInputDataModel } from 'src/app/shared/components/single-select/single-select.component';
-import { LocationEnum, mainLocations } from 'src/app/shared/models/location.enum';
 
 import { DictionaryApiService } from '../../core/services/dictionary-api.service';
 import { EmployeeApiService } from '../../core/services/employee-api.service';
@@ -31,6 +31,8 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
 
   public projectsData: ProjectDataModel[];
   public subdivisionData: string[];
+  /** Subdivision names by id, in the UI language; columns are keyed by id. */
+  public subdivisionNames: Record<string, string> = {};
   public loadInProgress: boolean;
 
   private subscription = new Subscription();
@@ -88,14 +90,13 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
         )
       );
     const projects$ = this.dictionaryApi.getAll('project');
-    const subdivision$ = this.dictionaryApi
-      .getAll('subdivision')
-      .pipe(map((subdivisions) => subdivisions.map((subdivision) => subdivision.name)));
+    const subdivision$ = this.dictionaryApi.getAll('subdivision');
 
     forkJoin([users$, projects$, subdivision$, location$]).subscribe((res) => {
       const [usersAll, projects, subdivision, location] = res;
       this.users = usersAll;
-      this.subdivisonWithNoOthers = subdivision;
+      this.subdivisonWithNoOthers = subdivision.map((item) => item._id);
+      this.subdivisionNames = Object.fromEntries(subdivision.map((item) => [item._id, item.name]));
       this.loadInProgress = false;
       // делаем выборку пользователей для каждого проекта,
       // и фильтруем проекты вообще без пользователей
@@ -112,7 +113,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
       .filter((value) => {
         return this.getNumberOfUsersBySubdivision(value, this.users);
       })
-      .concat(['Не указано / Другое']);
+      .concat([NOT_SPECIFIED_OTHER]);
 
     this.totalColumnsProjectGrid = this.sanitizer.bypassSecurityTrustStyle(
       `--total-columns: ${this.subdivisionData.length}`
@@ -122,7 +123,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
   /** количество людей по подразделениям на текущий месяц в проекте */
   private getNumberOfUsersBySubdivision(subdivison: string, users: Employee[]): boolean {
     return !!users.reduce((acc, user) => {
-      if (user.subdivision?.name === subdivison && user.projectsNew?.length && this.isAnyCurrentProject(user)) {
+      if (user.subdivision?._id === subdivison && user.projectsNew?.length && this.isAnyCurrentProject(user)) {
         return acc + 1;
       }
       return acc;

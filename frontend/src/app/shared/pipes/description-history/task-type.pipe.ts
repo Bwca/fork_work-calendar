@@ -1,4 +1,5 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Pipe, PipeTransform, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { AgendaOptions } from '../../const/agenda-options.const';
 import { AgendaOptionsModel } from '../../models/agenda-options.model';
 
@@ -7,6 +8,8 @@ import { AgendaOptionsModel } from '../../models/agenda-options.model';
   standalone: false,
 })
 export class TaskTypePipe implements PipeTransform {
+  private readonly translate = inject(TranslateService);
+
   transform(value: string): string {
     if (!value) {
       return null;
@@ -14,6 +17,6 @@ export class TaskTypePipe implements PipeTransform {
 
     const agendaOption = AgendaOptions.find((agenda: AgendaOptionsModel) => agenda.id === value);
 
-    return agendaOption ? agendaOption.title : null;
+    return agendaOption ? this.translate.instant(agendaOption.title) : null;
   }
 }

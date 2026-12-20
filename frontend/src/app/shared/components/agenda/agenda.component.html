@@ -1,16 +1,16 @@
 <div class="day-type" [ngClass]="{ vertical: !isLineView, horizontal: isLineView }">
   @for (item of optionsAgenda; track item) {
-  <div class="item" [matTooltip]="item.tooltip">
-    <div class="label" [ngClass]="item.id"></div>
-    <div class="title">{{ item.title }}</div>
-  </div>
+    <div class="item" [matTooltip]="item.tooltip | translate">
+      <div class="label" [ngClass]="item.id"></div>
+      <div class="title">{{ item.title | translate }}</div>
+    </div>
   }
 </div>
 <div class="holiday-type" [ngClass]="{ vertical: !isLineView, horizontal: isLineView }">
   @for (item of optionsHoliday; track item) {
-  <div class="item">
-    <div class="label" [style.backgroundColor]="item.color"></div>
-    <div class="title">{{ item.title }}</div>
-  </div>
+    <div class="item">
+      <div class="label" [style.backgroundColor]="item.color"></div>
+      <div class="title">{{ item.title | translate }}</div>
+    </div>
   }
 </div>

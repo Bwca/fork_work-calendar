@@ -9,7 +9,11 @@ import { ContextStoreService } from '../store/context-store.service';
   providedIn: 'root',
 })
 export class AuthGuardService {
-  constructor(public contextStoreService: ContextStoreService, public router: Router, public authApi: AuthApiService) {}
+  constructor(
+    public contextStoreService: ContextStoreService,
+    public router: Router,
+    public authApi: AuthApiService
+  ) {}
 
   public canActivate(): Observable<boolean> {
     return this.contextStoreService.getCurrentUser$().pipe(

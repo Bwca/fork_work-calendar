@@ -1,0 +1,260 @@
+{
+  "common": {
+    "add": "Добавить",
+    "all": "Все",
+    "cancel": "Отмена",
+    "close": "Закрыть",
+    "comment": "Комментарий",
+    "delete": "Удалить",
+    "dropFile": "Добавьте или перетащите",
+    "edit": "Редактировать",
+    "error": "Произошла ошибка",
+    "fullName": "Ф.И.О.",
+    "icon": "Иконка",
+    "logo": "Логотип",
+    "no": "Нет",
+    "notSpecified": "Не указано",
+    "notSpecifiedOther": "Не указано / Другое",
+    "operationSucceeded": "Операция выполнена успешно",
+    "peopleCount": "{{count}} чел.",
+    "position": "Позиция",
+    "positionDeleted": "Позиция успешно удалена",
+    "project": "Проект",
+    "region": "Регион",
+    "reset": "Сбросить",
+    "save": "Сохранить",
+    "skill": "Скилл",
+    "subdivision": "Подразделение",
+    "yes": "Да"
+  },
+  "app": {
+    "titleWithVersion": "{{title}} (версия от {{version}})"
+  },
+  "language": {
+    "label": "Язык"
+  },
+  "nav": {
+    "calendar": "Календарь",
+    "myPresence": "Моё присутствие",
+    "people": "Люди",
+    "projects": "Проекты",
+    "quickSearch": "Быстрый поиск по Ф.И.О."
+  },
+  "menu": {
+    "dictionaries": "Справочники",
+    "employees": "Сотрудники",
+    "greeting": "Привет, {{name}}!",
+    "holidays": "Производственный календарь",
+    "logout": "Выйти",
+    "profile": "Профиль",
+    "projects": "Проекты",
+    "settings": "Настройки",
+    "skills": "Навыки",
+    "subscriptions": "Подписки"
+  },
+  "login": {
+    "invalidCredentials": "Неверный логин или пароль",
+    "login": "Логин",
+    "password": "Пароль",
+    "register": "Регистрация",
+    "signIn": "Войти"
+  },
+  "registration": {
+    "backToLogin": "Авторизация",
+    "email": "E-Mail",
+    "error": "Ошибка при регистрации",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "password": "Пароль",
+    "submit": "Зарегистрироваться"
+  },
+  "taskTypes": {
+    "COMMON": {
+      "title": "Стандартно",
+      "tooltip": "Стандартное присутствие на рабочем месте, заполнено по умолчанию согласно графику"
+    },
+    "CUSTOM": {
+      "title": "Особое",
+      "tooltip": "Измененное присутствие (работа из дома, пришел попозже / ушёл попозже, сегодня не доработаю потом отработаю, и т.д.)"
+    },
+    "LEFT": {
+      "title": "Отсутствие",
+      "tooltip": "Заранее согласовано с руководителем (например из-за переработок), либо форс-мажор"
+    },
+    "VACATION": {
+      "title": "Отпуск",
+      "tooltip": "Запланировать заранее"
+    },
+    "SICK": {
+      "title": "Болезнь",
+      "tooltip": "Заболел, отсутствую на работе"
+    }
+  },
+  "dayTypes": {
+    "holiday": "Выходной/Праздничный день",
+    "preHoliday": "Предпраздничный день"
+  },
+  "presence": {
+    "approveVacation": "Подтвердить согласование отпуска",
+    "clear": "Очистить",
+    "confirmDelete": "Вы уверены, что хотите удалить запись?",
+    "confirmVacation": "Вы согласовали отпуск?",
+    "dateFrom": "с",
+    "dateTo": "по",
+    "downloadAttachments": "Скачать прикрепленные материалы",
+    "end": "По",
+    "eventAdded": "Событие добавлено",
+    "fillForm": "Заполните форму",
+    "printStatement": "Распечатать заявление на отпуск",
+    "start": "С",
+    "title": "Присутствие на {{date}}",
+    "type": "Тип",
+    "typePlaceholder": "вид",
+    "vacationApproved": "Отпуск согласован"
+  },
+  "vacationResolution": {
+    "dropFile": "Добавьте или перетащите файл",
+    "question": "Подтвердите согласование отпуска"
+  },
+  "usernameUpdate": {
+    "genitive": "От кого (родительный)",
+    "name": "имя",
+    "nominative": "Кто (именительный)",
+    "patronymic": "отчество",
+    "submit": "Сформировать заявление",
+    "surname": "фамилия",
+    "title": "Проверьте данные"
+  },
+  "deleteConfirm": {
+    "question": "Точно хотите удалить?"
+  },
+  "teamPresence": {
+    "employee": "Сотрудник"
+  },
+  "people": {
+    "subtotal": "Итого: {{count}} чел.",
+    "total": "Всего: {{count}} чел."
+  },
+  "projectsTeams": {
+    "fte": "{{value}} ч/м",
+    "fteWithPeople": "{{value}} ч/м ({{count}} чел.)",
+    "peopleOnProject": "(Человек на проекте: {{value}})"
+  },
+  "profile": {
+    "lastOnline": "Заходил(а):",
+    "lastOnlineFormat": "dd.MM в HH:mm",
+    "presence": "Присутствие",
+    "tabs": {
+      "history": "История",
+      "info": "Информация",
+      "projects": "Проекты",
+      "skills": "Скиллы",
+      "subscriptions": "Подписки"
+    },
+    "form": {
+      "admin": "админ",
+      "birthday": "день рождения",
+      "city": "город",
+      "fullName": "фамилия, имя",
+      "hideBirthYear": "скрыть год рождения",
+      "office": "прикреплён к офису",
+      "phone": "телефон",
+      "position": "позиция",
+      "remoteWork": "удаленная работа",
+      "startDate": "дата выхода",
+      "subdivision": "подразделение",
+      "terminationDate": "дата увольнения"
+    },
+    "subscriptions": {
+      "add": "Добавить подписку",
+      "blocked": "Никогда не получать уведомления от:",
+      "blockedByOthers": "От вас не приходят уведомления к:",
+      "followers": "Подписаны на меня:",
+      "following": "Подписан я:",
+      "noBlocked": "Нет заблокированных подписок.",
+      "none": "Нет подписок.",
+      "notifyAlways": "Получать уведомления постоянно",
+      "remove": "Исключить пользователя из подписки",
+      "restore": "Вернуть в общий список",
+      "unsubscribe": "Вы подписаны на этого пользователя. Отписаться?"
+    },
+    "history": {
+      "changeDate": "Дата изменения",
+      "date": "Дата",
+      "empty": "Нет истории изменений.",
+      "employee": "Кому",
+      "type": "Вид",
+      "until": "по {{date}}"
+    },
+    "skills": {
+      "available": "Доступные скиллы",
+      "title": "Скиллы пользователя"
+    },
+    "projects": {
+      "addMonth": "Добавить месяц",
+      "addProject": "Добавить проект",
+      "month": "месяц",
+      "monthAdded": "Месяц добавлен успешно",
+      "projectAdded": "Проект добавлен успешно",
+      "projectName": "Название проекта",
+      "year": "год"
+    }
+  },
+  "admin": {
+    "dictionaries": {
+      "addPosition": "Добавить позицию",
+      "dictionary": "Словарь",
+      "jobPosition": "Должность",
+      "project": "Проект",
+      "projectOffice": "Прикреплён к офису",
+      "subdivision": "Подразделение"
+    },
+    "employees": {
+      "add": "Добавить пользователя",
+      "added": "Пользователь успешно добавлен",
+      "alreadyExists": "Пользователь уже существует",
+      "deleted": "Пользователь успешно удален",
+      "enterLogin": "Введите логин сотрудника",
+      "notFound": "Пользователь не найден",
+      "columns": {
+        "admin": "Админ",
+        "birthday": "Дата рождения",
+        "jobPosition": "Позиция",
+        "location": "Город",
+        "login": "Логин",
+        "projectOffice": "Прикреплён к офису",
+        "projects": "Проекты",
+        "subdivision": "Подразделение",
+        "telNumber": "Номер",
+        "terminationDate": "Дата увольнения",
+        "username": "Фамилия, имя",
+        "whenCreated": "Дата выхода"
+      }
+    },
+    "holidays": {
+      "allDays": "Праздничных и выходных дней: {{count}}",
+      "allWork": "Рабочих дней: {{count}}",
+      "downloadHint": "Здесь можно скачать актуальную версию:",
+      "downloadOption": "При скачивании выбрать: Последний набор (UFR-8)",
+      "hoursPerWeek": "{{hours}} ч/нед: {{count}}",
+      "loading": "Подождите немножко...",
+      "notLoaded": "Производственный календарь не загружен.",
+      "preHoliday": "Предпраздничный день",
+      "title": "Производственный календарь",
+      "upload": "Загрузить файл",
+      "weekend": "Выходной день",
+      "workday": "Рабочий день",
+      "workHours": "Рабочих часов"
+    },
+    "settings": {
+      "pageTitle": "Заголовок страницы",
+      "title": "Настройки"
+    },
+    "skills": {
+      "add": "Добавить скилл",
+      "deleteLogo": "Удалить лого",
+      "hint": "Подсказка",
+      "name": "Название"
+    }
+  }
+}

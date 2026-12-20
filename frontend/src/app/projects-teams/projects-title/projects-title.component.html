@@ -1,4 +1,6 @@
 <a routerLink="/team-presence" [queryParams]="{ project: project.projectId }">
   {{ project.projectName }}
-  <span class="total">(Человек на проекте: {{ project | usersQuantityByProject: date }})</span>
+  <span class="total">
+    {{ 'projectsTeams.peopleOnProject' | translate: { value: (project | usersQuantityByProject: date) } }}
+  </span>
 </a>

@@ -1,23 +1,10 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import moment from 'moment';
 
 interface DateCalendar {
   year: string;
   month: number;
-}
-
-export enum NamesOfMonth {
-  'Январь' = 1,
-  'Февраль',
-  'Март',
-  'Апрель',
-  'Май',
-  'Июнь',
-  'Июль',
-  'Август',
-  'Сентябрь',
-  'Октябрь',
-  'Ноябрь',
-  'Декабрь',
 }
 
 @Component({
@@ -28,6 +15,8 @@ export enum NamesOfMonth {
   standalone: false,
 })
 export class CalendarBlockComponent implements OnInit {
+  private readonly translate = inject(TranslateService);
+
   @Input()
   days: string;
 
@@ -35,6 +24,8 @@ export class CalendarBlockComponent implements OnInit {
   date?: DateCalendar;
 
   public daysInMonth: number[];
+  /** Two-letter weekday names in the current locale, Monday first like the grid (whatever the locale's first day). */
+  public readonly weekdays = [1, 2, 3, 4, 5, 6, 0].map((day) => moment.weekdaysMin(day));
 
   constructor() {}
 
@@ -52,7 +43,9 @@ export class CalendarBlockComponent implements OnInit {
   }
 
   public getMonthName(month: number) {
-    return NamesOfMonth[month];
+    return moment()
+      .month(month - 1)
+      .format('MMMM');
   }
 
   public getDateOfMonth(year: string, month: number): string {
@@ -78,11 +71,11 @@ export class CalendarBlockComponent implements OnInit {
 
   public getTitle(day: number): string {
     if (this.isHoliday(day)) {
-      return 'Выходной день';
+      return this.translate.instant('admin.holidays.weekend');
     }
     if (this.isPreHoliday(day)) {
-      return 'Предпраздничный день';
+      return this.translate.instant('admin.holidays.preHoliday');
     }
-    return 'Рабочий день';
+    return this.translate.instant('admin.holidays.workday');
   }
 }

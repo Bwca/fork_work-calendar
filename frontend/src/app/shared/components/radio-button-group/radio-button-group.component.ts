@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { radioButtonGroupCommonColor } from '../../const/subdivision-colors.const';
 import { ToggleButtonDataModel } from './radio-button-group.model';
 
@@ -10,6 +11,8 @@ import { ToggleButtonDataModel } from './radio-button-group.model';
   standalone: false,
 })
 export class RadioButtonGroupComponent implements OnInit {
+  private readonly translate = inject(TranslateService);
+
   @Input()
   data: ToggleButtonDataModel[];
 
@@ -19,8 +22,8 @@ export class RadioButtonGroupComponent implements OnInit {
   @Input()
   groupName: string;
 
-  public first = radioButtonGroupCommonColor[0];
-  public last = radioButtonGroupCommonColor[1];
+  public first = this.withTranslatedTitle(radioButtonGroupCommonColor[0]);
+  public last = this.withTranslatedTitle(radioButtonGroupCommonColor[1]);
   public control: string;
 
   @Output() valueChosen: EventEmitter<string> = new EventEmitter();
@@ -32,5 +35,9 @@ export class RadioButtonGroupComponent implements OnInit {
   public onButtonEmit(value: string) {
     this.control = value;
     this.valueChosen.emit(value);
+  }
+
+  private withTranslatedTitle(item: ToggleButtonDataModel): ToggleButtonDataModel {
+    return { ...item, title: this.translate.instant(item.title) };
   }
 }

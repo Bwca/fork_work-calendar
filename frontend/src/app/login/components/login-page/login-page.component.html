@@ -1,22 +1,32 @@
 <div class="login-form" [formGroup]="loginForm" (keydown.enter)="login()">
   <mat-form-field>
-    <input matInput placeholder="E-Mail" autocomplete="off" formControlName="username" />
+    <input matInput [placeholder]="'login.login' | translate" autocomplete="off" formControlName="username" />
     @if ((settings$ | async)?.FEATURE_AUTH_TYPE !== 'PASSWORD') {
-    <span matSuffix class="input-login__suffix">
-      {{ (settings$ | async)?.MAIL_POSTFIX }}
-    </span>
+      <span matSuffix class="input-login__suffix">
+        {{ (settings$ | async)?.MAIL_POSTFIX }}
+      </span>
     }
   </mat-form-field>
 
   <mat-form-field class="example-full-width">
-    <input matInput placeholder="password" type="password" autocomplete="off" formControlName="password" />
+    <input
+      matInput
+      [placeholder]="'login.password' | translate"
+      type="password"
+      autocomplete="off"
+      formControlName="password"
+    />
   </mat-form-field>
 
   <div class="form-footer">
-    <button mat-raised-button color="primary" (click)="login()" [disabled]="loginForm.invalid">Войти</button>
+    <button mat-raised-button color="primary" (click)="login()" [disabled]="loginForm.invalid">
+      {{ 'login.signIn' | translate }}
+    </button>
 
     @if ((settings$ | async)?.FEATURE_AUTH_TYPE === 'PASSWORD') {
-    <button mat-raised-button color="primary" routerLink="/registration">Регистрация</button>
+      <button mat-raised-button color="primary" routerLink="/registration">{{ 'login.register' | translate }}</button>
     }
   </div>
+
+  <app-language-switcher class="login-language"></app-language-switcher>
 </div>

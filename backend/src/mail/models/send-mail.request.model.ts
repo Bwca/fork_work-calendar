@@ -15,4 +15,7 @@ export class SendMailRequestModel {
   comment: string;
   @ApiProperty()
   dateEnd: string;
+  /** Language of the message: the recipients' profile language. */
+  @ApiProperty()
+  language: string;
 }

@@ -1,0 +1,28 @@
+{
+  "dateFormat": "DD.MM.YYYY",
+  "taskTypes": {
+    "COMMON": "Стандартно",
+    "CUSTOM": "Особое",
+    "LEFT": "Отсутствие",
+    "VACATION": "Отпуск",
+    "SICK": "Болезнь",
+    "UNKNOWN": "Статус не определен"
+  },
+  "presenceChange": {
+    "title": "Изменение присутствия",
+    "details": "подробности",
+    "singleDay": "Пользователь {{author}} изменил присутсвие на {{date}} для {{user}} на {{status}}",
+    "period": "Пользователь {{author}} изменил присутсвие c {{date}} по {{dateEnd}} для {{user}} на {{status}}"
+  },
+  "testPush": {
+    "title": "Тестовое уведомление",
+    "body": "Пользователь {{user}} отправил тестовое уведомление"
+  },
+  "birthday": {
+    "greeting": "Добрый день",
+    "intro": "На этой неделе празднуют день Рождения:",
+    "colleagues": "Коллеги!",
+    "congratulations": "Поздравляем Вас!",
+    "city": "г. {{city}}"
+  }
+}

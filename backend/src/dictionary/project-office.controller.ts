@@ -9,6 +9,6 @@ import { ProjectOfficeService } from './services/project-office.service';
 @Controller('projectOffice')
 export class ProjectOfficeController extends DictionaryBaseController {
   constructor(projectOffiveService: ProjectOfficeService, mapper: CustomMapper) {
-    super(projectOffiveService, mapper);
+    super(projectOffiveService, mapper, true);
   }
 }

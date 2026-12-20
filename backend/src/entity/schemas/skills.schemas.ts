@@ -1,7 +1,8 @@
 import { Schema } from 'mongoose';
 
 export const SkillsSchema = new Schema({
-  name: String,
-  hint: String,
+  // Text per language: { ru, en }.
+  name: { type: Map, of: String },
+  hint: { type: Map, of: String },
   logoName: String,
 });
