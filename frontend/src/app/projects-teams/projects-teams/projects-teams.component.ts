@@ -31,6 +31,8 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
 
   public projectsData: ProjectDataModel[];
   public subdivisionData: string[];
+  /** Subdivision names by id, in the UI language; columns are keyed by id. */
+  public subdivisionNames: Record<string, string> = {};
   public loadInProgress: boolean;
 
   private subscription = new Subscription();
@@ -88,14 +90,13 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
         )
       );
     const projects$ = this.dictionaryApi.getAll('project');
-    const subdivision$ = this.dictionaryApi
-      .getAll('subdivision')
-      .pipe(map((subdivisions) => subdivisions.map((subdivision) => subdivision.name)));
+    const subdivision$ = this.dictionaryApi.getAll('subdivision');
 
     forkJoin([users$, projects$, subdivision$, location$]).subscribe((res) => {
       const [usersAll, projects, subdivision, location] = res;
       this.users = usersAll;
-      this.subdivisonWithNoOthers = subdivision;
+      this.subdivisonWithNoOthers = subdivision.map((item) => item._id);
+      this.subdivisionNames = Object.fromEntries(subdivision.map((item) => [item._id, item.name]));
       this.loadInProgress = false;
       // делаем выборку пользователей для каждого проекта,
       // и фильтруем проекты вообще без пользователей
@@ -122,7 +123,7 @@ export class ProjectsTeamsComponent implements OnInit, OnDestroy {
   /** количество людей по подразделениям на текущий месяц в проекте */
   private getNumberOfUsersBySubdivision(subdivison: string, users: Employee[]): boolean {
     return !!users.reduce((acc, user) => {
-      if (user.subdivision?.name === subdivison && user.projectsNew?.length && this.isAnyCurrentProject(user)) {
+      if (user.subdivision?._id === subdivison && user.projectsNew?.length && this.isAnyCurrentProject(user)) {
         return acc + 1;
       }
       return acc;

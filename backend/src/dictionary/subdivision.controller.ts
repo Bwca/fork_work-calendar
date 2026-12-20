@@ -9,6 +9,6 @@ import { SubdivisionService } from './services/subdivision.service';
 @Controller('subdivision')
 export class SubdivisionController extends DictionaryBaseController {
   constructor(subdivisionService: SubdivisionService, mapper: CustomMapper) {
-    super(subdivisionService, mapper);
+    super(subdivisionService, mapper, true);
   }
 }

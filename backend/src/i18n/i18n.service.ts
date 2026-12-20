@@ -5,10 +5,7 @@ import * as moment from 'moment';
 import { getConfig } from '../config/config';
 import * as en from './locales/en.json';
 import * as ru from './locales/ru.json';
-
-export const SUPPORTED_LANGUAGES = ['ru', 'en'] as const;
-export type Language = (typeof SUPPORTED_LANGUAGES)[number];
-export const DEFAULT_LANGUAGE: Language = 'ru';
+import { DEFAULT_LANGUAGE, Language, resolveLanguage } from './language';
 
 type Translations = typeof ru;
 const translations: Record<Language, Translations> = { ru, en };
@@ -23,8 +20,7 @@ export class I18nService {
   public readonly language: Language = I18nService.resolveLanguage(getConfig()?.LANGUAGE);
 
   public static resolveLanguage(value: string | undefined): Language {
-    const code = value?.trim().toLowerCase();
-    return (SUPPORTED_LANGUAGES as readonly string[]).includes(code) ? (code as Language) : DEFAULT_LANGUAGE;
+    return resolveLanguage(value) ?? DEFAULT_LANGUAGE;
   }
 
   /** Looks up a dot-separated key, falling back to the default language and then to the key itself. */

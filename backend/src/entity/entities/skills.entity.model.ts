@@ -1,7 +1,9 @@
 import { Document } from 'mongoose';
 
+import { LocalizedText } from '../../i18n/localized-text';
+
 export class SkillsEntity extends Document {
   logoName: string;
-  name: string;
-  hint: string;
+  name: LocalizedText;
+  hint: LocalizedText;
 }

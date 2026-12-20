@@ -67,7 +67,8 @@ export class DictionaryAdminComponent implements OnInit, OnDestroy {
   public openDialog(value?: DictionaryModel): void {
     const dialogRef = this.dialog.open(AddPopupComponent, {
       width: '400px',
-      data: { value },
+      // Projects keep a single name; the other dictionaries have a name per language.
+      data: { value, localized: this.dictionaryControl.value !== 'project' },
     });
 
     dialogRef

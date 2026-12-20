@@ -19,6 +19,7 @@ import { environment } from '../environments/environment';
 import { AppComponent } from './app.component';
 import { CoreModule } from './core/core.module';
 import { AuthInterceptorProvider } from './core/interceptors/auth.interceptor';
+import { LanguageInterceptorProvider } from './core/interceptors/language.interceptor';
 import { AuthApiService } from './core/services/auth-api.service';
 import { CustomDateAdapter } from './core/services/custom-date-adapter.service';
 import { DEFAULT_LANGUAGE, getInitialLanguage, LOCALE_IDS } from './core/i18n/language';
@@ -84,6 +85,7 @@ export function loadTranslations(translate: TranslateService) {
     AuthApiService,
     AppLoadService,
     AuthInterceptorProvider,
+    LanguageInterceptorProvider,
     { provide: APP_INITIALIZER, useFactory: onInit, deps: [AppLoadService], multi: true },
     { provide: DateAdapter, useClass: CustomDateAdapter },
     provideHttpClient(withXhr(), withInterceptorsFromDi()),

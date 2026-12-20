@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-import { ALL_ITEMS, NOT_SPECIFIED } from 'src/app/shared/const/subdivision-colors.const';
+import { matchesSubdivision } from 'src/app/shared/utils/subdivision-filter.utils';
 import { Employee } from 'src/app/shared/models/employee.model';
 import { LocationUserModel } from '../models/location-user.model';
 
@@ -24,17 +24,7 @@ export class SortLocationBySubdivisionPipe implements PipeTransform {
 
   private filterPeoplesBySubdivion(users: Employee[], filter: string) {
     return users.filter((user: Employee) => {
-      /** для "все" */
-      if (filter === ALL_ITEMS) {
-        return true;
-      }
-
-      /** для "не указано" */
-      if (filter === NOT_SPECIFIED) {
-        return user.subdivision ? false : true;
-      }
-
-      return user.subdivision?.name === filter;
+      return matchesSubdivision(user, filter);
     });
   }
 }

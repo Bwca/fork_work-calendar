@@ -1,9 +1,10 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Config, getConfig } from './config/config';
 import { DictionaryModule } from './dictionary/dictionary.module';
 import { HolidaysModule } from './holidays/holidays.module';
 import { I18nModule } from './i18n/i18n.module';
+import { LanguageMiddleware } from './i18n/language.middleware';
 import { MailModule } from './mail/mail.module';
 import { ProfileModule } from './profile/profile.module';
 import { SettingsModule } from './settings/settings.module';
@@ -30,4 +31,8 @@ const url = `${config.DATABASE_URL}`;
   ],
   providers: [{ provide: Config, useValue: config }],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(LanguageMiddleware).forRoutes({ path: '{*splat}', method: RequestMethod.ALL });
+  }
+}

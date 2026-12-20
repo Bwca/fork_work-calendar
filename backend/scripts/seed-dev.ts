@@ -54,21 +54,31 @@ const allModels = [Users, JobPosition, ProjectOffice, Project, Tasks, Subdivisio
  * (frontend/src/app/shared/const/subdivision-colors.const.ts), so reuse them.
  */
 const SUBDIVISIONS = [
-  { _id: new Types.ObjectId('5e454e0ecd5ae500129ed283'), name: 'Аналитика' },
-  { _id: new Types.ObjectId('5e3d7163a1d401001269988f'), name: 'Проектный офис' },
-  { _id: new Types.ObjectId('5de66bd9d96c72001240557b'), name: 'Разработка' },
-  { _id: new Types.ObjectId('5f644d11b12e720013569ad5'), name: 'СТП' },
+  { _id: new Types.ObjectId('5e454e0ecd5ae500129ed283'), name: { ru: 'Аналитика', en: 'Analytics' } },
+  { _id: new Types.ObjectId('5e3d7163a1d401001269988f'), name: { ru: 'Проектный офис', en: 'Project office' } },
+  { _id: new Types.ObjectId('5de66bd9d96c72001240557b'), name: { ru: 'Разработка', en: 'Development' } },
+  { _id: new Types.ObjectId('5f644d11b12e720013569ad5'), name: { ru: 'СТП', en: 'Support' } },
 ];
 
-const JOB_POSITIONS = ['Аналитик', 'Разработчик', 'Тестировщик', 'Руководитель проекта', 'Инженер поддержки'];
-const PROJECT_OFFICES = ['Москва, Тверская', 'Саратов, Центральный'];
+// Reference data is stored per language ({ ru, en }); projects keep a single name.
+const JOB_POSITIONS = [
+  { ru: 'Аналитик', en: 'Analyst' },
+  { ru: 'Разработчик', en: 'Developer' },
+  { ru: 'Тестировщик', en: 'QA engineer' },
+  { ru: 'Руководитель проекта', en: 'Project manager' },
+  { ru: 'Инженер поддержки', en: 'Support engineer' },
+];
+const PROJECT_OFFICES = [
+  { ru: 'Москва, Тверская', en: 'Moscow, Tverskaya' },
+  { ru: 'Саратов, Центральный', en: 'Saratov, Central' },
+];
 const PROJECTS = ['Портал клиента', 'Мобильный банк', 'CRM', 'Внутренние сервисы'];
 const SKILLS = [
-  { name: 'Angular', hint: 'Frontend' },
-  { name: 'NestJS', hint: 'Backend' },
-  { name: 'MongoDB', hint: 'Database' },
-  { name: 'Docker', hint: 'DevOps' },
-  { name: 'Testing', hint: 'QA' },
+  { name: { ru: 'Angular', en: 'Angular' }, hint: { ru: 'Фронтенд', en: 'Frontend' } },
+  { name: { ru: 'NestJS', en: 'NestJS' }, hint: { ru: 'Бэкенд', en: 'Backend' } },
+  { name: { ru: 'MongoDB', en: 'MongoDB' }, hint: { ru: 'База данных', en: 'Database' } },
+  { name: { ru: 'Docker', en: 'Docker' }, hint: { ru: 'DevOps', en: 'DevOps' } },
+  { name: { ru: 'Тестирование', en: 'Testing' }, hint: { ru: 'Обеспечение качества', en: 'QA' } },
 ];
 
 /** [login, full name, subdivision index, position index, location, admin?, remote?] */
@@ -197,7 +207,7 @@ async function main() {
         username: name,
         patronymic: null,
         location,
-        position: JOB_POSITIONS[pos],
+        position: JOB_POSITIONS[pos].ru, // free-text title, as LDAP fills it
         whenCreated: today
           .clone()
           .subtract(1 + i, 'years')

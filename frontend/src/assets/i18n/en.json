@@ -255,14 +255,8 @@
     "skills": {
       "add": "Add a skill",
       "deleteLogo": "Delete logo",
-      "hint": "hint",
-      "name": "name"
-    },
-    "subdivisions": {
-      "add": "Add a department",
-      "added": "Department added",
-      "enterName": "Enter the department name",
-      "name": "Department name"
+      "hint": "Hint",
+      "name": "Name"
     }
   }
 }

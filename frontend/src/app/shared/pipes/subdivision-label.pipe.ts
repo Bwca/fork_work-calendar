@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 import { NOT_SPECIFIED, NOT_SPECIFIED_OTHER } from '../const/subdivision-colors.const';
 
-/** Shows a subdivision filter value: database names as they are, the "not specified" ids translated. */
+/** Label of a subdivision filter value: the name for an id (from `names`), the "not specified" values translated. */
 @Pipe({
   name: 'subdivisionLabel',
   standalone: false,
@@ -11,13 +11,13 @@ import { NOT_SPECIFIED, NOT_SPECIFIED_OTHER } from '../const/subdivision-colors.
 export class SubdivisionLabelPipe implements PipeTransform {
   private readonly translate = inject(TranslateService);
 
-  transform(value: string): string {
+  transform(value: string, names: Record<string, string> = {}): string {
     if (value === NOT_SPECIFIED) {
       return this.translate.instant('common.notSpecified');
     }
     if (value === NOT_SPECIFIED_OTHER) {
       return this.translate.instant('common.notSpecifiedOther');
     }
-    return value;
+    return names[value] ?? value;
   }
 }

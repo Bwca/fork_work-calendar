@@ -5,7 +5,7 @@
 <div class="projects-grid location-sticky" [attr.style]="totalColumnsProjectGrid">
   @for (subdivision of subdivisionData; track subdivision) {
     <div class="location">
-      {{ subdivision | subdivisionLabel }}
+      {{ subdivision | subdivisionLabel: subdivisionNames }}
     </div>
   }
 </div>

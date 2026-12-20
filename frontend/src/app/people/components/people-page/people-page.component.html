@@ -19,14 +19,15 @@
                 <div class="location-count">
                   @for (subdivision of allSubdivisions; track subdivision) {
                     @if (
-                      (locationUser[loc] | peopleSudivisionFilter: subdivision).length &&
-                      filtersForm.value['subdivision'] === 'all-items'
+                      (locationUser[loc] | peopleSudivisionFilter: subdivision.value).length &&
+                      filtersForm.value['subdivision'] === ALL_ITEMS
                     ) {
                       <span>
-                        {{ (subdivision | subdivisionLabel) + ': '
+                        {{ subdivision.title + ': '
                         }}{{
                           'common.peopleCount'
-                            | translate: { count: (locationUser[loc] | peopleSudivisionFilter: subdivision).length }
+                            | translate
+                              : { count: (locationUser[loc] | peopleSudivisionFilter: subdivision.value).length }
                         }}
                       </span>
                     }
