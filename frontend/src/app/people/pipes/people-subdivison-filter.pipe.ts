@@ -4,6 +4,7 @@ import { Employee } from 'src/app/shared/models/employee.model';
 
 @Pipe({
   name: 'peopleSudivisionFilter',
+  standalone: false,
 })
 export class PeopleSubdivisonFilterPipe implements PipeTransform {
   transform(users: Employee[], filter: string): Employee[] {

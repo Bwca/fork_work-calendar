@@ -8,7 +8,8 @@ import { TaskModel } from '../../../shared/models/tasks.model';
 @Component({
   selector: 'app-profile-history',
   templateUrl: './profile-history.component.html',
-  styleUrls: ['./profile-history.component.scss']
+  styleUrls: ['./profile-history.component.scss'],
+  standalone: false,
 })
 export class ProfileHistoryComponent implements OnChanges {
   @Input()

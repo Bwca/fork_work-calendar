@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { Moment } from 'moment';
 
 @Pipe({
-  name: 'isWeekendDayPipe'
+  name: 'isWeekendDayPipe',
+  standalone: false,
 })
 export class IsWeekendDayPipe implements PipeTransform {
   transform(date: Moment): boolean {

@@ -19,6 +19,7 @@ import { SnackbarService } from '../../../shared/services/snackbar.service';
   selector: 'app-profile-skills',
   templateUrl: './profile-skills.component.html',
   styleUrls: ['./profile-skills.component.scss'],
+  standalone: false,
 })
 export class ProfileSkillsComponent implements OnInit {
   public profileSkillsDisplayedColumns: string[] = ['icon', 'name', 'delete'];

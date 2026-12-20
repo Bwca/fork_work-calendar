@@ -5,7 +5,8 @@ import * as moment from 'moment';
 
 /** флаг, разрешающий удалить календарную запись */
 @Pipe({
-  name: 'canDeleteTask'
+  name: 'canDeleteTask',
+  standalone: false,
 })
 export class CanDeleteTaskPipe implements PipeTransform {
   transform(task: TaskModel, taskOwner: Employee, currentUser: Employee): boolean {

@@ -3,7 +3,8 @@ import * as moment from 'moment';
 import { Moment } from 'moment';
 
 @Pipe({
-  name: 'isCurrentDayPipe'
+  name: 'isCurrentDayPipe',
+  standalone: false,
 })
 export class IsCurrentDayPipe implements PipeTransform {
   transform(date: string): boolean {

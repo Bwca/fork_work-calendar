@@ -19,7 +19,7 @@ import { ProjectDataModel } from '../models/project-data.model';
   selector: 'app-projects-teams',
   templateUrl: './projects-teams.component.html',
   styleUrls: ['./projects-teams.component.scss'],
-  // changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ProjectsTeamsComponent implements OnInit, OnDestroy {
   public isMobileVersion: boolean;

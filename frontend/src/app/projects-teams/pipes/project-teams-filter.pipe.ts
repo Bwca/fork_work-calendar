@@ -9,6 +9,7 @@ import { TeamsFilterModel } from '../projects-teams/teams-filters/teams-filters.
 @Pipe({
   name: 'projectTeamsFilter',
   pure: true,
+  standalone: false,
 })
 export class ProjectTeamsFilterPipe implements PipeTransform {
   transform(projectsData: ProjectDataModel[], filter: TeamsFilterModel): ProjectDataModel[] {

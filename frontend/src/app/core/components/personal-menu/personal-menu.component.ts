@@ -11,7 +11,8 @@ import { ContextStoreService } from '../../store/context-store.service';
 @Component({
   selector: 'app-personal-menu',
   templateUrl: './personal-menu.component.html',
-  styleUrls: ['./personal-menu.component.scss']
+  styleUrls: ['./personal-menu.component.scss'],
+  standalone: false,
 })
 export class PersonalMenuComponent implements OnInit {
   @Input()
@@ -31,9 +32,9 @@ export class PersonalMenuComponent implements OnInit {
   constructor(private contextStoreService: ContextStoreService, private loginService: LoginService) {}
 
   ngOnInit() {
-    this.isAuth$ = this.contextStoreService.getCurrentUser$().pipe(map(user => !!user));
+    this.isAuth$ = this.contextStoreService.getCurrentUser$().pipe(map((user) => !!user));
     this.isAdmin$ = this.contextStoreService.isCurrentUserAdmin$();
-    this.settings$ = this.contextStoreService.settings$.pipe(filter(s => !!s));
+    this.settings$ = this.contextStoreService.settings$.pipe(filter((s) => !!s));
     this.selectedUser$ = this.contextStoreService.getCurrentUser$();
   }
 

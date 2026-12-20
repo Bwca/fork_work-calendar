@@ -13,6 +13,7 @@ import { DictionaryModel } from '../../../../shared/models/dictionary.model';
   selector: 'app-add-skill-popup',
   templateUrl: './add-skill-popup.component.html',
   styleUrls: ['./add-skill-popup.component.scss'],
+  standalone: false,
 })
 export class AddSkillPopupComponent implements OnInit {
   public file: InputFile;

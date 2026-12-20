@@ -4,6 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 @Component({
   selector: 'app-employee-add',
   templateUrl: './employee-add.component.html',
+  standalone: false,
 })
 export class EmployeeAddComponent {
   constructor(

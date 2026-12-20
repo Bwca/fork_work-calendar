@@ -8,6 +8,7 @@ import { EmployeeApiService } from '../../services/employee-api.service';
   selector: 'app-user-search',
   templateUrl: './user-search.component.html',
   styleUrls: ['./user-search.component.scss'],
+  standalone: false,
 })
 export class UserSearchComponent implements OnInit {
   filter = '';

@@ -7,6 +7,7 @@ import { NewProjectUtils } from '../../shared/utils/new-project.utils';
 
 @Pipe({
   name: 'usersQuantityBySubdivision',
+  standalone: false,
 })
 export class UsersQuantityBySubdivisionPipe implements PipeTransform {
   transform(users: Employee[], subdivisionName: string, projectId: string, date: Moment): string {

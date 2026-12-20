@@ -5,7 +5,8 @@ import * as moment from 'moment';
   selector: 'app-month-selector',
   templateUrl: './month-selector.component.html',
   styleUrls: ['./month-selector.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class MonthSelectorComponent {
   @Input()

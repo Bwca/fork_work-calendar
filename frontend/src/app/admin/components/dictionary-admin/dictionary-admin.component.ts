@@ -13,6 +13,7 @@ import { DICTIONARIES } from './dictionaries.const';
   selector: 'app-dictionary-admin',
   templateUrl: './dictionary-admin.component.html',
   styleUrls: ['./dictionary-admin.component.scss'],
+  standalone: false,
 })
 export class DictionaryAdminComponent implements OnInit, OnDestroy {
   public readonly dictionariesList = DICTIONARIES;

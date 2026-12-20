@@ -18,6 +18,7 @@ import { PresenceModel } from '../../../shared/models/presence.page.model';
   selector: 'app-team-presence',
   templateUrl: './team-presence-page.component.html',
   styleUrls: ['./team-presence-page.component.scss'],
+  standalone: false,
 })
 export class TeamPresencePageComponent implements OnInit, OnDestroy {
   private qParamsSnapshotMonth = this.route.snapshot.queryParams.date;

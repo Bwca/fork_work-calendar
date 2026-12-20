@@ -7,7 +7,8 @@ import { HolidayColors } from '../../const/holiday-color.const';
 @Component({
   selector: 'app-agenda',
   templateUrl: './agenda.component.html',
-  styleUrls: ['./agenda.component.scss']
+  styleUrls: ['./agenda.component.scss'],
+  standalone: false,
 })
 export class AgendaComponent implements OnInit {
   public optionsAgenda: AgendaOptionsModel[];

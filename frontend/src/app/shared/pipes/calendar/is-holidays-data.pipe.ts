@@ -4,7 +4,8 @@ import { HolidaysModel, MonthNumber } from '../../models/holidays.model';
 import * as moment from 'moment';
 
 @Pipe({
-  name: 'isHolidayData'
+  name: 'isHolidayData',
+  standalone: false,
 })
 export class IsHolidayDataPipe implements PipeTransform {
   transform(dateSrc: string, holidays: HolidaysModel[]): string {
@@ -12,7 +13,7 @@ export class IsHolidayDataPipe implements PipeTransform {
       return `day_WORK`;
     }
     const date = moment(dateSrc);
-    const currentYear = holidays[0].data.find(item => item.year === date.year().toString());
+    const currentYear = holidays[0].data.find((item) => item.year === date.year().toString());
     const monthName = MonthNumber[date.month()];
     const arr = currentYear && currentYear[monthName] && currentYear[monthName].split(',');
 

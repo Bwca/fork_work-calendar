@@ -3,13 +3,14 @@ import { Employee } from '../models/employee.model';
 import { LocationEnum } from '../models/location.enum';
 
 @Pipe({
-  name: 'userForLocation'
+  name: 'userForLocation',
+  standalone: false,
 })
 export class UserForLocationPipe implements PipeTransform {
   transform(users: Employee[], location: LocationEnum): Employee[] {
     if (!users) {
       return [];
     }
-    return users.filter(user => user.location === location);
+    return users.filter((user) => user.location === location);
   }
 }

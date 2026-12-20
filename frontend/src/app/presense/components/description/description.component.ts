@@ -17,6 +17,7 @@ import { SnackbarService } from '../../../shared/services/snackbar.service';
   selector: 'app-description',
   templateUrl: './description.component.html',
   styleUrls: ['./description.component.scss'],
+  standalone: false,
 })
 export class DescriptionComponent implements OnInit {
   @Input() selectedUser: Employee;

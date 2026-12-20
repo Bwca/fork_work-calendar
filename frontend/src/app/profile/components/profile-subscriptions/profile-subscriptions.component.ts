@@ -8,6 +8,7 @@ import { FollowModel, UserFollow } from '../../../shared/models/follow.model';
   selector: 'app-profile-subscriptions',
   templateUrl: './profile-subscriptions.component.html',
   styleUrls: ['./profile-subscriptions.component.scss'],
+  standalone: false,
 })
 export class ProfileSubscriptionsComponent implements OnChanges {
   @Input()

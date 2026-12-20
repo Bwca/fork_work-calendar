@@ -19,6 +19,7 @@ import { EmployeeAddComponent } from './employee-add/employee-add.component';
   selector: 'app-employee-list',
   templateUrl: './employee-list.component.html',
   styleUrls: ['./employee-list.component.scss'],
+  standalone: false,
 })
 export class EmployeeListComponent implements OnInit, OnDestroy {
   public employees: Employee[];

@@ -12,6 +12,7 @@ const AVATAR_COLORS = ['#1abc9c', '#3498db', '#f1c40f', '#8e44ad', '#e74c3c', '#
   templateUrl: './avatar.component.html',
   styleUrls: ['./avatar.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class AvatarComponent implements OnChanges {
   @Input() src: string;

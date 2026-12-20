@@ -16,6 +16,7 @@ import { TaskMapperService } from '../../../shared/services/task-mapper.service'
   selector: 'app-presence',
   templateUrl: './presence-page.component.html',
   styleUrls: ['./presence-page.component.scss'],
+  standalone: false,
 })
 export class PresencePageComponent implements OnInit, OnDestroy {
   public selectedUser: Employee;

@@ -9,6 +9,7 @@ import { incline } from 'lvovich';
   selector: 'app-username-update-dialog',
   templateUrl: './username-update-dialog.component.html',
   styleUrls: ['./username-update-dialog.component.scss'],
+  standalone: false,
 })
 export class UsernameUpdateComponent {
   private name: string;

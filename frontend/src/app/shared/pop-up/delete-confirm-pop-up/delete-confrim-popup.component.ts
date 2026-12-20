@@ -6,6 +6,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
   selector: 'app-delete-confrim-popup',
   templateUrl: './delete-confrim-popup.component.html',
   styleUrls: ['./delete-confrim-popup.component.scss'],
+  standalone: false,
 })
 export class DeleteConfrimPopupComponent {
   constructor(public dialogRef: MatDialogRef<DeleteConfrimPopupComponent>) {}

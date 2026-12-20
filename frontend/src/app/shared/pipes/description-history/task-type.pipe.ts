@@ -3,7 +3,8 @@ import { AgendaOptions } from '../../const/agenda-options.const';
 import { AgendaOptionsModel } from '../../models/agenda-options.model';
 
 @Pipe({
-  name: 'taskType'
+  name: 'taskType',
+  standalone: false,
 })
 export class TaskTypePipe implements PipeTransform {
   transform(value: string): string {

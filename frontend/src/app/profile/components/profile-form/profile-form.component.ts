@@ -12,6 +12,7 @@ import { Employee } from '../../../shared/models/employee.model';
   selector: 'app-profile-form',
   templateUrl: './profile-form.component.html',
   styleUrls: ['./profile-form.component.scss'],
+  standalone: false,
 })
 export class ProfileFormComponent implements OnChanges, OnDestroy {
   @Input()

@@ -18,6 +18,7 @@ export interface ProjectTeamsFilterModel {
   selector: 'app-project-teams-filter',
   templateUrl: './project-teams-filter.component.html',
   styleUrls: ['./project-teams-filter.component.scss'],
+  standalone: false,
 })
 export class ProjectTeamsFilterComponent {
   @Input()

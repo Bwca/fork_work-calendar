@@ -10,6 +10,7 @@ import { ProjectDataModel } from '../models/project-data.model';
   templateUrl: './projects-title.component.html',
   styleUrls: ['./projects-title.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ProjectsTitleComponent {
   @Input()

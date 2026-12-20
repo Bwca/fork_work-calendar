@@ -16,6 +16,7 @@ export interface TeamsFilterModel {
   templateUrl: './teams-filters.component.html',
   styleUrls: ['./teams-filters.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class TeamsFiltersComponent {
   @Input()

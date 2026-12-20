@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { notFindColor, radioButtonGroupCommonColor, subdivisionColors } from '../const/subdivision-colors.const';
 
 @Pipe({
-  name: 'colorSubdivision'
+  name: 'colorSubdivision',
+  standalone: false,
 })
 export class ColorSubdivisionPipe implements PipeTransform {
   transform(subdivision_id: string): string {
@@ -10,7 +11,7 @@ export class ColorSubdivisionPipe implements PipeTransform {
       return radioButtonGroupCommonColor[1].color;
     }
 
-    const color = subdivisionColors.find(item => item.subdivision_id === subdivision_id);
+    const color = subdivisionColors.find((item) => item.subdivision_id === subdivision_id);
 
     if (!color) {
       return notFindColor;

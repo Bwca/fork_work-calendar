@@ -17,13 +17,14 @@ export enum NamesOfMonth {
   'Сентябрь',
   'Октябрь',
   'Ноябрь',
-  'Декабрь'
+  'Декабрь',
 }
 
 @Component({
   selector: 'app-calendar-block',
   templateUrl: './calendar-block.component.html',
-  styleUrls: ['./calendar-block.component.scss']
+  styleUrls: ['./calendar-block.component.scss'],
+  standalone: false,
 })
 export class CalendarBlockComponent implements OnInit {
   @Input()

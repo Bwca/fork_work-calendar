@@ -10,6 +10,7 @@ import { HolidaysModel, HolidaysRawData, HolidaysYearModel } from '../../../shar
   selector: 'app-holidays',
   templateUrl: './holidays.component.html',
   styleUrls: ['./holidays.component.scss'],
+  standalone: false,
 })
 export class HolidaysComponent implements OnInit {
   public holidays$: BehaviorSubject<HolidaysModel> = new BehaviorSubject(null);

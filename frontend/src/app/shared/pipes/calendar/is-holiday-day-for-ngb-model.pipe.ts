@@ -4,7 +4,8 @@ import * as moment from 'moment';
 import { HolidaysModel, MonthNumber } from '../../models/holidays.model';
 
 @Pipe({
-  name: 'isHolidayDayForNgbModel'
+  name: 'isHolidayDayForNgbModel',
+  standalone: false,
 })
 export class IsHolidayDayForNgbModelPipe implements PipeTransform {
   transform(dateSrc: NgbDateStruct, holidays: HolidaysModel[]): string {
@@ -15,12 +16,12 @@ export class IsHolidayDayForNgbModelPipe implements PipeTransform {
     const dateMoment = {
       year: dateSrc.year,
       month: dateSrc.month - 1,
-      day: dateSrc.day
+      day: dateSrc.day,
     };
 
     const date = moment(dateMoment);
 
-    const currentYear = holidays[0].data.find(item => item.year === date.year().toString());
+    const currentYear = holidays[0].data.find((item) => item.year === date.year().toString());
     const monthName = MonthNumber[date.month()];
     const arr = currentYear && currentYear[monthName] && currentYear[monthName].split(',');
 

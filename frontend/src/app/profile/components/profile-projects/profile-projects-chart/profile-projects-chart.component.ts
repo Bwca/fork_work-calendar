@@ -17,6 +17,7 @@ import { NewProjectUtils } from '../../../../shared/utils/new-project.utils';
   templateUrl: './profile-projects-chart.component.html',
   styleUrls: ['./profile-projects-chart.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ProfileProjectsChartComponent implements OnChanges {
   @ViewChild('chart', { static: false })

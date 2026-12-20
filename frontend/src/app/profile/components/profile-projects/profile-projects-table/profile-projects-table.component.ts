@@ -24,6 +24,7 @@ import { NewProjectUtils } from '../../../../shared/utils/new-project.utils';
   templateUrl: './profile-projects-table.component.html',
   styleUrls: ['./profile-projects-table.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ProfileProjectsTableComponent implements OnChanges {
   @Input()

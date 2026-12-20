@@ -3,7 +3,8 @@ import { Employee } from '../models/employee.model';
 import { FollowModel } from '../models/follow.model';
 
 @Pipe({
-  name: 'followUsersFilter'
+  name: 'followUsersFilter',
+  standalone: false,
 })
 export class FollowUsersFilterPipe implements PipeTransform {
   transform(users: Employee[] = [], following: Employee[] = [], removed: FollowModel[] = []): Employee[] {
@@ -11,11 +12,11 @@ export class FollowUsersFilterPipe implements PipeTransform {
       return [];
     }
 
-    const followingArr = following.map(item => item._id);
-    const removedArr = removed.map(el => el.followingId._id);
+    const followingArr = following.map((item) => item._id);
+    const removedArr = removed.map((el) => el.followingId._id);
 
     const commonArr = [...followingArr, ...removedArr];
 
-    return users.filter(user => !commonArr.includes(user._id));
+    return users.filter((user) => !commonArr.includes(user._id));
   }
 }

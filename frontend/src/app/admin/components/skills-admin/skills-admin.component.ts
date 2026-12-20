@@ -19,6 +19,7 @@ import { AddSkillPopupComponent } from '../popups/add-skill-popup/add-skill-popu
   selector: 'app-skills-admin',
   templateUrl: './skills-admin.component.html',
   styleUrls: ['./skills-admin.component.scss'],
+  standalone: false,
 })
 export class SkillsAdminComponent implements OnInit {
   public skills$: Observable<SkillsModel[]>;

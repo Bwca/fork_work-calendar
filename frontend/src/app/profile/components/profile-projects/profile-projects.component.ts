@@ -33,6 +33,7 @@ export interface DateInterface {
   templateUrl: './profile-projects.component.html',
   styleUrls: ['./profile-projects.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ProfileProjectsComponent implements OnInit, OnChanges {
   @Input()

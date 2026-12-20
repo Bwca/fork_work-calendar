@@ -3,7 +3,8 @@ import { TaskModel } from '../models/tasks.model';
 import * as moment from 'moment';
 
 @Pipe({
-  name: 'sortTasksByDateStart'
+  name: 'sortTasksByDateStart',
+  standalone: false,
 })
 export class SortTasksByDateStartPipe implements PipeTransform {
   transform(value: TaskModel[]): TaskModel[] {

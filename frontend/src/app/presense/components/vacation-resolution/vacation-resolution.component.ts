@@ -6,6 +6,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
   selector: 'app-vacation-resolution',
   templateUrl: './vacation-resolution.component.html',
   styleUrls: ['./vacation-resolution.component.scss'],
+  standalone: false,
 })
 export class VacationResolutionComponent {
   files: File[];

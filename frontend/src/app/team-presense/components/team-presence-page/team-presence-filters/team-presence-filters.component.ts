@@ -7,6 +7,7 @@ import { SelectInputDataModel } from '../../../../shared/components/single-selec
   templateUrl: './team-presence-filters.component.html',
   styleUrls: ['./team-presence-filters.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class TeamPresenceFiltersComponent {
   @Input()

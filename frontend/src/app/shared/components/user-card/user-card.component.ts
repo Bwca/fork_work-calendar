@@ -13,6 +13,7 @@ import { SettingsModel } from '../../models/settings.model';
   selector: 'app-user-card',
   templateUrl: './user-card.component.html',
   styleUrls: ['./user-card.component.scss'],
+  standalone: false,
 })
 export class UserCardComponent implements OnInit {
   @HostBinding('attr.theme')

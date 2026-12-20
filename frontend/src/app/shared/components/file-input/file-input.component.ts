@@ -21,6 +21,7 @@ import { InputFile } from '../../models/input-file.model';
   styleUrls: ['./file-input.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => FileInputComponent), multi: true }],
+  standalone: false,
 })
 export class FileInputComponent implements ControlValueAccessor {
   @Input() fileLimit = 1;

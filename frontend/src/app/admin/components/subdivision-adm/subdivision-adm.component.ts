@@ -11,6 +11,7 @@ import { AddPopupComponent } from '../popups/add-popup/add-popup.component';
   selector: 'app-subdivision-adm',
   templateUrl: './subdivision-adm.component.html',
   styleUrls: ['./subdivision-adm.component.scss'],
+  standalone: false,
 })
 export class SubdivisionAdmComponent implements OnInit {
   public subdivisions$: BehaviorSubject<DictionaryModel[]> = new BehaviorSubject([]);

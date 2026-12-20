@@ -11,6 +11,7 @@ import { ContextStoreService } from '../../store/context-store.service';
   selector: 'app-navigation-menu',
   templateUrl: './navigation-menu.component.html',
   styleUrls: ['./navigation-menu.component.scss'],
+  standalone: false,
 })
 export class NavigationMenuComponent implements OnInit {
   public isAuth$: Observable<boolean>;

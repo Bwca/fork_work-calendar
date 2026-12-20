@@ -8,6 +8,7 @@ import { DictionaryModel } from '../../../../shared/models/dictionary.model';
   selector: 'app-add-project-to-profile-popup',
   templateUrl: './add-project-to-profile-popup.component.html',
   styleUrls: ['./add-project-to-profile-popup.component.scss'],
+  standalone: false,
 })
 export class AddProjectToProfilePopupComponent implements OnInit {
   public projectList: DictionaryModel[];

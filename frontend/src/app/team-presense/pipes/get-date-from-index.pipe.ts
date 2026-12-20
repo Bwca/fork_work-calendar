@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'getDateFromIndex'
+  name: 'getDateFromIndex',
+  standalone: false,
 })
 export class GetDateFromIndexPipe implements PipeTransform {
   transform(index: number, dateStr: string): string {

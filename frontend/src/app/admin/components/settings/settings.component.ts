@@ -11,6 +11,7 @@ import { ContextStoreService } from '../../../core/store/context-store.service';
   selector: 'app-settings',
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.scss'],
+  standalone: false,
 })
 export class SettingsComponent implements OnInit {
   files: InputFile[];

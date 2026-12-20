@@ -19,6 +19,7 @@ import { VacationResolutionComponent } from '../vacation-resolution/vacation-res
   selector: 'app-presence-history',
   templateUrl: './presence-history.component.html',
   styleUrls: ['./presence-history.component.scss'],
+  standalone: false,
 })
 export class PresenceHistoryComponent {
   private readonly IS_CONFRMED = 'Вы согласовали отпуск?';

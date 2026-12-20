@@ -21,6 +21,7 @@ export type MultiSelectType = string | number | boolean;
       multi: true,
     },
   ],
+  standalone: false,
 })
 export class SingleSelectComponent implements OnInit, ControlValueAccessor, OnDestroy {
   @Input()

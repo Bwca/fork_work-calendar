@@ -22,6 +22,7 @@ import { LocationUserModel } from '../../models/location-user.model';
   selector: 'app-people-page',
   templateUrl: './people-page.component.html',
   styleUrls: ['./people-page.component.scss'],
+  standalone: false,
 })
 export class PeoplePageComponent implements OnInit, OnDestroy {
   public isMobileVersion: boolean;

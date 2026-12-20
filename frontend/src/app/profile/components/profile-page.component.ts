@@ -21,6 +21,7 @@ import { NewProjectUtils } from '../../shared/utils/new-project.utils';
   selector: 'app-team',
   templateUrl: './profile-page.component.html',
   styleUrls: ['./profile-page.component.scss'],
+  standalone: false,
 })
 export class ProfilePageComponent implements OnInit, OnDestroy {
   public selectedUser: Employee;

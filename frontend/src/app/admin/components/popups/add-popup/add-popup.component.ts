@@ -6,6 +6,7 @@ import { DictionaryModel } from '../../../../shared/models/dictionary.model';
   selector: 'app-add-popup',
   templateUrl: './add-popup.component.html',
   styleUrls: ['./add-popup.component.scss'],
+  standalone: false,
 })
 export class AddPopupComponent implements OnInit {
   value: string;

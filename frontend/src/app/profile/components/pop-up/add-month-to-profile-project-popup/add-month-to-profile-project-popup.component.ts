@@ -9,6 +9,7 @@ import { DateInterface } from '../../profile-projects/profile-projects.component
   selector: 'app-add-month-to-profile-project-popup',
   templateUrl: './add-month-to-profile-project-popup.component.html',
   styleUrls: ['./add-month-to-profile-project-popup.component.scss'],
+  standalone: false,
 })
 export class AddDateToProjectProfilePopupComponent implements OnInit {
   public projectControl: UntypedFormGroup;

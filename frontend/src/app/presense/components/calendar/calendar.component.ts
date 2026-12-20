@@ -12,6 +12,7 @@ import { DayTypeGetterService } from '../../../shared/services/day-type-getter.s
   selector: 'app-calendar',
   templateUrl: './calendar.component.html',
   styleUrls: ['./calendar.component.scss'],
+  standalone: false,
 })
 export class CalendarComponent implements OnChanges {
   @Input() tasks: TaskModel[];

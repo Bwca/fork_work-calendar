@@ -5,7 +5,8 @@ import { ToggleButtonDataModel } from './radio-button-group.model';
 @Component({
   selector: 'app-radio-button-group',
   templateUrl: './radio-button-group.component.html',
-  styleUrls: ['./radio-button-group.component.scss']
+  styleUrls: ['./radio-button-group.component.scss'],
+  standalone: false,
 })
 export class RadioButtonGroupComponent implements OnInit {
   @Input()
